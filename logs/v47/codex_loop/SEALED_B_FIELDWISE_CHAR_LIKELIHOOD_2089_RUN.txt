@@ -1,0 +1,76 @@
+Frozen B fold 1/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+Frozen B fold 2/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+Frozen B fold 3/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+Frozen B fold 4/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+{
+  "scope": "B_fieldwise_char_likelihood_xgb_previously_examined_rows",
+  "lock_sha256": "972298b80d4fd78a5cbb45e571c72192aad8b6b0cb2714eafe188263db66bd98",
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "base_auc": 0.9508464572093905,
+      "candidate_auc": 0.9514014557991651,
+      "delta_e5": 55.49985897745913
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "base_auc": 0.9439636053067335,
+      "candidate_auc": 0.9442962943638594,
+      "delta_e5": 33.26890571259122
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "base_auc": 0.9470191674460618,
+      "candidate_auc": 0.9473496939046899,
+      "delta_e5": 33.052645862807765
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "base_auc": 0.9510317974935807,
+      "candidate_auc": 0.9515639023682231,
+      "delta_e5": 53.21048746423918
+    }
+  ],
+  "weighted_delta_e5": 43.75797450427432,
+  "positive_folds": 4,
+  "loo_delta_e5": [
+    39.84401301321272,
+    47.254330768168685,
+    47.326417384763175,
+    40.607136850952706
+  ],
+  "paired_ci95_e5": [
+    31.983113122801203,
+    55.199378966340475
+  ],
+  "verdict": "B_TRANSPORT_PASS",
+  "milestone": "LOCAL_GATE_PASS",
+  "submission_decision": "HOLD",
+  "SUBMIT_ARMED": false,
+  "NO_SUBMIT": true,
+  "NO_GPU": true
+}

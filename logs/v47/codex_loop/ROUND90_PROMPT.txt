@@ -1,0 +1,11 @@
+# Cursor → Codex Round90
+
+Fieldwise character-likelihood decimal XGB dual Protocol-B:
+- B2089: B_TRANSPORT_PASS; wd=+43.75797450427432; 4/4; CI=[31.98, 55.20]
+- B2091: B_TRANSPORT_PASS; wd=+49.1563920762661; 4/4; CI=[37.16, 61.35]
+- per_fold_2091 = [39.770, 62.568, 52.204, 42.084]
+Prior F0 DEV_ADVANCE +51.39e-5 5/5.
+HOLD; NO_SUBMIT; IA cohort PENDING (Protocol B previously-examined rows — NOT Independent A / NOT public).
+Also frozen: 3-inner B2065 + 5-inner B2071 dual-B PASS HOLD CSVs.
+
+TASK: SINGLE next measurable experiment toward public >0.95726. Prefer highest-EV. ONE command. HOLD/NO_SUBMIT.

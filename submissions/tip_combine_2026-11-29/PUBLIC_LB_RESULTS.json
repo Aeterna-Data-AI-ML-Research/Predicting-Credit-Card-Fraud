@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-11-29T12:47:13.189455+00:00",
+  "old_pin": 0.95753,
+  "submissions": [
+    {
+      "ref": 59103659,
+      "file": "sub1_areeb95794_pct100.csv",
+      "publicScore": 0.95794,
+      "delta_vs_old_pin": 0.00041
+    },
+    {
+      "ref": 59103669,
+      "file": "sub2_areeb70_tarunAG30.csv",
+      "publicScore": 0.95794,
+      "delta_vs_old_pin": 0.00041
+    },
+    {
+      "ref": 59103690,
+      "file": "sub3_areeb995_B2091_05pct.csv",
+      "publicScore": 0.95793,
+      "delta_vs_old_pin": 0.0004
+    }
+  ],
+  "best": 0.95794,
+  "beat_old_pin": true,
+  "beat_new_tip_95794": false,
+  "residual_credit": false
+}

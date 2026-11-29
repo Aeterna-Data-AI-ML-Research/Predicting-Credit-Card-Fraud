@@ -1,0 +1,26 @@
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "base_auc": 0.9479014771336383,
+  "candidate_auc": 0.9479915269435955,
+  "delta_e5": 9.004980995719336,
+  "positive_subfolds": 3,
+  "subfold_deltas_e5": [
+    21.382267759073592,
+    38.47255944892103,
+    -14.917970219607835,
+    -3.2511530509649056,
+    2.940037926468797
+  ],
+  "runner_sha256": "0617a22963402a699f922c8a4a59b0e38a48d4c58290f147291286558cb6de22",
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

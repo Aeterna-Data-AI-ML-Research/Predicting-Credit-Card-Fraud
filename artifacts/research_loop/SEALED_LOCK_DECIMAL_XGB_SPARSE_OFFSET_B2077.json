@@ -1,0 +1,63 @@
+{
+  "scope": "B_decimal_xgb_sparse_lr_offset_previously_examined_rows",
+  "outer_split": {
+    "n_splits": 5,
+    "shuffle": true,
+    "seed": 2077,
+    "evaluation_folds": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "inner_split": {
+    "base_n_splits": 5,
+    "shuffle": true,
+    "seed": 2026,
+    "decimal_encoder_n_splits": 3,
+    "offset_n_splits": 3,
+    "offset_seed": 2075
+  },
+  "baseline": "Dual-pass five-inner sparse LR stack",
+  "candidate": "Same stack with decimal XGB trained on cross-fitted sparse LR starting margins",
+  "control_runner_sha256": "f2c2c50a23d0653a6192e041dbda29869b710744892afc39d8ed88eac433dd85",
+  "candidate_runner_sha256": "d19100873357e026fc06a35631ed0cbe7cbfb20d348627d517770de813a8a451",
+  "offset_base_runner_sha256": "8bf235f78102ab40ed5ee18300ae975a971b032d10f6c147e5e259f83dfbdfac",
+  "offset_dev_driver_sha256": "0576092b1c206cec5d3e447d2181fd6588ea8f1a3cb3c09ec451f3ee19e9219c",
+  "candidate_dev_report_sha256": "dc7e2607b769b31a976341db60b3ab904f315657238aa745d4be6601424e1025",
+  "replicates_lock_sha256": "fe0760973b7fd2dd0a9472e97dcbe47326697b74107d5c5a16e666eb750838da",
+  "replication_driver_sha256": "f7c57dfe377692f753a8d8925d09bcb33ca205d1cb726e74ae54892863f996ff",
+  "source_sha256": "fc6daaf1a840bde51380b01121ed1fb4dc53847e523dcbcf7b033c4f6f12476c",
+  "replacement_source_sha256": "b8d4ea99e38922aed9df174042da192a1f7d7af354be52c6a3ea653965a1b23d",
+  "transport_template_sha256": "b2cc7d4d9376f9f0fb3757b5298eee6ffc54098b78336dc10a6a9a68567ea02e",
+  "data_sha256": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+  "protocol_sha256": "e0318cf02c35c8b9d305cd993d4bde092e8115b0de09502d6aec679abb921d3f",
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1"
+  },
+  "primary": "fold-size-weighted mean of within-fold paired AUC differences",
+  "bootstrap": {
+    "unit": "paired row within fold and class",
+    "replicates": 1000,
+    "seed": 2077
+  },
+  "gate": {
+    "min_delta": 8e-05,
+    "min_positive_folds": 3,
+    "min_loo": 0,
+    "min_ci95_lower": 0
+  },
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true,
+  "cloud_spend_usd": 0,
+  "tip_csvs": 0
+}

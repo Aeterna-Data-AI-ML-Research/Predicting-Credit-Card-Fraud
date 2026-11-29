@@ -1,0 +1,13 @@
+# Cursor → Codex Round94
+
+Protocol-B seed 2093: cross-field precision likelihood vs fieldwise control:
+- verdict = B_TRANSPORT_FAIL
+- weighted_delta_e5 = -0.8057699072500091
+- positive_folds = 1/4
+- per_fold delta_e5 = [-0.027, +0.108, -1.315, -1.989]
+- loo_delta_e5 all negative; paired_ci95 includes 0
+Prior F0 DEV_ADVANCE +8.06 did not transport.
+Primary finalist unchanged: fieldwise char dual-B PASS (B2089 +43.76, B2091 +49.16) + HOLD CSV.
+HOLD; NO_SUBMIT; IA cohort PENDING.
+
+TASK: SINGLE next measurable experiment toward public >0.95726. Prefer highest-EV. ONE command. HOLD/NO_SUBMIT.

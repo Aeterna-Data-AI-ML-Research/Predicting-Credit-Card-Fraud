@@ -1,0 +1,145 @@
+{
+  "status": "RECIPES_PREREGISTERED_COHORT_PENDING",
+  "arms": {
+    "control": {
+      "outer_seed": 2065,
+      "outer_ensemble_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "inner_base_folds": 3,
+      "aggregation": "mean of four outer-head sigmoid probabilities",
+      "training_data_sha256": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+      "runner": "/tmp/s6e11_isol/frozen_sparse_lr_runner_2061.py",
+      "runner_sha256": "360f339d7c49b6842f2e708556aec89b8acaf31731a7c590a76724c9281f57f9",
+      "inference_runner_sha256": "2bbd359b0aae7a0c94afb1c6b3f3f61b9421fe18d8c370d0a70483b7010d3977",
+      "transport_lock_sha256": "db16edf94a18f573756e7f8893b3c6c092516a8a932e1a75e5057ba1407a2e19",
+      "review_csv_sha256": "46071e0cb5ae28cb0835add30c426a94808e3dcb4963883353bd3e9549cb4069",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "lightgbm": "4.7.0",
+        "xgboost": "3.4.1"
+      }
+    },
+    "candidate": {
+      "outer_seed": 2071,
+      "outer_ensemble_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "inner_base_folds": 5,
+      "aggregation": "mean of four outer-head sigmoid probabilities",
+      "training_data_sha256": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+      "runner": "/tmp/s6e11_isol/frozen_sparse_lr_five_inner_runner_2069.py",
+      "runner_sha256": "f2c2c50a23d0653a6192e041dbda29869b710744892afc39d8ed88eac433dd85",
+      "inference_runner_sha256": "9bf690b6332e63c602c1e3fd6a3b98c3a04c778d402764c84288b1c0968864c3",
+      "transport_lock_sha256": "fe0760973b7fd2dd0a9472e97dcbe47326697b74107d5c5a16e666eb750838da",
+      "review_csv_sha256": "1adcc7abb17b6fdb466bd66f861cc55bde982940d47cc42d1d65829e895c03ce",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "lightgbm": "4.7.0",
+        "xgboost": "3.4.1"
+      }
+    }
+  },
+  "primary": "Paired ROC-AUC difference on one unexposed cohort, with both absolute AUCs reported.",
+  "gate": {
+    "delta_e5_at_least": 8,
+    "paired_two_sided_95pct_lower_bound_above": 0
+  },
+  "interval": {
+    "replicates": 10000,
+    "seed": 2073,
+    "unit": "paired rows stratified by class, or intact entity clusters if rows are dependent"
+  },
+  "cohort_eligibility": [
+    "Document collection lineage, target population, label definition, and exposure history.",
+    "Keep labels with an evaluator. Freeze cohort rows and cluster units before scoring.",
+    "Exclude training, test, original reference, previously examined rows, and related entities.",
+    "Verify schema, row IDs, and overlap before unblinding. Score both frozen arms on identical rows.",
+    "Apply the locked paired gate once. Report both absolute AUCs and the paired interval."
+  ],
+  "pilot": {
+    "source": "preds/v47_sovereign/sealed_b_sparse_lr_five_inner_2071_transport.npz",
+    "source_sha256": "53a5e9afe1149eafa928b20a0dc2f9e2e102dbc744f7089c3cc710f645a265c9",
+    "rows": 559968,
+    "frauds": 9352,
+    "weighted_delta_e5": 12.390586342980736,
+    "paired_fixed_score_se_e5": 3.8349432340719534,
+    "assumption": "B2071 compares both heads on the same outer seed. The deployable review arms use different outer seeds. Pilot variance is a planning proxy, not an independent effect estimate."
+  },
+  "planning_power": 0.8,
+  "primary_planning_effect_e5": 12,
+  "size_scenarios": [
+    {
+      "assumed_true_delta_e5": 10,
+      "design_effect": 1.0,
+      "required_rows": 1458326,
+      "expected_frauds_at_pilot_prevalence": 24356
+    },
+    {
+      "assumed_true_delta_e5": 10,
+      "design_effect": 1.5,
+      "required_rows": 2187489,
+      "expected_frauds_at_pilot_prevalence": 36534
+    },
+    {
+      "assumed_true_delta_e5": 10,
+      "design_effect": 2.0,
+      "required_rows": 2916651,
+      "expected_frauds_at_pilot_prevalence": 48711
+    },
+    {
+      "assumed_true_delta_e5": 12,
+      "design_effect": 1.0,
+      "required_rows": 448876,
+      "expected_frauds_at_pilot_prevalence": 7497
+    },
+    {
+      "assumed_true_delta_e5": 12,
+      "design_effect": 1.5,
+      "required_rows": 673314,
+      "expected_frauds_at_pilot_prevalence": 11245
+    },
+    {
+      "assumed_true_delta_e5": 12,
+      "design_effect": 2.0,
+      "required_rows": 897752,
+      "expected_frauds_at_pilot_prevalence": 14994
+    },
+    {
+      "assumed_true_delta_e5": 16,
+      "design_effect": 1.0,
+      "required_rows": 252493,
+      "expected_frauds_at_pilot_prevalence": 4217
+    },
+    {
+      "assumed_true_delta_e5": 16,
+      "design_effect": 1.5,
+      "required_rows": 378740,
+      "expected_frauds_at_pilot_prevalence": 6326
+    },
+    {
+      "assumed_true_delta_e5": 16,
+      "design_effect": 2.0,
+      "required_rows": 504986,
+      "expected_frauds_at_pilot_prevalence": 8434
+    }
+  ],
+  "independent_holdout": "PENDING",
+  "submission_ready": false,
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

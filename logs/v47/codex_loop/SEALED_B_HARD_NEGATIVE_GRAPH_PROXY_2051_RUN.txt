@@ -1,0 +1,141 @@
+loading /tmp/s6e11_isol/data/train.csv
+Frozen B fold 1/4
+  Inner fit 1/3
+  Inner fit 2/3
+  Inner fit 3/3
+  Δe-5=+1.218 base=0.945382 cand=0.945394
+Frozen B fold 2/4
+  Inner fit 1/3
+  Inner fit 2/3
+  Inner fit 3/3
+  Δe-5=+1.642 base=0.952183 cand=0.952199
+Frozen B fold 3/4
+  Inner fit 1/3
+  Inner fit 2/3
+  Inner fit 3/3
+  Δe-5=+8.399 base=0.945936 cand=0.946020
+Frozen B fold 4/4
+  Inner fit 1/3
+  Inner fit 2/3
+  Inner fit 3/3
+  Δe-5=+8.356 base=0.946892 cand=0.946976
+{
+  "scope": "B_hard_negative_graph_composition_proxy_previously_examined_rows",
+  "lock_sha256": "4c46196b5dbbd0010f822d57d8bcf9d293cff8e91420d369cb7bd24a5a8cb764",
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "base_auc": 0.9453822139920297,
+      "candidate_auc": 0.9453943941444888,
+      "delta_e5": 1.2180152459073668,
+      "control_coefficients": [
+        0.5644551804624725,
+        0.5430027485485471,
+        0.5484545821361537,
+        0.6315067304668399,
+        0.2009093162538187
+      ],
+      "pairwise_coefficients": [
+        0.6253859052366647,
+        0.46844863756628125,
+        0.39242133261573164,
+        1.0980043829345454,
+        0.21310201326272787
+      ],
+      "graph_residual_weight": 0.05,
+      "hard_negative_auc": 0.9454703927029056,
+      "graph_corrected_auc": 0.9453122775452066
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "base_auc": 0.9521825546833228,
+      "candidate_auc": 0.9521989792460517,
+      "delta_e5": 1.6424562728878378,
+      "control_coefficients": [
+        0.5623333239170568,
+        0.35212285476332317,
+        0.44643142239472416,
+        0.9355851410214336,
+        0.19129903548963365
+      ],
+      "pairwise_coefficients": [
+        0.6159876802557511,
+        0.4096275465214025,
+        0.351091201697384,
+        1.2070191317195846,
+        0.19530991527542904
+      ],
+      "graph_residual_weight": 0.025,
+      "hard_negative_auc": 0.9522221277500873,
+      "graph_corrected_auc": 0.9521577314083242
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "base_auc": 0.945936097103556,
+      "candidate_auc": 0.9460200904406151,
+      "delta_e5": 8.399333705910728,
+      "control_coefficients": [
+        0.5475283717853853,
+        0.5767584573025021,
+        0.5503533377450353,
+        0.6285462267907993,
+        0.1987732875963305
+      ],
+      "pairwise_coefficients": [
+        0.5463095624229689,
+        0.7351400257688872,
+        0.35002495947869816,
+        0.9953105921254064,
+        0.2080595209173226
+      ],
+      "graph_residual_weight": 0.025,
+      "hard_negative_auc": 0.9460065804143671,
+      "graph_corrected_auc": 0.9459503031385159
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "base_auc": 0.9468921334274054,
+      "candidate_auc": 0.9469756886518377,
+      "delta_e5": 8.355522443226349,
+      "control_coefficients": [
+        0.5368749276637379,
+        0.40748947326245366,
+        0.4160620741246818,
+        0.9537302585093079,
+        0.20559971970539398
+      ],
+      "pairwise_coefficients": [
+        0.5933538767896699,
+        0.4921418653946374,
+        0.2942321455630776,
+        1.2082364416999885,
+        0.2104314897025007
+      ],
+      "graph_residual_weight": 0.025,
+      "hard_negative_auc": 0.9469622283404978,
+      "graph_corrected_auc": 0.94690638296291
+    }
+  ],
+  "weighted_delta_e5": 4.90383191698307,
+  "positive_folds": 4,
+  "loo_delta_e5": [
+    6.132437474008305,
+    5.990957131681482,
+    3.738664654007185,
+    3.7532684082353107
+  ],
+  "paired_ci95_e5": [
+    -0.9798342288779014,
+    10.99107866908304
+  ],
+  "verdict": "B_TRANSPORT_FAIL",
+  "milestone": "LOCAL_GATE_PASS",
+  "submission_decision": "HOLD",
+  "SUBMIT_ARMED": false,
+  "NO_SUBMIT": true,
+  "NO_GPU": true
+}

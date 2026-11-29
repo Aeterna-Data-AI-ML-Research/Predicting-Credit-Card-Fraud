@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-11-27T19:08:34.581463+00:00",
+  "public_champion_pin": 0.95726,
+  "score_increase_vs_pin": false,
+  "submissions": [
+    {
+      "ref": 59015830,
+      "file": "sub1_B2091_fieldwise_char_primary.csv",
+      "publicScore": 0.94996,
+      "delta_vs_pin": -0.007299999999999973
+    },
+    {
+      "ref": 59015834,
+      "file": "sub2_rankmix_B2091_B2071_B2065_z0.csv",
+      "publicScore": 0.95095,
+      "delta_vs_pin": -0.006310000000000038
+    }
+  ],
+  "best_of_two": 0.95095,
+  "lift_blend_over_b2091": 0.0009899999999999354,
+  "verdict": "NO public lift vs 0.95726; blend slightly above pure B2091 but both well below pin"
+}

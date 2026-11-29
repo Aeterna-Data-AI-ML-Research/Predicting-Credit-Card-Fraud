@@ -1,0 +1,52 @@
+{
+  "scope": "B_sparse_lr_replacement_previously_examined_rows",
+  "lock_sha256": "7ee2059f40536ebc7f62dc40fe720f772f070b4b336dd5072357b77ac1a981d6",
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "base_auc": 0.9443283263005177,
+      "candidate_auc": 0.9449179357878021,
+      "delta_e5": 58.960948728448145
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "base_auc": 0.9493978082909379,
+      "candidate_auc": 0.9499704401371419,
+      "delta_e5": 57.26318462040414
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "base_auc": 0.946615482393136,
+      "candidate_auc": 0.946865088517456,
+      "delta_e5": 24.960612432001206
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "base_auc": 0.9507675410073109,
+      "candidate_auc": 0.9510831964940849,
+      "delta_e5": 31.565548677403577
+    }
+  ],
+  "weighted_delta_e5": 43.187573614564265,
+  "positive_folds": 4,
+  "loo_delta_e5": [
+    37.92978190993631,
+    38.495703279284314,
+    49.26322734208529,
+    47.06158192695116
+  ],
+  "paired_ci95_e5": [
+    26.704203586868434,
+    59.99563830915238
+  ],
+  "verdict": "B_TRANSPORT_PASS",
+  "milestone": "LOCAL_GATE_PASS",
+  "submission_decision": "HOLD",
+  "SUBMIT_ARMED": false,
+  "NO_SUBMIT": true,
+  "NO_GPU": true
+}

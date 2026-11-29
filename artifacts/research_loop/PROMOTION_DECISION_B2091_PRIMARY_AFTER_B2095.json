@@ -1,0 +1,80 @@
+{
+  "schema": "promotion_decision_v1",
+  "recorded_at_utc": "2026-11-27T10:48:20.006251+00:00",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true,
+  "cloud_spend_usd": 0,
+  "public_lb_claim": false,
+  "independent_a": "PENDING",
+  "primary_finalist": {
+    "name": "fieldwise_char_likelihood_B2091",
+    "status": "HOLD_FROZEN_PRIMARY",
+    "dual_b": {
+      "B2089_weighted_delta_e5": 43.75797450427432,
+      "B2089_verdict": "B_TRANSPORT_PASS",
+      "B2091_weighted_delta_e5": 49.1563920762661,
+      "B2091_verdict": "B_TRANSPORT_PASS"
+    },
+    "lock_path": "artifacts/research_loop/SEALED_LOCK_FIELDWISE_CHAR_LIKELIHOOD_B2091.json",
+    "lock_sha256": "d3d1bee904c7468dbc827432158f5444d0e4c5a8fe2e5910d9c0c28a5e3b24a7",
+    "lock_internal_sha256_field": null,
+    "candidate_runner_path": "/tmp/s6e11_isol/frozen_fieldwise_char_likelihood_runner_2089.py",
+    "candidate_runner_sha256": "863e88fa7b21ad6a5a9aaaff541dda358c688597be9d9d3f5215168d061df678",
+    "lock_candidate_runner_sha256": "863e88fa7b21ad6a5a9aaaff541dda358c688597be9d9d3f5215168d061df678",
+    "runner_sha_match_lock": true,
+    "hold_csv_path": "artifacts/submission_review/HOLD_clean_fieldwise_char_likelihood_B2091_review.csv",
+    "hold_csv_sha256": "bfad12d8abbb2443a147c6568b5e18417b0d9600bfde5c8119b6ddab0803fb30",
+    "hold_csv_bytes": 8739046,
+    "inference_replay": {
+      "verification": "CLEAN_FIELDWISE_CHAR_LIKELIHOOD_B2091_VALIDATION_REPLAY_AND_TEST_CSV_PASS",
+      "candidate_max_abs_replay_error_all_folds": 0.0,
+      "log_path": "logs/v47/codex_loop/HOLD_CLEAN_FIELDWISE_CHAR_LIKELIHOOD_B2091_INFERENCE_REPLAY_RUN.txt",
+      "log_sha256": "a38ae9419d213ff41f64dcc25c8d66f8832d270e3c5f6c9e59ce802b002afba4",
+      "memlight_runner_path": "/tmp/s6e11_isol/fieldwise_char_b2091_inference_memlight.py",
+      "memlight_runner_sha256": "e1ce631a2f4d8845b5887db75910e4d8e264cb372fabcf566bc8825a786536a7"
+    }
+  },
+  "challenger_b2095": {
+    "name": "sparse_char_tree_sixth_stream_B2095",
+    "status": "B_TRANSPORT_FAIL_MAGNITUDE",
+    "weighted_delta_e5": 7.0354362768448855,
+    "gate_min_delta_e5": 8.0,
+    "miss_e5": 0.9645637231551145,
+    "positive_folds": 4,
+    "per_fold_delta_e5": [
+      8.883432622497356,
+      8.5388461664615,
+      7.078160025908442,
+      3.6413062925122475
+    ],
+    "loo_delta_e5": [
+      6.41943749496073,
+      6.534299646972682,
+      7.0211950271570345,
+      8.166812938289098
+    ],
+    "paired_ci95_e5": [
+      2.719661809862037,
+      11.360870195078684
+    ],
+    "transport_path": "logs/v47/codex_loop/SEALED_B_SPARSE_CHAR_TREE_STREAM_2095_TRANSPORT.json",
+    "transport_sha256": "7303e2f354754fd2b95da076460b5d9403e41ef107d0622375deaafc28f46d77",
+    "lock_path": "artifacts/research_loop/SEALED_LOCK_SPARSE_CHAR_TREE_STREAM_B2095.json",
+    "lock_sha256": "349b6af52f5c3cc15fae367e2af35bce06a745cb462be79c3959ef73d2407975",
+    "candidate_runner_path": "/tmp/s6e11_isol/frozen_sparse_char_tree_stream_f0.py",
+    "candidate_runner_sha256": "b862e1a59af66eb2d371067e47a3cd949e309d982f6fc393b94057d8db0b6516",
+    "note": "Incremental vs fieldwise control; deltas not additively comparable to B2089/B2091 vs pre-fieldwise baseline. Unpromoted. No test-inference CSV."
+  },
+  "memory_policy": {
+    "prefer": "bounded_process_sequential_fold_execution",
+    "observed_b2095_rss_peak_approx_gb": 1.9,
+    "b2091_inference": "memlight_fold_at_a_time_already_succeeded",
+    "preserve": [
+      "runner_sha256",
+      "validation_replay_semantics",
+      "HOLD_CSV_hashes"
+    ]
+  },
+  "codex_round99": "primary=B2091 HOLD frozen; B2095 FAIL magnitude; IA PENDING; no new fit"
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "historical_adaptive_fixed_score_composition",
+  "formula": "ranklogit(hard_negative) + ranklogit(graph) - ranklogit(z0)",
+  "graph_correction_weight": 1.0,
+  "per_fold": [
+    {
+      "fold": 0,
+      "n": 139992,
+      "base_auc": 0.9512507991341679,
+      "hard_negative_auc": 0.9513936341912125,
+      "graph_auc": 0.951286832735501,
+      "candidate_auc": 0.9514283373593704,
+      "delta_e5_vs_z0": 17.75382252025004,
+      "delta_e5_vs_hard_negative": 3.470316815790131
+    },
+    {
+      "fold": 1,
+      "n": 139992,
+      "base_auc": 0.9524377475204286,
+      "hard_negative_auc": 0.9525202152312483,
+      "graph_auc": 0.9524383161346888,
+      "candidate_auc": 0.9525202369815207,
+      "delta_e5_vs_z0": 8.248946109201682,
+      "delta_e5_vs_hard_negative": 0.002175027236095417
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "base_auc": 0.9570745047372902,
+      "hard_negative_auc": 0.9570824404794788,
+      "graph_auc": 0.9570913363408284,
+      "candidate_auc": 0.9570996511591907,
+      "delta_e5_vs_z0": 2.5146421900545946,
+      "delta_e5_vs_hard_negative": 1.7210679711943122
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "base_auc": 0.9526470472830909,
+      "hard_negative_auc": 0.9527193576167708,
+      "graph_auc": 0.9526731507169706,
+      "candidate_auc": 0.9527446469690318,
+      "delta_e5_vs_z0": 9.759968594091895,
+      "delta_e5_vs_hard_negative": 2.5289352260982056
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "base_auc": 0.9479874584947322,
+      "hard_negative_auc": 0.9481192371799204,
+      "graph_auc": 0.9479890338358794,
+      "candidate_auc": 0.9481202470139889,
+      "delta_e5_vs_z0": 13.2788519256688,
+      "delta_e5_vs_hard_negative": 0.10098340684772111
+    }
+  ],
+  "weighted_delta_e5_folds1_4": 8.450602204754242,
+  "weighted_delta_e5_vs_hard_negative_folds1_4": 1.0882904078440838,
+  "positive_folds_1_4": 4,
+  "loo_delta_e5": [
+    8.517820903271764,
+    10.42925554298746,
+    8.014146741641692,
+    6.841185631116057
+  ],
+  "verdict": "DEV_GATE_PASS",
+  "test_score_sha256": "fc5ec4edfa509b76b255fb078fbb6c2026b75f52a43e98900efae55ebb6a61bc",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

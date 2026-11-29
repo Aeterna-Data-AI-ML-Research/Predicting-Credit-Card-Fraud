@@ -1,0 +1,32 @@
+# Cursor → Codex Round99 — DS review (no new heavy experiment yet)
+
+## B2095 Protocol-B complete (seed 2095, sparse char-tree 6th stream vs fieldwise control)
+Health while running: PID 43780; ~98–99% CPU; RSS rose ~0.88→1.9GB on fold4 candidate; no crash; sequential folds; exit 0.
+- verdict = B_TRANSPORT_FAIL
+- weighted_delta_e5 = +7.0354362768448855  (GATE needs ≥ +8)
+- positive_folds = 4/4
+- per_fold delta_e5 = [+8.883, +8.539, +7.078, +3.641]
+- loo_delta_e5 = [+6.419, +6.534, +7.021, +8.167] all > 0
+- paired_ci95_e5 = [+2.720, +11.361] (lo > 0)
+- F0 prior: DEV_ADVANCE +14.35 / 5/5
+Near-miss on magnitude only. Control was frozen fieldwise B2091 recipe (sha lock-matched).
+
+## Strongest existing dual-B PASS (for incremental comparison)
+B2089: weighted +43.76; 4/4; CI95 [+31.98,+55.20]; PASS
+B2091: weighted +49.16; 4/4; CI95 [+37.16,+61.35]; PASS
+These deltas are vs pre-fieldwise baseline — NOT comparable as absolute Δ to B2095’s Δ-on-fieldwise.
+
+## B2091 inference (established)
+verification = CLEAN_FIELDWISE_CHAR_LIKELIHOOD_B2091_VALIDATION_REPLAY_AND_TEST_CSV_PASS
+candidate_max_abs_replay_error = 0.0 on all 4 folds
+HOLD CSV = artifacts/submission_review/HOLD_clean_fieldwise_char_likelihood_B2091_review.csv
+Mem-light fold-at-a-time inference already succeeded; do NOT restart it.
+
+## Constraints
+NO_SUBMIT / NO_GPU / cloud $0 unchanged. No public-LB claim without Kaggle.
+Memory: prefer bounded processes + sequential fold execution; preserve runner hashes / validation semantics.
+
+TASK (review first): As independent DS reviewer, compare B2095 vs B2089/B2091 on:
+(1) baseline comparability, (2) statistical confidence vs gate, (3) leakage controls / Protocol-B vs IA,
+(4) inference feasibility / memory, (5) single most promising candidate for next promotion decision.
+Then prescribe at most ONE next action (promotion checklist OR one bounded mem-safe step). HOLD/NO_SUBMIT.

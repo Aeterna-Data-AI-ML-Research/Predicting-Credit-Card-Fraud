@@ -1,0 +1,26 @@
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "reference_weighted_sparse_lr_replacement",
+  "reference_rows": 20000,
+  "reference_effective_weight_ratio": 0.05,
+  "reference_overlap_train": 0,
+  "reference_overlap_test": 0,
+  "reference_sha256": "4e32b1ad4880cae452d1f2e5aa53224d38eb913c185455c00a3759df5eb3da61",
+  "base_auc": 0.947197006550223,
+  "candidate_auc": 0.9472000280012666,
+  "delta_e5": 0.3021451043583312,
+  "positive_subfolds": 2,
+  "subfold_deltas_e5": [
+    -5.448403617747122,
+    -14.28071603509773,
+    12.273491661363156,
+    11.861264121426629,
+    -6.20674673369459
+  ],
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

@@ -1,0 +1,425 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2180a-0cec-7810-bcbf-4a725485c87f
+--------
+user
+# Cursor → Codex Round91
+
+Fieldwise character-likelihood B2091 inference HOLD CSV:
+- verification = CLEAN_FIELDWISE_CHAR_LIKELIHOOD_B2091_VALIDATION_REPLAY_AND_TEST_CSV_PASS
+- validation replay error = 0.0 on all 4 folds (exact match to transport)
+- review_csv = artifacts/submission_review/HOLD_clean_fieldwise_char_likelihood_B2091_review.csv
+- review_csv_sha256 = bfad12d8abbb2443a147c6568b5e18417b0d9600bfde5c8119b6ddab0803fb30
+- test_rank_spearman_vs_five_inner_B2071 = 0.9984340294818405
+- memory_mode = per_fold_validation_then_test_with_gc (host OOM on concatenated train+test Codex script)
+Dual Protocol-B: B2089 +43.76 / B2091 +49.16 (both 4/4). F0 +51.39 5/5.
+HOLD; NO_SUBMIT; IA cohort PENDING (NOT Independent A / NOT public).
+
+TASK: SINGLE next measurable experiment toward public >0.95726. Prefer highest-EV. ONE command. HOLD/NO_SUBMIT.
+codex
+I’ll check the frozen runner for a way to test a new signal against B2091 on Fold-0 without changing the validated recipe.
+exec
+/bin/bash -lc "cat /tmp/s6e11_isol/fieldwise_char_likelihood_f0.sh | tail -95; sed -n '27,55p;198,260p' /tmp/s6e11_isol/frozen_fieldwise_char_likelihood_runner_2089.py" in /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud
+ succeeded in 0ms:
+            weights = char_log_ratios(field_fit[reference], fit_labels[reference])
+            training_margin[query] = field_fit[query] @ weights
+        weights = char_log_ratios(field_fit, fit_labels)
+        query_margin = field_score @ weights
+        likelihood_fit[f"char_llr__{column}"] = training_margin
+        likelihood_score[f"char_llr__{column}"] = query_margin
+        likelihood_fit[f"char_mean_llr__{column}"] = training_margin / np.maximum(1, field_fit.getnnz(axis=1))
+        likelihood_score[f"char_mean_llr__{column}"] = query_margin / np.maximum(1, field_score.getnnz(axis=1))
+        del field_fit, field_score
+
+    char_fit = pd.DataFrame(likelihood_fit, index=tree_fit.index)
+    char_score = pd.DataFrame(likelihood_score, index=tree_score.index)
+    assert char_fit.shape[1] == char_score.shape[1] == 12
+    assert np.isfinite(char_fit.to_numpy()).all() and np.isfinite(char_score.to_numpy()).all()
+    char_model = clone(decimal_model).set_params(device="cpu")
+    char_model.fit(tree_fit.join(training_rates).join(char_fit), fit_labels)
+    margins.append(char_model.predict(
+        tree_score.join(inference_rates).join(char_score), output_margin=True,
+    ))
+
+    scores = np.column_stack(margins)""", 1)
+code = compile(runner, str(snapshot), "exec")
+with snapshot.open("x") as handle:
+    handle.write(runner)
+
+frame = pd.read_csv(train_path, low_memory=False)
+labels = frame.pop("is_fraud").to_numpy()
+ids = frame.pop("id").to_numpy()
+train, valid = next(StratifiedKFold(5, shuffle=True, random_state=42).split(frame, labels))
+np.testing.assert_array_equal(valid, np.flatnonzero(np.load(pred / "folds_skf42.npy", allow_pickle=False) == 0))
+namespace = {
+    "__name__": "_fieldwise_char_likelihood_dev", "frame": frame, "labels": labels,
+    "ids": ids, "panel_train": train, "panel_valid": valid,
+}
+exec(code, namespace)
+control = namespace["candidate"]
+inner_design, outer_designs = namespace["inner_design"], namespace["outer_designs"]
+assert inner_design.shape[1] == 7 and len(outer_designs) == 5
+with np.load(pred / "p2_sparse_lr_five_inner_folds_f0_dev.npz", allow_pickle=False) as saved:
+    np.testing.assert_array_equal(saved["row_indices"], valid)
+    np.testing.assert_array_equal(saved["ids"], ids[valid])
+    np.testing.assert_allclose(control, saved["candidate"], atol=1e-8, rtol=1e-8)
+
+selected = [5, 1, 2, 6, 4]
+scaler = StandardScaler().fit(inner_design[:, selected])
+head = LogisticRegression(C=0.03, max_iter=2000).fit(
+    scaler.transform(inner_design[:, selected]), labels[train],
+)
+assert head.n_iter_.max() < head.max_iter
+candidate = np.mean([
+    head.decision_function(scaler.transform(design[:, selected])) for design in outer_designs
+], axis=0)
+assert np.isfinite(candidate).all()
+observed = labels[valid]
+base_auc = roc_auc_score(observed, control)
+assert abs(base_auc - 0.9473875973195937) < 1e-12
+candidate_auc = roc_auc_score(observed, candidate)
+delta = candidate_auc - base_auc
+subfold_deltas = [
+    (roc_auc_score(observed[held], candidate[held])
+     - roc_auc_score(observed[held], control[held])) * 1e5
+    for _, held in StratifiedKFold(5, shuffle=True, random_state=7).split(control, observed)
+]
+positive = sum(change > 0 for change in subfold_deltas)
+
+def solo(column):
+    return roc_auc_score(observed, np.mean([design[:, column] for design in outer_designs], axis=0))
+
+result = {
+    "scope": "historical_F0_DEV_ONLY",
+    "experiment": "replace_decimal_xgb_with_fieldwise_char_likelihood_xgb",
+    "likelihood_features": 12, "likelihood_folds": 3, "likelihood_seed": 2087,
+    "minimum_token_support": 25, "pooled_prior_mass": 500,
+    "base_auc": base_auc, "candidate_auc": candidate_auc,
+    "control_decimal_solo_auc": solo(3), "char_likelihood_decimal_solo_auc": solo(6),
+    "delta_e5": delta * 1e5, "positive_subfolds": positive,
+    "subfold_deltas_e5": subfold_deltas, "meta_coefficients": head.coef_.ravel().tolist(),
+    "runner_sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+    "verdict": "DEV_ADVANCE" if delta >= 8e-5 and positive >= 4 else "NO-GO",
+    "independent_holdout": "PENDING", "submission_decision": "HOLD",
+    "NO_SUBMIT": True, "SUBMIT_ARMED": False, "NO_GPU": True,
+}
+np.savez(scores_path, ids=ids[valid], row_indices=valid, control=control, candidate=candidate)
+payload = json.dumps(result, indent=2)
+with report_path.open("x") as handle:
+    handle.write(payload + "\n")
+with Path("logs/v47/CODEX_DS_REVIEW_NEXT.md").open("a") as handle:
+    handle.write(
+        "\n## Clean fieldwise character likelihood XGB\n\n"
+        f"Historical Fold-0. Control {base_auc:.16f}, candidate {candidate_auc:.16f}, "
+        f"Δe-5 {delta * 1e5:+.8f}, {positive}/5 positive, {result['verdict']}. "
+        "Independent A pending. HOLD / NO_SUBMIT.\n"
+    )
+print(payload)
+PY
+    ["amount_usd", "hours_since_last_txn", "distance_from_home_km", "account_balance_usd"],
+    ["velocity_score", "merchant_risk_score"],
+]
+decimal_fields = [column for group in decimal_groups for column in group]
+raw_strings = pd.read_csv(
+    "/tmp/s6e11_isol/data/train.csv", usecols=["id", *decimal_fields],
+    dtype={column: "string" for column in decimal_fields},
+)
+np.testing.assert_array_equal(raw_strings.pop("id").to_numpy(), ids)
+suffix, joint = {}, {}
+for column in decimal_fields:
+    parts = raw_strings[column].str.partition(".")
+    suffix[column] = parts[2].where(parts[1].eq("."), "<integer>").fillna("<missing>")
+    joint[column] = parts[0].fillna("<missing>").str[:2].str.cat(suffix[column], sep="|")
+from scipy.sparse import hstack
+from sklearn.feature_extraction.text import HashingVectorizer
+
+lexical = {
+    column: "^" + raw_strings[column].fillna("<missing>") + "$"
+    for column in decimal_fields
+}
+literal_fields = {
+    column: raw_strings[column].fillna("<missing>") for column in decimal_fields
+}
+del raw_strings
+
+hasher = HashingVectorizer(
+    analyzer="char", ngram_range=(2, 4), n_features=2**14,
+    alternate_sign=False, binary=True, norm=None, lowercase=False, dtype=np.float64,
+        hstack([raw_scale.transform(score_frame[numeric]), sparse_score], format="csr"),
+    ))
+    del sparse_fit, sparse_score, fit_keys, score_keys
+
+    def char_log_ratios(matrix, observed):
+        positive_count = int(np.count_nonzero(observed == 1))
+        negative_count = len(observed) - positive_count
+        assert min(positive_count, negative_count) > 0
+        total = np.asarray(matrix.sum(axis=0)).ravel()
+        positive = np.asarray(matrix.T @ observed).ravel()
+        pooled = (total + 0.5) / (len(observed) + 1)
+        fraud_rate = (positive + 500 * pooled) / (positive_count + 500)
+        legit_rate = (total - positive + 500 * pooled) / (negative_count + 500)
+        evidence = np.log(fraud_rate) - np.log(legit_rate)
+        evidence[total < 25] = 0.0
+        return evidence
+
+    likelihood_splits = list(StratifiedKFold(3, shuffle=True, random_state=2087).split(fit_rows, fit_labels))
+    likelihood_fit, likelihood_score = {}, {}
+    for column in decimal_fields:
+        field_fit = hasher.transform(lexical[column].iloc[fit_rows])
+        field_score = hasher.transform(lexical[column].loc[score_frame.index])
+        training_margin = np.full(len(fit_rows), np.nan)
+        for reference, query in likelihood_splits:
+            weights = char_log_ratios(field_fit[reference], fit_labels[reference])
+            training_margin[query] = field_fit[query] @ weights
+        weights = char_log_ratios(field_fit, fit_labels)
+        query_margin = field_score @ weights
+        likelihood_fit[f"char_llr__{column}"] = training_margin
+        likelihood_score[f"char_llr__{column}"] = query_margin
+        likelihood_fit[f"char_mean_llr__{column}"] = training_margin / np.maximum(1, field_fit.getnnz(axis=1))
+        likelihood_score[f"char_mean_llr__{column}"] = query_margin / np.maximum(1, field_score.getnnz(axis=1))
+        del field_fit, field_score
+
+    char_fit = pd.DataFrame(likelihood_fit, index=tree_fit.index)
+    char_score = pd.DataFrame(likelihood_score, index=tree_score.index)
+    assert char_fit.shape[1] == char_score.shape[1] == 12
+    assert np.isfinite(char_fit.to_numpy()).all() and np.isfinite(char_score.to_numpy()).all()
+    char_model = clone(decimal_model).set_params(device="cpu")
+    char_model.fit(tree_fit.join(training_rates).join(char_fit), fit_labels)
+    margins.append(char_model.predict(
+        tree_score.join(inference_rates).join(char_score), output_margin=True,
+    ))
+
+    scores = np.column_stack(margins)
+    inner_oof[held] = scores[:len(held)]
+    outer_scores.append(scores[len(held):])
+
+assert np.isfinite(inner_oof).all() and np.isfinite(outer_scores).all()
+
+def rank_design(scores):
+    columns = []
+    for reference, values in zip(inner_oof.T, scores.T):
+        ordered = np.sort(reference)
+        left = np.searchsorted(ordered, values, side="left")
+        right = np.searchsorted(ordered, values, side="right")
+        eps = 0.5 / len(ordered)
+        columns.append(logit(np.clip((left + right) / (2 * len(ordered)), eps, 1 - eps)))
+    return np.column_stack(columns)
+
+inner_design = rank_design(inner_oof)
+outer_designs = [rank_design(scores) for scores in outer_scores]
+
+
+codex
+Test **position-specific fractional-digit likelihoods** on historical Fold-0 against the frozen B2091 recipe. The current likelihood pools character n-grams across positions. This experiment asks whether the same digit carries different fraud evidence in the tenths, hundredths, and later places. Add six fold-local likelihood features, keep all model settings fixed, and require +8 × 10⁻⁵ with at least 4/5 positive subfolds. HOLD / NO_SUBMIT.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -u - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold
+
+scratch = Path("/tmp/s6e11_isol")
+runner = scratch / "frozen_fieldwise_char_likelihood_runner_2089.py"
+train_path = scratch / "data/train.csv"
+pred = Path("preds/v47_sovereign")
+report = Path("logs/v47/codex_loop/P2_POSITIONAL_FRACTION_LIKELIHOOD_F0_DEV.json")
+lock = json.loads(Path(
+    "artifacts/research_loop/SEALED_LOCK_FIELDWISE_CHAR_LIKELIHOOD_B2091.json"
+).read_text())
+assert not report.exists()
+assert hashlib.sha256(runner.read_bytes()).hexdigest() == lock["candidate_runner_sha256"]
+with train_path.open("rb") as handle:
+    digest = hashlib.sha256()
+    for block in iter(lambda: handle.read(1 << 20), b""):
+        digest.update(block)
+assert digest.hexdigest() == lock["data_sha256"]
+
+source = runner.read_text()
+marker = "    char_model = clone(decimal_model).set_params(device=\"cpu\")"
+assert source.count(marker) == 1
+source = source.replace(marker, '''    position_hasher = HashingVectorizer(
+        analyzer=str.split, n_features=2**14, alternate_sign=False,
+        binary=True, norm=None, dtype=np.float64,
+    )
+
+    def position_tokens(fraction):
+        if fraction in ("<integer>", "<missing>"):
+            return fraction
+        return " ".join(f"{position}:{digit}" for position, digit in enumerate(fraction[:8]))
+
+    for column in decimal_fields:
+        position_fit = position_hasher.transform(suffix[column].iloc[fit_rows].map(position_tokens))
+        position_score = position_hasher.transform(
+            suffix[column].loc[score_frame.index].map(position_tokens)
+        )
+        position_oof = np.full(len(fit_rows), np.nan)
+        for reference, query in likelihood_splits:
+            weights = char_log_ratios(position_fit[reference], fit_labels[reference])
+            position_oof[query] = position_fit[query] @ weights
+        assert np.isfinite(position_oof).all()
+        char_fit[f"fraction_position_llr__{column}"] = position_oof
+        char_score[f"fraction_position_llr__{column}"] = (
+            position_score @ char_log_ratios(position_fit, fit_labels)
+        )
+    assert char_fit.shape[1] == char_score.shape[1] == 18
+
+''' + marker, 1)
+
+frame = pd.read_csv(train_path, low_memory=False)
+labels = frame.pop("is_fraud").to_numpy()
+ids = frame.pop("id").to_numpy()
+fit, held = next(StratifiedKFold(5, shuffle=True, random_state=42).split(frame, labels))
+with np.load(pred / "p2_fieldwise_char_likelihood_xgb_f0_dev.npz", allow_pickle=False) as saved:
+    np.testing.assert_array_equal(saved["row_indices"], held)
+    np.testing.assert_array_equal(saved["ids"], ids[held])
+    baseline = saved["candidate"]
+    prior_control = saved["control"]
+
+observed = labels[held]
+base_auc = roc_auc_score(observed, baseline)
+assert abs(base_auc - 0.9479014771336383) < 1e-12
+namespace = dict(
+    __name__="_fraction_position_dev", frame=frame, labels=labels, ids=ids,
+    panel_train=fit, panel_valid=held,
+)
+exec(compile(source, "<fraction_position_likelihood_f0>", "exec"), namespace)
+np.testing.assert_allclose(namespace["candidate"], prior_control, atol=1e-8, rtol=1e-8)
+challenger = namespace["updated"]
+assert challenger.shape == baseline.shape and np.isfinite(challenger).all()
+candidate_auc = roc_auc_score(observed, challenger)
+delta = (candidate_auc - base_auc) * 1e5
+subfolds = [
+    (roc_auc_score(observed[q], challenger[q]) - roc_auc_score(observed[q], baseline[q])) * 1e5
+    for _, q in StratifiedKFold(5, shuffle=True, random_state=7).split(baseline, observed)
+]
+positive = sum(change > 0 for change in subfolds)
+result = dict(
+    scope="historical_F0_DEV_ONLY", base_auc=base_auc, candidate_auc=candidate_auc,
+    delta_e5=delta, positive_subfolds=positive, subfold_deltas_e5=subfolds,
+    runner_sha256=hashlib.sha256(source.encode()).hexdigest(),
+    verdict="DEV_ADVANCE" if delta >= 8 and positive >= 4 else "NO-GO",
+    submission_decision="HOLD", NO_SUBMIT=True, SUBMIT_ARMED=False, NO_GPU=True,
+)
+with report.open("x") as handle:
+    json.dump(result, handle, indent=2)
+with (scratch / "frozen_position_fraction_likelihood_f0.py").open("x") as handle:
+    handle.write(source)
+print(json.dumps(result, indent=2))
+PY
+```
+tokens used
+753,572
+Test **position-specific fractional-digit likelihoods** on historical Fold-0 against the frozen B2091 recipe. The current likelihood pools character n-grams across positions. This experiment asks whether the same digit carries different fraud evidence in the tenths, hundredths, and later places. Add six fold-local likelihood features, keep all model settings fixed, and require +8 × 10⁻⁵ with at least 4/5 positive subfolds. HOLD / NO_SUBMIT.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -u - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold
+
+scratch = Path("/tmp/s6e11_isol")
+runner = scratch / "frozen_fieldwise_char_likelihood_runner_2089.py"
+train_path = scratch / "data/train.csv"
+pred = Path("preds/v47_sovereign")
+report = Path("logs/v47/codex_loop/P2_POSITIONAL_FRACTION_LIKELIHOOD_F0_DEV.json")
+lock = json.loads(Path(
+    "artifacts/research_loop/SEALED_LOCK_FIELDWISE_CHAR_LIKELIHOOD_B2091.json"
+).read_text())
+assert not report.exists()
+assert hashlib.sha256(runner.read_bytes()).hexdigest() == lock["candidate_runner_sha256"]
+with train_path.open("rb") as handle:
+    digest = hashlib.sha256()
+    for block in iter(lambda: handle.read(1 << 20), b""):
+        digest.update(block)
+assert digest.hexdigest() == lock["data_sha256"]
+
+source = runner.read_text()
+marker = "    char_model = clone(decimal_model).set_params(device=\"cpu\")"
+assert source.count(marker) == 1
+source = source.replace(marker, '''    position_hasher = HashingVectorizer(
+        analyzer=str.split, n_features=2**14, alternate_sign=False,
+        binary=True, norm=None, dtype=np.float64,
+    )
+
+    def position_tokens(fraction):
+        if fraction in ("<integer>", "<missing>"):
+            return fraction
+        return " ".join(f"{position}:{digit}" for position, digit in enumerate(fraction[:8]))
+
+    for column in decimal_fields:
+        position_fit = position_hasher.transform(suffix[column].iloc[fit_rows].map(position_tokens))
+        position_score = position_hasher.transform(
+            suffix[column].loc[score_frame.index].map(position_tokens)
+        )
+        position_oof = np.full(len(fit_rows), np.nan)
+        for reference, query in likelihood_splits:
+            weights = char_log_ratios(position_fit[reference], fit_labels[reference])
+            position_oof[query] = position_fit[query] @ weights
+        assert np.isfinite(position_oof).all()
+        char_fit[f"fraction_position_llr__{column}"] = position_oof
+        char_score[f"fraction_position_llr__{column}"] = (
+            position_score @ char_log_ratios(position_fit, fit_labels)
+        )
+    assert char_fit.shape[1] == char_score.shape[1] == 18
+
+''' + marker, 1)
+
+frame = pd.read_csv(train_path, low_memory=False)
+labels = frame.pop("is_fraud").to_numpy()
+ids = frame.pop("id").to_numpy()
+fit, held = next(StratifiedKFold(5, shuffle=True, random_state=42).split(frame, labels))
+with np.load(pred / "p2_fieldwise_char_likelihood_xgb_f0_dev.npz", allow_pickle=False) as saved:
+    np.testing.assert_array_equal(saved["row_indices"], held)
+    np.testing.assert_array_equal(saved["ids"], ids[held])
+    baseline = saved["candidate"]
+    prior_control = saved["control"]
+
+observed = labels[held]
+base_auc = roc_auc_score(observed, baseline)
+assert abs(base_auc - 0.9479014771336383) < 1e-12
+namespace = dict(
+    __name__="_fraction_position_dev", frame=frame, labels=labels, ids=ids,
+    panel_train=fit, panel_valid=held,
+)
+exec(compile(source, "<fraction_position_likelihood_f0>", "exec"), namespace)
+np.testing.assert_allclose(namespace["candidate"], prior_control, atol=1e-8, rtol=1e-8)
+challenger = namespace["updated"]
+assert challenger.shape == baseline.shape and np.isfinite(challenger).all()
+candidate_auc = roc_auc_score(observed, challenger)
+delta = (candidate_auc - base_auc) * 1e5
+subfolds = [
+    (roc_auc_score(observed[q], challenger[q]) - roc_auc_score(observed[q], baseline[q])) * 1e5
+    for _, q in StratifiedKFold(5, shuffle=True, random_state=7).split(baseline, observed)
+]
+positive = sum(change > 0 for change in subfolds)
+result = dict(
+    scope="historical_F0_DEV_ONLY", base_auc=base_auc, candidate_auc=candidate_auc,
+    delta_e5=delta, positive_subfolds=positive, subfold_deltas_e5=subfolds,
+    runner_sha256=hashlib.sha256(source.encode()).hexdigest(),
+    verdict="DEV_ADVANCE" if delta >= 8 and positive >= 4 else "NO-GO",
+    submission_decision="HOLD", NO_SUBMIT=True, SUBMIT_ARMED=False, NO_GPU=True,
+)
+with report.open("x") as handle:
+    json.dump(result, handle, indent=2)
+with (scratch / "frozen_position_fraction_likelihood_f0.py").open("x") as handle:
+    handle.write(source)
+print(json.dumps(result, indent=2))
+PY
+```

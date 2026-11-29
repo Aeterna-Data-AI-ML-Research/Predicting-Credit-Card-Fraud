@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "/tmp/s6e11_isol/champ_orig_fraud_graph.sh", line 1, in <module>
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -u - <<'PY'
+           ^^^^
+NameError: name 'Path' is not defined

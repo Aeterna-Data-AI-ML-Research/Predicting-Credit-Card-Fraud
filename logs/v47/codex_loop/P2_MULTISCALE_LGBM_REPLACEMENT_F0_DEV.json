@@ -1,0 +1,30 @@
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "replace_raw_lgbm_with_multiscale_native_categorical_lgbm",
+  "base_auc": 0.947197006550223,
+  "candidate_auc": 0.9472435033246143,
+  "raw_lgbm_solo_auc": 0.9440808429637034,
+  "multiscale_lgbm_solo_auc": 0.9353733319052936,
+  "delta_e5": 4.64967743912803,
+  "positive_subfolds": 3,
+  "subfold_deltas_e5": [
+    -1.094337478790841,
+    28.49158074178515,
+    2.4733652397523898,
+    -16.38021130472289,
+    9.69123612807321
+  ],
+  "meta_coefficients": [
+    0.729320596245101,
+    -0.027126186868876162,
+    0.8331319360896091,
+    0.8361871086163565,
+    0.12079876596476206
+  ],
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

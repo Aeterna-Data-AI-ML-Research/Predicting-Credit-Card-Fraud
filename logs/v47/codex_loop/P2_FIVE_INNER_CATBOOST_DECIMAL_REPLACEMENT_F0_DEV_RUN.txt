@@ -1,0 +1,37 @@
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "replace_raw_lgbm_with_native_categorical_decimal_catboost",
+  "base_auc": 0.9473875973195937,
+  "candidate_auc": 0.947085172451261,
+  "raw_lgbm_solo_auc": 0.9444246977698008,
+  "catboost_solo_auc": 0.9427453802534217,
+  "delta_e5": -30.242486833265136,
+  "positive_subfolds": 0,
+  "subfold_deltas_e5": [
+    -12.58100037659915,
+    -31.145931222220646,
+    -19.864700699068205,
+    -54.709594642654565,
+    -33.97377159496395
+  ],
+  "meta_coefficients": [
+    0.6195131569610619,
+    0.5554918978004875,
+    0.5624623828726182,
+    0.5977860493770544,
+    0.13443805214853768
+  ],
+  "catboost_version": "1.2.10",
+  "runner_sha256": "aabfcddfc5a58d1d9c5abcf0f0a71edefbce811cae00ec5b8c8b9012bff76ce6",
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

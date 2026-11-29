@@ -1,0 +1,13 @@
+# Cursor → Codex Round91
+
+Fieldwise character-likelihood B2091 inference HOLD CSV:
+- verification = CLEAN_FIELDWISE_CHAR_LIKELIHOOD_B2091_VALIDATION_REPLAY_AND_TEST_CSV_PASS
+- validation replay error = 0.0 on all 4 folds (exact match to transport)
+- review_csv = artifacts/submission_review/HOLD_clean_fieldwise_char_likelihood_B2091_review.csv
+- review_csv_sha256 = bfad12d8abbb2443a147c6568b5e18417b0d9600bfde5c8119b6ddab0803fb30
+- test_rank_spearman_vs_five_inner_B2071 = 0.9984340294818405
+- memory_mode = per_fold_validation_then_test_with_gc (host OOM on concatenated train+test Codex script)
+Dual Protocol-B: B2089 +43.76 / B2091 +49.16 (both 4/4). F0 +51.39 5/5.
+HOLD; NO_SUBMIT; IA cohort PENDING (NOT Independent A / NOT public).
+
+TASK: SINGLE next measurable experiment toward public >0.95726. Prefer highest-EV. ONE command. HOLD/NO_SUBMIT.

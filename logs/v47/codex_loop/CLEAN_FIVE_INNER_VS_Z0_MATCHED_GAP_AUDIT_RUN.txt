@@ -1,0 +1,157 @@
+Scoring historical SKF42 fold 1/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+Scoring historical SKF42 fold 2/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+Scoring historical SKF42 fold 3/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+Scoring historical SKF42 fold 4/4
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+{
+  "scope": "historical_matched_comparison_legacy_provenance_unresolved",
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "clean_auc": 0.9494284171383544,
+      "z0_auc": 0.9524377475204286,
+      "delta_e5_clean_minus_z0": -300.9330382074293,
+      "spearman": 0.9686017127945015,
+      "fraud_strata": [
+        {
+          "stratum": "no_flags",
+          "frauds": 747,
+          "paired_delta_e5_within_group": -578.205032974727,
+          "contribution_to_fold_delta_e5": -184.73873380330244
+        },
+        {
+          "stratum": "one_flag",
+          "frauds": 1016,
+          "paired_delta_e5_within_group": -258.60799683881606,
+          "contribution_to_fold_delta_e5": -112.38054952448122
+        },
+        {
+          "stratum": "two_or_more_flags",
+          "frauds": 575,
+          "paired_delta_e5_within_group": -15.507058971422563,
+          "contribution_to_fold_delta_e5": -3.81375487962702
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "clean_auc": 0.9531517499218823,
+      "z0_auc": 0.9570745047372902,
+      "delta_e5_clean_minus_z0": -392.2754815407825,
+      "spearman": 0.9700846633510806,
+      "fraud_strata": [
+        {
+          "stratum": "no_flags",
+          "frauds": 768,
+          "paired_delta_e5_within_group": -690.8521925140815,
+          "contribution_to_fold_delta_e5": -226.93519411925342
+        },
+        {
+          "stratum": "one_flag",
+          "frauds": 983,
+          "paired_delta_e5_within_group": -292.0742455677978,
+          "contribution_to_fold_delta_e5": -122.80110495857367
+        },
+        {
+          "stratum": "two_or_more_flags",
+          "frauds": 587,
+          "paired_delta_e5_within_group": -169.43204190523,
+          "contribution_to_fold_delta_e5": -42.53918246294696
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "clean_auc": 0.9486702958632361,
+      "z0_auc": 0.9526470472830909,
+      "delta_e5_clean_minus_z0": -397.6751419854763,
+      "spearman": 0.9703171993038203,
+      "fraud_strata": [
+        {
+          "stratum": "no_flags",
+          "frauds": 770,
+          "paired_delta_e5_within_group": -627.5719718118778,
+          "contribution_to_fold_delta_e5": -206.6853799380436
+        },
+        {
+          "stratum": "one_flag",
+          "frauds": 1011,
+          "paired_delta_e5_within_group": -411.4474604736194,
+          "contribution_to_fold_delta_e5": -177.91846986263013
+        },
+        {
+          "stratum": "two_or_more_flags",
+          "frauds": 557,
+          "paired_delta_e5_within_group": -54.86657294083641,
+          "contribution_to_fold_delta_e5": -13.071292184792938
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "clean_auc": 0.9434215450217649,
+      "z0_auc": 0.9479874584947322,
+      "delta_e5_clean_minus_z0": -456.5913472967309,
+      "spearman": 0.9677623115058527,
+      "fraud_strata": [
+        {
+          "stratum": "no_flags",
+          "frauds": 776,
+          "paired_delta_e5_within_group": -905.789639315307,
+          "contribution_to_fold_delta_e5": -300.63847737753565
+        },
+        {
+          "stratum": "one_flag",
+          "frauds": 985,
+          "paired_delta_e5_within_group": -315.5664548184117,
+          "contribution_to_fold_delta_e5": -132.94822839868928
+        },
+        {
+          "stratum": "two_or_more_flags",
+          "frauds": 577,
+          "paired_delta_e5_within_group": -93.21464796358917,
+          "contribution_to_fold_delta_e5": -23.0046415205265
+        }
+      ]
+    }
+  ],
+  "weighted_clean_auc_folds1_4": 0.9486680019863095,
+  "weighted_z0_auc_folds1_4": 0.9525366895088855,
+  "weighted_delta_e5_clean_minus_z0": -386.86875225760474,
+  "fraud_stratum_contribution_to_weighted_gap_e5": {
+    "no_flags": -229.7494463095338,
+    "one_flag": -136.51208818609356,
+    "two_or_more_flags": -20.607217761973356
+  },
+  "note": "Each fraud stratum is compared against all legitimate rows within its fold. Contributions sum to the paired gap.",
+  "clean_recipe_lock_sha256": "fe0760973b7fd2dd0a9472e97dcbe47326697b74107d5c5a16e666eb750838da",
+  "independent_holdout": "PENDING",
+  "submission_ready": false,
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

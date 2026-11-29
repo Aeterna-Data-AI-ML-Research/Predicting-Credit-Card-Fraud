@@ -1,0 +1,77 @@
+{
+  "scope": "frozen_historical_scores_ID_block_sensitivity",
+  "test_score_sha256": "fc5ec4edfa509b76b255fb078fbb6c2026b75f52a43e98900efae55ebb6a61bc",
+  "weighted_delta_e5_folds1_4": 8.450602204754242,
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "delta_e5": 8.248946109201682
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "delta_e5": 2.5146421900545946
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "delta_e5": 9.759968594091895
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "delta_e5": 13.2788519256688
+    }
+  ],
+  "block_width_ids": 2048,
+  "n_blocks": 342,
+  "multiplier_seed": 2059,
+  "multiplier_replicates": 10000,
+  "conditional_block_multiplier_ci95_e5": [
+    3.5714883882777526,
+    13.383608862551792
+  ],
+  "positive_lower_bound": true,
+  "lower_bound_above_material_gate": false,
+  "leave_segment_out": [
+    {
+      "omitted_segment": 0,
+      "first_id": 0,
+      "last_id": 139991,
+      "weighted_delta_e5": 5.749368792227328
+    },
+    {
+      "omitted_segment": 1,
+      "first_id": 139992,
+      "last_id": 279983,
+      "weighted_delta_e5": 8.878298885902202
+    },
+    {
+      "omitted_segment": 2,
+      "first_id": 279984,
+      "last_id": 419975,
+      "weighted_delta_e5": 7.143763266644494
+    },
+    {
+      "omitted_segment": 3,
+      "first_id": 419976,
+      "last_id": 559967,
+      "weighted_delta_e5": 9.406962238671326
+    },
+    {
+      "omitted_segment": 4,
+      "first_id": 559968,
+      "last_id": 699959,
+      "weighted_delta_e5": 11.075497119706535
+    }
+  ],
+  "all_leave_segment_out_positive": true,
+  "interval_condition": "Paired AUC influence approximation on frozen scores. Accounts for dependence within ID blocks, conditional on fits and recipe selection.",
+  "independent_holdout": "PENDING",
+  "submission_ready": false,
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

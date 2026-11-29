@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-11-27T19:16:16.588084+00:00",
+  "codex_round": 100,
+  "slots": [
+    {
+      "ref": 59016058,
+      "file": "slot1_areeb95753_percentile100.csv",
+      "publicScore": 0.95753,
+      "recipe": "100% areeb pct"
+    },
+    {
+      "ref": 59016063,
+      "file": "slot2_areeb99_B2091_1pct.csv",
+      "publicScore": 0.95752,
+      "recipe": "99% areeb + 1% B2091"
+    }
+  ],
+  "vs_old_pin_0.95726": "both KEEP (pin improve)",
+  "vs_target_0.95753": "slot1 ties claimed tip; neither strictly >0.95753",
+  "residual_credit": false,
+  "note": "slot2 0.95752 < slot1 0.95753 \u2014 B2091 1% did not help"
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "replace_raw_hist_xgb_with_same_features_pairwise_ranker",
+  "objective": "rank:pairwise",
+  "query_groups_per_fit": 1,
+  "pair_method": "mean",
+  "pairs_per_sample": 2,
+  "base_auc": 0.9473875973195937,
+  "candidate_auc": 0.9473477931214336,
+  "raw_xgb_solo_auc": 0.9448133117050904,
+  "pairwise_xgb_solo_auc": 0.9430754426950335,
+  "delta_e5": -3.9804198160076076,
+  "positive_subfolds": 2,
+  "subfold_deltas_e5": [
+    -27.862918785892532,
+    6.713488788234745,
+    -13.611286696713076,
+    -20.580265485414806,
+    34.53377881909026
+  ],
+  "meta_coefficients": [
+    0.7022018378882424,
+    0.5757012934247167,
+    0.45413356017089346,
+    0.6382969927020741,
+    0.12834887175742687
+  ],
+  "runner_sha256": "d99db45760f98831930a600c0bda47860908059ca2a72f5d6d1ae064b7cfc3e1",
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

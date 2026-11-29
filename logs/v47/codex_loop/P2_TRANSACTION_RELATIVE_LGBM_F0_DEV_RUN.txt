@@ -1,0 +1,85 @@
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "replace_raw_lgbm_with_transaction_relative_lgbm",
+  "base_auc": 0.9473875973195937,
+  "candidate_auc": 0.9474239821801532,
+  "raw_lgbm_solo_auc": 0.9444246977698008,
+  "relative_lgbm_solo_auc": 0.9444765069514279,
+  "log_ratio_pairs": [
+    [
+      "amount_usd",
+      "account_balance_usd"
+    ],
+    [
+      "amount_usd",
+      "txn_count_last_24h"
+    ],
+    [
+      "velocity_score",
+      "txn_count_last_24h"
+    ],
+    [
+      "distance_from_home_km",
+      "hours_since_last_txn"
+    ],
+    [
+      "card_age_months",
+      "customer_age"
+    ]
+  ],
+  "median_context_pairs": [
+    [
+      "merchant_category",
+      "amount_usd"
+    ],
+    [
+      "merchant_category",
+      "merchant_risk_score"
+    ],
+    [
+      "channel",
+      "distance_from_home_km"
+    ],
+    [
+      "channel",
+      "velocity_score"
+    ],
+    [
+      "auth_method",
+      "amount_usd"
+    ],
+    [
+      "card_type",
+      "account_balance_usd"
+    ]
+  ],
+  "minimum_context_rows": 100,
+  "delta_e5": 3.6384860559568466,
+  "positive_subfolds": 4,
+  "subfold_deltas_e5": [
+    5.564822498449473,
+    3.531372715182002,
+    -2.1155828465846405,
+    3.0411503419647268,
+    8.656778339122262
+  ],
+  "meta_coefficients": [
+    0.6532903665079678,
+    0.5628515000324308,
+    0.5452369361323314,
+    0.599692981272306,
+    0.13136946746280495
+  ],
+  "runner_sha256": "567b8902e38dc3813d7f61e949c13594d149177e2831e7a69e1791fd160818ca",
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

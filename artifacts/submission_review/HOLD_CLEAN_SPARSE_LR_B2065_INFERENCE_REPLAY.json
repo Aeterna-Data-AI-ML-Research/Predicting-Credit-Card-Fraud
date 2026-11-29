@@ -1,0 +1,47 @@
+{
+  "verification": "CLEAN_B2065_VALIDATION_REPLAY_AND_TEST_CSV_PASS",
+  "outer_seed": 2065,
+  "ensemble_folds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "aggregation": "mean of four outer-head sigmoid probabilities",
+  "per_fold": [
+    {
+      "fold": 1,
+      "candidate_auc": 0.9482093640937532,
+      "candidate_max_abs_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "fold": 2,
+      "candidate_auc": 0.9500339664680155,
+      "candidate_max_abs_replay_error": 0.0
+    },
+    {
+      "fold": 3,
+      "candidate_auc": 0.9479621411778355,
+      "candidate_max_abs_replay_error": 8.881784197001252e-16
+    },
+    {
+      "fold": 4,
+      "candidate_auc": 0.9486089072734067,
+      "candidate_max_abs_replay_error": 8.881784197001252e-16
+    }
+  ],
+  "n_test": 299984,
+  "test_rank_spearman_vs_legacy_z0": 0.9684906315603397,
+  "transport_lock_sha256": "db16edf94a18f573756e7f8893b3c6c092516a8a932e1a75e5057ba1407a2e19",
+  "inference_runner_sha256": "2bbd359b0aae7a0c94afb1c6b3f3f61b9421fe18d8c370d0a70483b7010d3977",
+  "query_data_sha256": "10f516959020357b565abaaa4fd25baae97fc2f536d0805695bb7cc15c1660f0",
+  "test_score_sha256": "b02d5480b124c2ff5b1305319f31e2f77a8a0549313fe4d71df4f485bbfba57b",
+  "review_csv": "artifacts/submission_review/HOLD_clean_sparse_lr_B2065_review.csv",
+  "review_csv_sha256": "46071e0cb5ae28cb0835add30c426a94808e3dcb4963883353bd3e9549cb4069",
+  "independent_holdout": "PENDING",
+  "submission_ready": false,
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

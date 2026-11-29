@@ -1,0 +1,65 @@
+{
+  "scope": "fixed_historical_scores_only",
+  "weighted_delta_e5": 7.362311796910159,
+  "conditional_paired_delong_ci95_e5": [
+    3.139164753328023,
+    11.585458840492295
+  ],
+  "positive_folds": 4,
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "base_auc": 0.9524377475204286,
+      "candidate_auc": 0.9525202152312483,
+      "delta_e5": 8.246771081965587,
+      "paired_se_e5": 3.5730227297428505,
+      "fraud_placement_improved": 0.4358426005132592,
+      "fraud_placement_worsened": 0.43627031650983744
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "base_auc": 0.9570745047372902,
+      "candidate_auc": 0.9570824404794788,
+      "delta_e5": 0.7935742188602823,
+      "paired_se_e5": 4.973406583357577,
+      "fraud_placement_improved": 0.4751924721984602,
+      "fraud_placement_worsened": 0.41060735671514115
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "base_auc": 0.9526470472830909,
+      "candidate_auc": 0.9527193576167708,
+      "delta_e5": 7.231033367993689,
+      "paired_se_e5": 3.7655684900668467,
+      "fraud_placement_improved": 0.45038494439692045,
+      "fraud_placement_worsened": 0.4473909324208725
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "base_auc": 0.9479874584947322,
+      "candidate_auc": 0.9481192371799204,
+      "delta_e5": 13.177868518821079,
+      "paired_se_e5": 4.754302030677454,
+      "fraud_placement_improved": 0.4516680923866553,
+      "fraud_placement_worsened": 0.455945252352438
+    }
+  ],
+  "interval_excludes_zero_on_positive_side": true,
+  "interval_contains_gate_8e5": true,
+  "test_rank_spearman": 0.9962112075742029,
+  "test_absolute_percentile_move_p50_p95_p99": [
+    0.0030368286308603124,
+    0.024364632780414956,
+    0.09748446583817619
+  ],
+  "promotion_verdict": "NO-GO",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true,
+  "note": "Conditional fixed-score interval assumes independent rows and omits overlapping training fits and research selection."
+}

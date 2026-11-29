@@ -1,0 +1,271 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2180a-0cec-7810-bcbf-4a725485c87f
+--------
+user
+# Cursor → Codex Round93
+
+Cross-field fractional-precision likelihood F0 DEV (on frozen fieldwise B2091 recipe):
+- verdict = DEV_ADVANCE
+- base_auc = 0.9479014771336383; candidate_auc = 0.9479820988972837
+- Δe-5 = +8.062176364542761; positive_subfolds = 4/5
+- subfold_deltas_e5 = [16.749, 20.443, 2.411, 1.019, -1.898]
+Primary fieldwise dual-B PASS + HOLD CSV unchanged.
+HOLD; NO_SUBMIT; IA cohort PENDING.
+
+TASK: SINGLE next measurable experiment toward public >0.95726. Prefer highest-EV. ONE command. HOLD/NO_SUBMIT.
+codex
+The precision feature cleared the DEV gate by 0.062 × 10⁻⁵. I’ll check how to run a frozen transport comparison against the fieldwise control.
+exec
+/bin/bash -lc "sed -n '48,150p' /tmp/s6e11_isol/sealed_b_fieldwise_char_likelihood_2091.py; ls /tmp/s6e11_isol/*precision*" in /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud
+ succeeded in 0ms:
+    },
+    "primary": "fold-size-weighted mean of within-fold paired AUC differences",
+    "bootstrap": {"unit": "paired row within fold and class", "replicates": 1000, "seed": 2091},
+    "gate": {"min_delta": 8e-5, "min_positive_folds": 3, "min_loo": 0, "min_ci95_lower": 0},
+    "NO_SUBMIT": True, "SUBMIT_ARMED": False, "NO_GPU": True,
+    "cloud_spend_usd": 0, "tip_csvs": 0,
+}
+with lock_path.open("x") as handle:
+    handle.write(json.dumps(study, indent=2) + "\n")
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold
+
+frame = pd.read_csv(train_path, low_memory=False)
+labels = frame.pop("is_fraud").to_numpy()
+ids = frame.pop("id").to_numpy()
+panels = list(StratifiedKFold(5, shuffle=True, random_state=2091).split(frame, labels))
+candidate_code = compile(five_inner_runner, str(candidate_path), "exec")
+results, paired = [], []
+for fold in (1, 2, 3, 4):
+    print(f"Frozen B fold {fold}/4", flush=True)
+    train, valid = panels[fold]
+    namespace = {"__name__": "__sealed_b__", "frame": frame, "labels": labels, "ids": ids,
+                 "panel_train": train, "panel_valid": valid}
+    exec(candidate_code, namespace)
+    control = namespace["candidate"]
+    candidate = namespace["updated"]
+    assert len(namespace["outer_scores"]) == 5
+    observed = labels[valid]
+    assert np.isfinite(control).all() and np.isfinite(candidate).all()
+    base_auc = roc_auc_score(observed, control)
+    cand_auc = roc_auc_score(observed, candidate)
+    results.append({"fold": fold, "n": len(valid), "base_auc": base_auc,
+                    "candidate_auc": cand_auc, "delta_e5": (cand_auc - base_auc) * 1e5})
+    paired.append((valid, observed, control, candidate))
+    del namespace
+
+weights = np.array([item["n"] for item in results], dtype=float)
+deltas = np.array([item["delta_e5"] for item in results])
+weighted = float(np.average(deltas, weights=weights))
+loo = [
+    float(np.average(np.delete(deltas, index), weights=np.delete(weights, index)))
+    for index in range(len(deltas))
+]
+rng = np.random.default_rng(2091)
+bootstrap = np.zeros(1000)
+for weight, (_, observed, control, candidate) in zip(weights / weights.sum(), paired):
+    negative, positive = (np.flatnonzero(observed == label) for label in (0, 1))
+    for draw in range(len(bootstrap)):
+        sample = np.concatenate([rng.choice(negative, len(negative)), rng.choice(positive, len(positive))])
+        bootstrap[draw] += weight * (
+            roc_auc_score(observed[sample], candidate[sample])
+            - roc_auc_score(observed[sample], control[sample])
+        ) * 1e5
+ci = np.quantile(bootstrap, [0.025, 0.975]).tolist()
+wins = int(np.count_nonzero(deltas > 0))
+passed = weighted >= 8 and wins >= 3 and min(loo) > 0 and ci[0] > 0
+result = {
+    "scope": study["scope"], "lock_sha256": sha256(lock_path), "per_fold": results,
+    "weighted_delta_e5": weighted, "positive_folds": wins, "loo_delta_e5": loo,
+    "paired_ci95_e5": ci, "verdict": "B_TRANSPORT_PASS" if passed else "B_TRANSPORT_FAIL",
+    "milestone": "LOCAL_GATE_PASS",
+    "submission_decision": "HOLD",
+    "SUBMIT_ARMED": False, "NO_SUBMIT": True, "NO_GPU": True,
+}
+np.savez(
+    scores_path,
+    row_indices=np.concatenate([part[0] for part in paired]),
+    ids=np.concatenate([ids[part[0]] for part in paired]),
+    fold=np.concatenate([np.full(len(part[0]), item["fold"]) for item, part in zip(results, paired)]),
+    control=np.concatenate([part[2] for part in paired]),
+    candidate=np.concatenate([part[3] for part in paired]),
+)
+payload = json.dumps(result, indent=2)
+report_path.write_text(payload + "\n")
+with Path("logs/v47/CODEX_DS_REVIEW_NEXT.md").open("a") as handle:
+    handle.write(
+        "\n## Frozen fieldwise character likelihood XGB transport\n\n"
+        f"{result['verdict']}. Weighted within-fold Δe-5 {weighted:+.8f}, "
+        f"{wins}/4 positive, leave-one-fold-out Δe-5 {loo}, paired 95% interval {ci}. "
+        "Historical rows under SKF seed 2091. Independent holdout verification remains pending.\n"
+    )
+print(payload)
+/tmp/s6e11_isol/cross_field_precision_f0.sh
+/tmp/s6e11_isol/frozen_cross_field_precision_likelihood_f0.py
+
+codex
+Run one frozen **Protocol-B comparison at seed 2093** against the fieldwise B2091 recipe. The +8.06 × 10⁻⁵ DEV gain barely cleared the gate. Advance only if the new split yields at least +8 × 10⁻⁵, at least 3/4 positive folds, positive leave-one-fold-out means, and a paired 95% lower bound above zero. This uses examined rows. Independent A remains pending. HOLD / NO_SUBMIT.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -u - <<'PY'
+import gc
+import hashlib
+import json
+from pathlib import Path
+
+scratch = Path("/tmp/s6e11_isol")
+research = Path("artifacts/research_loop")
+logs = Path("logs/v47/codex_loop")
+control_path = scratch / "frozen_fieldwise_char_likelihood_runner_2089.py"
+candidate_path = scratch / "frozen_cross_field_precision_likelihood_f0.py"
+template = scratch / "sealed_b_fieldwise_char_likelihood_2091.py"
+driver = scratch / "sealed_b_cross_field_precision_2093.py"
+prior_lock = research / "SEALED_LOCK_FIELDWISE_CHAR_LIKELIHOOD_B2091.json"
+dev_report = logs / "P2_CROSS_FIELD_PRECISION_LIKELIHOOD_F0_DEV.json"
+
+def sha256(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+lock = json.loads(prior_lock.read_text())
+prior = json.loads((logs / "SEALED_B_FIELDWISE_CHAR_LIKELIHOOD_2091_TRANSPORT.json").read_text())
+dev = json.loads(dev_report.read_text())
+assert prior["verdict"] == "B_TRANSPORT_PASS"
+assert prior["lock_sha256"] == sha256(prior_lock)
+assert dev["verdict"] == "DEV_ADVANCE"
+assert sha256(control_path) == lock["candidate_runner_sha256"]
+assert sha256(candidate_path) == dev["runner_sha256"]
+assert sha256(scratch / "data/train.csv") == lock["data_sha256"]
+
+source = template.read_text().replace("2091", "2093")
+source = source.replace("FIELDWISE_CHAR_LIKELIHOOD", "CROSS_FIELD_PRECISION")
+source = source.replace("fieldwise_char_likelihood", "cross_field_precision")
+source = source.replace("Frozen fieldwise character likelihood XGB transport",
+                        "Frozen cross-field precision likelihood transport")
+source = source.replace("Dual-pass five-inner sparse LR stack", "Dual-pass fieldwise likelihood stack")
+source = source.replace(
+    "Same stack with fieldwise character-likelihood decimal XGB replacing decimal XGB",
+    "Same stack with one cross-field fractional-precision likelihood feature",
+)
+start = source.index('    "likelihood_base_runner_sha256"')
+end = source.index('    "data_sha256"', start)
+source = source[:start] + '''    "control_b2091_lock_sha256": sha256(prior_lock),
+    "candidate_dev_report_sha256": sha256(dev_report),
+    "transport_driver_sha256": sha256(driver),
+''' + source[end:]
+
+marker = '''    exec(candidate_code, namespace)
+    control = namespace["candidate"]
+    candidate = namespace["updated"]'''
+assert source.count(marker) == 1
+source = source.replace(marker, '''    exec(control_code, namespace)
+    control = namespace["updated"].copy()
+    del namespace
+    gc.collect()
+    namespace = {"__name__": "__sealed_b__", "frame": frame, "labels": labels, "ids": ids,
+                 "panel_train": train, "panel_valid": valid}
+    exec(candidate_code, namespace)
+    candidate = namespace["updated"].copy()''', 1)
+source = source.replace("results, paired = [], []",
+                        "control_code = compile(runner, str(control_path), 'exec')\nresults, paired = [], []", 1)
+source = source.replace("    del namespace\n\nweights", "    del namespace\n    gc.collect()\n\nweights", 1)
+with driver.open("x") as handle:
+    handle.write(source)
+
+exec(compile(source, str(driver), "exec"), dict(
+    __name__="__main__", gc=gc, driver=driver, control_path=control_path,
+    candidate_path=candidate_path, prior_lock=prior_lock, dev_report=dev_report,
+    frozen_sparse_lr_runner=control_path.read_text(),
+    five_inner_runner=candidate_path.read_text(),
+))
+PY
+```
+tokens used
+761,210
+Run one frozen **Protocol-B comparison at seed 2093** against the fieldwise B2091 recipe. The +8.06 × 10⁻⁵ DEV gain barely cleared the gate. Advance only if the new split yields at least +8 × 10⁻⁵, at least 3/4 positive folds, positive leave-one-fold-out means, and a paired 95% lower bound above zero. This uses examined rows. Independent A remains pending. HOLD / NO_SUBMIT.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -u - <<'PY'
+import gc
+import hashlib
+import json
+from pathlib import Path
+
+scratch = Path("/tmp/s6e11_isol")
+research = Path("artifacts/research_loop")
+logs = Path("logs/v47/codex_loop")
+control_path = scratch / "frozen_fieldwise_char_likelihood_runner_2089.py"
+candidate_path = scratch / "frozen_cross_field_precision_likelihood_f0.py"
+template = scratch / "sealed_b_fieldwise_char_likelihood_2091.py"
+driver = scratch / "sealed_b_cross_field_precision_2093.py"
+prior_lock = research / "SEALED_LOCK_FIELDWISE_CHAR_LIKELIHOOD_B2091.json"
+dev_report = logs / "P2_CROSS_FIELD_PRECISION_LIKELIHOOD_F0_DEV.json"
+
+def sha256(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+lock = json.loads(prior_lock.read_text())
+prior = json.loads((logs / "SEALED_B_FIELDWISE_CHAR_LIKELIHOOD_2091_TRANSPORT.json").read_text())
+dev = json.loads(dev_report.read_text())
+assert prior["verdict"] == "B_TRANSPORT_PASS"
+assert prior["lock_sha256"] == sha256(prior_lock)
+assert dev["verdict"] == "DEV_ADVANCE"
+assert sha256(control_path) == lock["candidate_runner_sha256"]
+assert sha256(candidate_path) == dev["runner_sha256"]
+assert sha256(scratch / "data/train.csv") == lock["data_sha256"]
+
+source = template.read_text().replace("2091", "2093")
+source = source.replace("FIELDWISE_CHAR_LIKELIHOOD", "CROSS_FIELD_PRECISION")
+source = source.replace("fieldwise_char_likelihood", "cross_field_precision")
+source = source.replace("Frozen fieldwise character likelihood XGB transport",
+                        "Frozen cross-field precision likelihood transport")
+source = source.replace("Dual-pass five-inner sparse LR stack", "Dual-pass fieldwise likelihood stack")
+source = source.replace(
+    "Same stack with fieldwise character-likelihood decimal XGB replacing decimal XGB",
+    "Same stack with one cross-field fractional-precision likelihood feature",
+)
+start = source.index('    "likelihood_base_runner_sha256"')
+end = source.index('    "data_sha256"', start)
+source = source[:start] + '''    "control_b2091_lock_sha256": sha256(prior_lock),
+    "candidate_dev_report_sha256": sha256(dev_report),
+    "transport_driver_sha256": sha256(driver),
+''' + source[end:]
+
+marker = '''    exec(candidate_code, namespace)
+    control = namespace["candidate"]
+    candidate = namespace["updated"]'''
+assert source.count(marker) == 1
+source = source.replace(marker, '''    exec(control_code, namespace)
+    control = namespace["updated"].copy()
+    del namespace
+    gc.collect()
+    namespace = {"__name__": "__sealed_b__", "frame": frame, "labels": labels, "ids": ids,
+                 "panel_train": train, "panel_valid": valid}
+    exec(candidate_code, namespace)
+    candidate = namespace["updated"].copy()''', 1)
+source = source.replace("results, paired = [], []",
+                        "control_code = compile(runner, str(control_path), 'exec')\nresults, paired = [], []", 1)
+source = source.replace("    del namespace\n\nweights", "    del namespace\n    gc.collect()\n\nweights", 1)
+with driver.open("x") as handle:
+    handle.write(source)
+
+exec(compile(source, str(driver), "exec"), dict(
+    __name__="__main__", gc=gc, driver=driver, control_path=control_path,
+    candidate_path=candidate_path, prior_lock=prior_lock, dev_report=dev_report,
+    frozen_sparse_lr_runner=control_path.read_text(),
+    five_inner_runner=candidate_path.read_text(),
+))
+PY
+```

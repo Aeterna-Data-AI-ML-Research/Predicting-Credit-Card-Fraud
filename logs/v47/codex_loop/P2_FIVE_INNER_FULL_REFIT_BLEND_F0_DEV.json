@@ -1,0 +1,24 @@
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "five_inner_ensemble_plus_full_outer_base_refit",
+  "base_auc": 0.9473875973195937,
+  "full_refit_only_auc": 0.9474014860472297,
+  "candidate_auc": 0.9474207990876957,
+  "fixed_refit_weight": 0.5,
+  "delta_e5": 3.3201768102064655,
+  "positive_subfolds": 4,
+  "subfold_deltas_e5": [
+    -8.234695496345257,
+    5.696763896601009,
+    5.1022880417361804,
+    11.596816265613263,
+    2.6055891676590726
+  ],
+  "verdict": "NO-GO",
+  "runner_sha256": "e118884ae46044ab1aaac6b8b6d5ce7c7aa203f805fde6881518cb066eaf89ca",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

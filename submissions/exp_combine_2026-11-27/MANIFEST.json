@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-27T19:06:44.344170+00:00",
+  "competition": "playground-series-s6e11",
+  "public_champion_pin": 0.95726,
+  "local_note": "No verified public lift yet; local B2091 ~0.949 Protocol-B. Submissions authorized by user to verify.",
+  "submissions": [
+    {
+      "file": "submissions/exp_combine_2026-11-27/sub1_B2091_fieldwise_char_primary.csv",
+      "sha256": "1002d2e52f5ed6e22950abd5c8122c461cb3a96661b50a968d5d89849de44894",
+      "recipe": "HOLD_clean_fieldwise_char_likelihood_B2091 exact",
+      "why": "Primary dual-B PASS (+49e-5) + exact inference replay; cleanest single lever from today"
+    },
+    {
+      "file": "submissions/exp_combine_2026-11-27/sub2_rankmix_B2091_B2071_B2065_z0.csv",
+      "sha256": "b07e4cf5222faff06a822669aa1c06163b9c208f9234889d9f2fa2add906fad3",
+      "recipe": "rank_avg(B2091,B2071,B2065)*0.65 + rank(z0)*0.35 then mild logit mix toward B2091",
+      "why": "Combine today dual-B PASS family (char + sparse-LR) with z0 sovereign anchor for diversity"
+    }
+  ],
+  "excluded": [
+    "B2095 sparse-char-tree \u2014 Protocol-B FAIL, no deployable test CSV"
+  ]
+}

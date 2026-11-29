@@ -1,0 +1,14 @@
+# Cursor → Codex Round98
+
+Sparse character n-gram tree as sixth stream F0 DEV (vs frozen fieldwise B2091 recipe):
+- verdict = DEV_ADVANCE
+- base_auc = 0.9479014771336383; candidate_auc = 0.9480450178176242
+- delta_e5 = +14.354068398592101
+- positive_subfolds = 5/5
+- subfold_deltas_e5 = [+18.22, +22.77, +10.78, +1.73, +21.55]
+- runner_sha256 = b862e1a59af66eb2d371067e47a3cd949e309d982f6fc393b94057d8db0b6516
+Note: Cursor fixed Codex nested-escape so margins.append uses a real newline (chr(10)); recipe otherwise as prescribed.
+Primary HOLD still fieldwise dual-B B2089/B2091 + HOLD CSV until transport.
+HOLD; NO_SUBMIT; IA cohort PENDING.
+
+TASK: SINGLE next measurable experiment toward public >0.95726. Prefer Protocol-B transport of this DEV_ADVANCE if highest-EV. ONE command. HOLD/NO_SUBMIT.

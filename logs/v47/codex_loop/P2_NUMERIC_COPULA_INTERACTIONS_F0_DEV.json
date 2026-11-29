@@ -1,0 +1,21 @@
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "base_auc": 0.9479014771336383,
+  "candidate_auc": 0.9477087415070453,
+  "delta_e5": -19.273562659294363,
+  "positive_subfolds": 0,
+  "subfold_deltas_e5": [
+    -5.223327115000398,
+    -17.781043715436873,
+    -21.513610858925336,
+    -29.299266849414085,
+    -22.104729595473493
+  ],
+  "runner_sha256": "06d0b5eade60c5425ebadf66a782af3bd65871ad0a5c1fcae9e1962e4258047c",
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

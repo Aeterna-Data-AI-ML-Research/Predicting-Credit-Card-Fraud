@@ -287,3 +287,247 @@ NO-GO. Folds1–4 weighted Δe-5 -5.20988932, 0/4 positive, LOO [-5.797068990494
 ## Champion 14-stream rank-Gaussian diagnostic
 
 NO-GO. Folds1–4 weighted Δe-5 -3.01054840, 0/4 positive, LOO [-3.9386635859672836, -1.7429218161539122, -2.5798930068080907, -3.7807151803607533]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion L7 order-quantile block replacement
+
+NO-GO. Folds1–4 weighted Δe-5 -0.04357822, 2/4 positive, LOO [-0.0030036090318633535, -0.886478953206667, 0.9648835060086884, -0.24971383996523022]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion 14-stream family dropout diagnostic
+
+NO-GO. Folds1–4 weighted Δe-5 -71.56064840, 0/4 positive, LOO [-74.99576729345091, -81.80826327975159, -60.845040168799876, -68.5935228708486]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion nested C selection diagnostic
+
+NO-GO. Folds1–4 weighted Δe-5 -1.56198027, 1/4 positive, LOO [-0.546346124326765, -1.4238142504563456, -2.761870284617718, -1.5158904029736557]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion own-telgb residual diagnostic
+
+NO-GO. Folds1–4 weighted Δe-5 +0.00000000, 0/4 positive, LOO [0.0, 0.0, 0.0, 0.0]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion own-teglm AUC residual diagnostic
+
+NO-GO. Folds1–4 weighted Δe-5 -1.11687648, 0/4 positive, LOO [-0.9556655334974629, -1.4891686399269115, -0.5335031064294486, -1.4891686399269115]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion masked-tabular NADE AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 +0.19443190, 3/4 positive, LOO [0.2390458492781041, 0.6375936950446063, -0.28637858460189847, 0.1874666322287943]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion IDF Bayes graph AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 +0.20336505, 2/4 positive, LOO [1.0126305322340674, -0.6799549395789899, -0.3620902465824768, 0.8428748359638286]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion reverse-order GPT-2 AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 -0.83210327, 0/4 positive, LOO [-1.1094710301066495, 0.0, -1.1094710301066495, -1.1094710301066495]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion forward GPT-2 3-epoch AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 -3.06492408, 0/4 positive, LOO [-4.086565437255719, -0.12687658811350033, -4.067922346754719, -3.9783319396432173]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion D27 empirical-Bayes zone AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 +1.26858463, 2/4 positive, LOO [1.9081203125104196, 0.1343338243124196, 2.0511542457154106, 0.980730132926766]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion train-fraud collision AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 +0.58531536, 3/4 positive, LOO [0.6598618309168931, 1.0576846676083977, -0.13940888784110445, 0.7631238377288814]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion competition-label graph GLM residual
+
+NO-GO. Folds1–4 weighted Δe-5 +1.12697482, 4/4 positive, LOO [1.4836792855040433, 0.9415796428990931, 0.6325186315196222, 1.4501217226015053]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion 14-stream tail-spline head
+
+NO-GO. Folds1–4 weighted Δe-5 -2.95920222, 0/4 positive, LOO [-3.0710348687105578, -2.4687594728844964, -3.614377384012861, -2.6826371500014248]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion 14-stream covariate-shift weighting
+
+NO-GO. Folds1–4 weighted Δe-5 -0.32664248, 1/4 positive, LOO [-0.4278589269287221, -0.7858062645064537, -0.27477843939823404, 0.18187370508145526]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion 14-stream class-covariance head
+
+NO-GO. Folds1–4 weighted Δe-5 -143.76083249, 0/4 positive, LOO [-149.20179255883957, -168.7405799829844, -109.27202132932447, -147.82893608908572]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion frozen-head raw shallow-booster residual
+
+NO-GO. Folds1–4 weighted Δe-5 -1.47707652, 0/4 positive, LOO [-1.755039824976231, -1.4452538045217622, -1.7311145255013058, -0.9768979421250397]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion original-fraud graph AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 -0.60597812, 0/4 positive, LOO [-0.8079708276616712, -0.8079708276616712, 0.0, -0.8079708276616712]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Champion original-fraud token count AUC residual
+
+NO-GO. Folds1–4 weighted Δe-5 -0.61102729, 0/4 positive, LOO [-0.8147030547855927, -0.8147030547855927, 0.0, -0.8147030547855927]. Control repro max|Δ| vs saved z0 = 0.000e+00. NO_SUBMIT.
+
+## Frozen hard-negative fixed-score audit
+
+Historical folds 1–4 weighted Δe-5 +7.36231180. Conditional paired 95% interval [np.float64(3.139164753328023), np.float64(11.585458840492295)]. Test rank Spearman 0.99621121. Original promotion verdict NO-GO. Submissions HOLD. NO_SUBMIT.
+
+## Fixed hard-negative plus graph correction
+
+Historical folds 1–4. Δe-5 vs z0 +8.45060220, vs hard-negative alone +1.08829041, 4/4 positive, LOO [8.517820903271764, 10.42925554298746, 8.014146741641692, 6.841185631116057], DEV_GATE_PASS. Submissions HOLD. NO_SUBMIT.
+
+## Frozen hard-negative plus graph proxy B transport
+
+B_TRANSPORT_PASS. Weighted within-fold Δe-5 +11.19059275, 4/4 positive, leave-one-fold-out Δe-5 [12.016093262590122, 9.973846271219927, 12.935715487786641, 9.836715983328286], paired 95% interval [6.182540132388809, 16.231325154103523]. Historical rows under SKF seed 2049. Independent holdout verification remains pending.
+
+## Frozen hard-negative plus graph proxy B transport
+
+B_TRANSPORT_FAIL. Weighted within-fold Δe-5 +4.90383192, 4/4 positive, leave-one-fold-out Δe-5 [6.132437474008305, 5.990957131681482, 3.738664654007185, 3.7532684082353107], paired 95% interval [-0.9798342288779014, 10.99107866908304]. Historical rows under SKF seed 2051. Independent holdout verification remains pending.
+
+## Exact hard-negative plus graph finalist replay
+
+Exact OOF and test scores reproduced. Historical folds 1–4 Δe-5 +8.45060220, conditional paired 95% interval [np.float64(3.4405451048551523), np.float64(13.460659304653335)]. HOLD-only CSV round-trip passed, SHA-256 b55ccd829ef40434a23f397893c5bdb6e9f848f0341cd47b675d1c43f9470156. Independent holdout and submission readiness remain pending. NO_SUBMIT.
+
+## Exact-stream outer-isolation rebuild checkpoint
+
+Replayed legacy zone OOF and test arrays exactly. Regenerated zone inner OOF, outer validation and test features under five distinct outer training partitions. CPU nested contract verified for 1/14 streams. The readiness report lists requirements for the remaining streams. Independent A pending. HOLD / NO_SUBMIT.
+
+## CPU-isolated P4 L4.3 substitute
+
+Rebuilt the nine step-grid features and fixed ridge learner using nested raw LR offsets. Held-fold Spearman vs legacy P4: [0.6986601403846637, 0.010579075504383752, 0.8170105622610061, 0.6922480833188785, 0.5325344241531701]. Exact stream count remains 1/14. Independent A pending. HOLD / NO_SUBMIT.
+
+## Finalist P4 L4.3 CPU substitution screen
+
+Historical folds 1–4 Δe-5 vs frozen finalist -1.08801853; vs z0 +7.36258368. Test rank Spearman 0.99998803. One-stream substitution. Independent A pending. HOLD / NO_SUBMIT.
+
+## Exact P4 offset lineage audit
+
+Verified 5 explicit external members in V4p cache metadata. The selected GLM offset is glm_quad. Offset calibration includes every scored row in folds 1–4, and all-fold AUC selected the P4 tracks. An exact rebuild under the current locks is blocked. Clean offsets define a new recipe. Frozen finalist retained. Independent A pending. HOLD / NO_SUBMIT.
+
+## Frozen finalist ID-block sensitivity
+
+Historical Δe-5 +8.45060220. Conditional block multiplier 95% interval [3.5714883882777526, 13.383608862551792]. Leave-ID-segment-out Δe-5 [5.749368792227328, 8.878298885902202, 7.143763266644494, 9.406962238671326, 11.075497119706535]. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean multiresolution sparse LR replacement
+
+Historical Fold-0. Control 0.9468323528460475, candidate 0.9471970065502230, Δe-5 +36.46537042, 4/5 positive, DEV_ADVANCE. HOLD / NO_SUBMIT.
+
+## Frozen multiscale sparse LR replacement transport
+
+B_TRANSPORT_PASS. Weighted within-fold Δe-5 +43.18757361, 4/4 positive, leave-one-fold-out Δe-5 [37.92978190993631, 38.495703279284314, 49.26322734208529, 47.06158192695116], paired 95% interval [26.704203586868434, 59.99563830915238]. Historical rows under SKF seed 2061. Independent holdout verification remains pending.
+
+## Frozen sparse LR stack pairwise-head transport
+
+B_TRANSPORT_FAIL. Weighted within-fold Δe-5 +3.99350534, 3/4 positive, leave-one-fold-out Δe-5 [5.8064941084586446, 2.5176457990790566, 3.0913351228104937, 4.558546345027429], paired 95% interval [-1.3736365018431755, 9.22392925057011]. Historical rows under SKF seed 2063. Independent holdout verification remains pending.
+
+## Clean multiscale LightGBM replacement
+
+Historical Fold-0. Control 0.9471970065502230, candidate 0.9472435033246143, Δe-5 +4.64967744, 3/5 positive, NO-GO. HOLD / NO_SUBMIT.
+
+## Reference-weighted sparse LR replacement
+
+Historical Fold-0. Δe-5 +0.30214510, 2/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Frozen multiscale sparse LR replacement transport
+
+B_TRANSPORT_PASS. Weighted within-fold Δe-5 +57.43431266, 4/4 positive, leave-one-fold-out Δe-5 [53.68433268108467, 61.7854805117224, 51.91634626548295, 62.35109116289697], paired 95% interval [40.16257682211678, 73.48520182319635]. Historical rows under SKF seed 2065. Independent holdout verification remains pending.
+
+## Clean sparse LR B2065 inference replay
+
+Replayed all four validation folds and materialized a HOLD-only CSV, SHA-256 46071e0cb5ae28cb0835add30c426a94808e3dcb4963883353bd3e9549cb4069. Test Spearman vs legacy z0 0.96849063. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean decimal-position XGB replacement
+
+Historical Fold-0. Control 0.9471970065502230, candidate 0.9472863787096374, Δe-5 +8.93721594, 5/5 positive, DEV_ADVANCE. Independent A pending. HOLD / NO_SUBMIT.
+
+## Frozen decimal-position XGB replacement transport
+
+B_TRANSPORT_FAIL. Weighted within-fold Δe-5 +5.07356172, 3/4 positive, leave-one-fold-out Δe-5 [2.598950388206973, 3.3576205987725, 9.75561853965301, 4.582057353615571], paired 95% interval [-0.3729142436528082, 10.05034249657588]. Historical rows under SKF seed 2067. Independent holdout verification remains pending.
+
+## Clean sparse-LR stack with five inner base folds
+
+Historical Fold-0. Control 0.9471970065502230, candidate 0.9473875973195937, Δe-5 +19.05907694, 5/5 positive, DEV_ADVANCE. Independent A pending. HOLD / NO_SUBMIT.
+
+## Frozen sparse LR five-inner-fold transport
+
+B_TRANSPORT_PASS. Weighted within-fold Δe-5 +11.86267616, 3/4 positive, leave-one-fold-out Δe-5 [9.843344637709233, 11.627591971138017, 8.826985487372005, 17.152782558519746], paired 95% interval [3.279781811960161, 20.853801763645944]. Historical rows under SKF seed 2069. Independent holdout verification remains pending.
+
+## Frozen sparse LR five-inner-fold transport
+
+B_TRANSPORT_PASS. Weighted within-fold Δe-5 +12.39058634, 3/4 positive, leave-one-fold-out Δe-5 [8.551585611638046, 10.42252331587834, 13.222197645116712, 17.36603879928985], paired 95% interval [5.158801425401218, 19.61243993087114]. Historical rows under SKF seed 2071. Independent holdout verification remains pending.
+
+## Clean five-inner sparse-LR B2071 inference replay
+
+Replayed all four candidate validation folds and materialized a HOLD-only CSV, SHA-256 1adcc7abb17b6fdb466bd66f861cc55bde982940d47cc42d1d65829e895c03ce. Test Spearman vs three-inner B2065 0.99954182. Independent A pending. HOLD / NO_SUBMIT.
+
+## Independent A clean sparse-LR preregistration
+
+Frozen both deployable review arms. At +12e-5 and 80% planning power, the independent-row scenario requires 448,876 rows and about 7,497 frauds. Cohort eligibility and evaluation remain pending. HOLD / NO_SUBMIT.
+
+## Five-inner stack plus full outer-training refit
+
+Historical Fold-0. Control 0.9473875973195937, full refit alone 0.9474014860472297, fixed blend 0.9474207990876957. Δe-5 +3.32017681, 4/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean decimal XGB with cross-fitted sparse-LR offset
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9476109173667798, Δe-5 +22.33200472, 4/5 positive, DEV_ADVANCE. Independent A pending. HOLD / NO_SUBMIT.
+
+## Frozen decimal XGB sparse-LR-offset transport
+
+B_TRANSPORT_FAIL. Weighted within-fold Δe-5 +7.65601815, 3/4 positive, leave-one-fold-out Δe-5 [6.861485885223396, 4.904582819235485, 10.466852442151769, 8.391151460610907], paired 95% interval [-4.165208207340259, 19.522323892185653]. Historical rows under SKF seed 2077. Independent holdout verification remains pending.
+
+## Clean native-categorical decimal CatBoost replacement
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9470851724512610, Δe-5 -30.24248683, 0/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean sparse LR decimal digit crosses
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9472640597605715, Δe-5 -12.35375590, 1/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean raw XGBoost pairwise-objective replacement
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9473477931214336, Δe-5 -3.98041982, 2/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean decimal XGB token-support replacement
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9474284179935678, Δe-5 +4.08206740, 3/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean five-inner versus legacy z0 matched gap
+
+Historical folds 1–4 clean-minus-z0 Δe-5 -386.86875226. Fraud-stratum contributions {'no_flags': -229.7494463095338, 'one_flag': -136.51208818609356, 'two_or_more_flags': -20.607217761973356}. Retrospective comparator. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean low-flag-weighted decimal XGB replacement
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9473803887342338, Δe-5 -0.72085854, 3/5 positive, NO-GO. Fraud-stratum changes: {'no_flags': {'frauds': 809, 'delta_e5_per_fraud': 14.612587073997995, 'contribution_to_total_delta_e5': 5.058443706831142}, 'one_flag': {'frauds': 986, 'delta_e5_per_fraud': -2.9758082774919408, 'contribution_to_total_delta_e5': -1.2555185971788847}, 'two_or_more_flags': {'frauds': 542, 'delta_e5_per_fraud': -19.50568704771767, 'contribution_to_total_delta_e5': -4.523783645640984}}. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean zero-flag decimal XGB expert
+
+Historical Fold-0. Δe-5 +0.07802307, 2/5 positive, NO-GO. Fraud-stratum contributions {'no_flags': -0.5663666462144187, 'one_flag': 0.5753812635251879, 'two_or_more_flags': 0.06900844975827294}. Flagged scores unchanged. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean transaction-relative LightGBM replacement
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9474239821801532, Δe-5 +3.63848606, 4/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Joint relative LightGBM and decimal-support XGB replacement
+
+Historical Fold-0. Joint Δe-5 +7.92353777, 3/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean decimal XGB three-seed replacement
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9473940878440574, Δe-5 +0.64905245, 2/5 positive, NO-GO. Independent A pending. HOLD / NO_SUBMIT.
+
+## Clean fieldwise character likelihood XGB
+
+Historical Fold-0. Control 0.9473875973195937, candidate 0.9479014771336383, Δe-5 +51.38798140, 5/5 positive, DEV_ADVANCE. Independent A pending. HOLD / NO_SUBMIT.
+
+## Frozen fieldwise character likelihood XGB transport
+
+B_TRANSPORT_PASS. Weighted within-fold Δe-5 +43.75797450, 4/4 positive, leave-one-fold-out Δe-5 [39.84401301321272, 47.254330768168685, 47.326417384763175, 40.607136850952706], paired 95% interval [31.983113122801203, 55.199378966340475]. Historical rows under SKF seed 2089. Independent holdout verification remains pending.
+
+## Frozen fieldwise character likelihood XGB transport
+
+B_TRANSPORT_PASS. Weighted within-fold Δe-5 +49.15639208, 4/4 positive, leave-one-fold-out Δe-5 [52.28516873915975, 44.68593433383609, 48.14060257591901, 51.513862656149556], paired 95% interval [37.15662122782036, 61.35432926678945]. Historical rows under SKF seed 2091. Independent holdout verification remains pending.
+
+## Fieldwise character-likelihood B2091 inference replay
+
+Replayed all four candidate validation folds and materialized a HOLD-only CSV, SHA-256 bfad12d8abbb2443a147c6568b5e18417b0d9600bfde5c8119b6ddab0803fb30. Test Spearman vs five-inner B2071 0.99843403. Memory-light per-fold mode due to host OOM on concatenated train+test. Independent A pending. HOLD / NO_SUBMIT.
+
+## Frozen cross-field precision likelihood transport
+
+B_TRANSPORT_FAIL. Weighted within-fold Δe-5 -0.80576991, 1/4 positive, leave-one-fold-out Δe-5 [-1.0654526219918323, -1.110299611909819, -0.6360401041627385, -0.41128729093564687], paired 95% interval [-5.396094953634897, 3.9410891297227124]. Historical rows under SKF seed 2093. Independent holdout verification remains pending.
+
+## Frozen sparse character trigram tree transport
+
+B_TRANSPORT_FAIL. Weighted within-fold Δe-5 +7.03543628, 4/4 positive, leave-one-fold-out Δe-5 [6.41943749496073, 6.534299646972682, 7.0211950271570345, 8.166812938289098], paired 95% interval [2.719661809862037, 11.360870195078684]. Historical rows under SKF seed 2095. Independent holdout verification remains pending.

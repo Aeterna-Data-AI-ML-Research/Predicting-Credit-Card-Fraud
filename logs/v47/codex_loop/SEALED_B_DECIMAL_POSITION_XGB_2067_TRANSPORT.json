@@ -1,0 +1,52 @@
+{
+  "scope": "B_decimal_position_xgb_replacement_previously_examined_rows",
+  "lock_sha256": "94e6a5dbb61122a3b5a7cf7d18822c477ebbfed848e71ba05ef9fcbd3280db2c",
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "base_auc": 0.9507173755579613,
+      "candidate_auc": 0.9508423495151176,
+      "delta_e5": 12.497395715627135
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "base_auc": 0.944347587720184,
+      "candidate_auc": 0.9444498015710233,
+      "delta_e5": 10.221385083930556
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "base_auc": 0.9517232137908955,
+      "candidate_auc": 0.9516334877035084,
+      "delta_e5": -8.972608738710974
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "base_auc": 0.9463804738086764,
+      "candidate_auc": 0.9464459545568704,
+      "delta_e5": 6.548074819401339
+    }
+  ],
+  "weighted_delta_e5": 5.073561720062013,
+  "positive_folds": 3,
+  "loo_delta_e5": [
+    2.598950388206973,
+    3.3576205987725,
+    9.75561853965301,
+    4.582057353615571
+  ],
+  "paired_ci95_e5": [
+    -0.3729142436528082,
+    10.05034249657588
+  ],
+  "verdict": "B_TRANSPORT_FAIL",
+  "milestone": "LOCAL_GATE_PASS",
+  "submission_decision": "HOLD",
+  "SUBMIT_ARMED": false,
+  "NO_SUBMIT": true,
+  "NO_GPU": true
+}

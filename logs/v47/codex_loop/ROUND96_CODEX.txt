@@ -1,0 +1,164 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2180a-0cec-7810-bcbf-4a725485c87f
+--------
+user
+# Cursor → Codex Round96
+
+Local numeric spacing (1st/16th distinct-neighbor radius) F0 DEV vs frozen fieldwise B2091 recipe:
+- verdict = NO-GO
+- base_auc = 0.9479014771336383; candidate_auc = 0.9478502492394033
+- delta_e5 = −5.122789423495089
+- positive_subfolds = 3/5
+- subfold_deltas_e5 = [+12.58, +5.58, −27.60, −20.53, +3.34]
+Prior Round95 char-logistic: +9.00e-5 but 3/5 (NO-GO). Precision B2093 FAIL.
+Primary finalist unchanged: fieldwise char dual-B PASS (B2089 +43.76, B2091 +49.16) + HOLD CSV.
+HOLD; NO_SUBMIT; IA cohort PENDING.
+
+TASK: SINGLE next measurable experiment toward public >0.95726. Prefer highest-EV. ONE command. HOLD/NO_SUBMIT.
+codex
+Keep B2091 on HOLD. Next, test **cross-field numeric interactions** on historical Fold-0. For each pair of numeric fields, estimate whether their quantile bins co-occur more often in fraud than in legitimate transactions after accounting for each field’s marginal frequency. Fit the bins and interaction tables inside each training split. Keep the stack fixed and require +8 × 10⁻⁵ and at least 4/5 positive subfolds. NO_SUBMIT.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -u - <<'PY'
+from pathlib import Path
+
+template = Path("/tmp/s6e11_isol/cross_field_precision_f0.sh")
+source = template.read_text().split("<<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
+source = source.replace("CROSS_FIELD_PRECISION_LIKELIHOOD", "NUMERIC_COPULA_INTERACTIONS")
+source = source.replace("cross_field_precision_likelihood", "numeric_copula_interactions")
+source = source.replace("_cross_field_precision_dev", "_numeric_copula_interactions_dev")
+start = source.index("    # One ordered tuple per row.")
+end = source.index("''' + marker, 1)", start)
+source = source[:start] + '''    from itertools import combinations
+
+    pairs = list(combinations(range(len(decimal_fields)), 2))
+    fit_values = fit_frame[decimal_fields].to_numpy(dtype=float)
+    score_values = score_frame[decimal_fields].to_numpy(dtype=float)
+
+    def numeric_interactions(reference, observed, queries):
+        # Eight numeric bins plus a separate nonfinite bin.
+        n_bins = 9
+        reference_bins, query_bins = [], []
+        for column in range(reference.shape[1]):
+            values = reference[:, column]
+            finite = values[np.isfinite(values)]
+            edges = np.unique(np.quantile(finite, np.arange(1, 8) / 8)) if finite.size else []
+
+            def encode(values):
+                codes = np.searchsorted(edges, values, side="left")
+                codes[~np.isfinite(values)] = n_bins - 1
+                return codes
+
+            reference_bins.append(encode(values))
+            query_bins.append(encode(queries[:, column]))
+
+        output = np.empty((len(queries), len(pairs)))
+        positive = observed == 1
+        for index, (left, right) in enumerate(pairs):
+            cell = reference_bins[left] * n_bins + reference_bins[right]
+            query_cell = query_bins[left] * n_bins + query_bins[right]
+            tables = []
+            for mask in (positive, ~positive):
+                counts = np.bincount(cell[mask], minlength=n_bins**2).reshape(n_bins, n_bins)
+                row = counts.sum(axis=1) + 1
+                col = counts.sum(axis=0) + 1
+                independence = np.outer(row / row.sum(), col / col.sum())
+                smoothed = (counts + 500 * independence) / (counts.sum() + 500)
+                tables.append(np.log(smoothed / independence).ravel())
+            output[:, index] = (tables[0] - tables[1])[query_cell]
+        return output
+
+    interaction_oof = np.full((len(fit_rows), len(pairs)), np.nan)
+    for reference, query in likelihood_splits:
+        interaction_oof[query] = numeric_interactions(
+            fit_values[reference], fit_labels[reference], fit_values[query],
+        )
+    interaction_score = numeric_interactions(fit_values, fit_labels, score_values)
+    assert np.isfinite(interaction_oof).all() and np.isfinite(interaction_score).all()
+    for index, (left, right) in enumerate(pairs):
+        name = f"numeric_interaction__{decimal_fields[left]}__{decimal_fields[right]}"
+        char_fit[name] = interaction_oof[:, index]
+        char_score[name] = interaction_score[:, index]
+    assert char_fit.shape[1] == char_score.shape[1] == 27
+''' + source[end:]
+exec(compile(source, "<numeric_copula_interactions_f0>", "exec"))
+PY
+```
+tokens used
+816,271
+Keep B2091 on HOLD. Next, test **cross-field numeric interactions** on historical Fold-0. For each pair of numeric fields, estimate whether their quantile bins co-occur more often in fraud than in legitimate transactions after accounting for each field’s marginal frequency. Fit the bins and interaction tables inside each training split. Keep the stack fixed and require +8 × 10⁻⁵ and at least 4/5 positive subfolds. NO_SUBMIT.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python -u - <<'PY'
+from pathlib import Path
+
+template = Path("/tmp/s6e11_isol/cross_field_precision_f0.sh")
+source = template.read_text().split("<<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
+source = source.replace("CROSS_FIELD_PRECISION_LIKELIHOOD", "NUMERIC_COPULA_INTERACTIONS")
+source = source.replace("cross_field_precision_likelihood", "numeric_copula_interactions")
+source = source.replace("_cross_field_precision_dev", "_numeric_copula_interactions_dev")
+start = source.index("    # One ordered tuple per row.")
+end = source.index("''' + marker, 1)", start)
+source = source[:start] + '''    from itertools import combinations
+
+    pairs = list(combinations(range(len(decimal_fields)), 2))
+    fit_values = fit_frame[decimal_fields].to_numpy(dtype=float)
+    score_values = score_frame[decimal_fields].to_numpy(dtype=float)
+
+    def numeric_interactions(reference, observed, queries):
+        # Eight numeric bins plus a separate nonfinite bin.
+        n_bins = 9
+        reference_bins, query_bins = [], []
+        for column in range(reference.shape[1]):
+            values = reference[:, column]
+            finite = values[np.isfinite(values)]
+            edges = np.unique(np.quantile(finite, np.arange(1, 8) / 8)) if finite.size else []
+
+            def encode(values):
+                codes = np.searchsorted(edges, values, side="left")
+                codes[~np.isfinite(values)] = n_bins - 1
+                return codes
+
+            reference_bins.append(encode(values))
+            query_bins.append(encode(queries[:, column]))
+
+        output = np.empty((len(queries), len(pairs)))
+        positive = observed == 1
+        for index, (left, right) in enumerate(pairs):
+            cell = reference_bins[left] * n_bins + reference_bins[right]
+            query_cell = query_bins[left] * n_bins + query_bins[right]
+            tables = []
+            for mask in (positive, ~positive):
+                counts = np.bincount(cell[mask], minlength=n_bins**2).reshape(n_bins, n_bins)
+                row = counts.sum(axis=1) + 1
+                col = counts.sum(axis=0) + 1
+                independence = np.outer(row / row.sum(), col / col.sum())
+                smoothed = (counts + 500 * independence) / (counts.sum() + 500)
+                tables.append(np.log(smoothed / independence).ravel())
+            output[:, index] = (tables[0] - tables[1])[query_cell]
+        return output
+
+    interaction_oof = np.full((len(fit_rows), len(pairs)), np.nan)
+    for reference, query in likelihood_splits:
+        interaction_oof[query] = numeric_interactions(
+            fit_values[reference], fit_labels[reference], fit_values[query],
+        )
+    interaction_score = numeric_interactions(fit_values, fit_labels, score_values)
+    assert np.isfinite(interaction_oof).all() and np.isfinite(interaction_score).all()
+    for index, (left, right) in enumerate(pairs):
+        name = f"numeric_interaction__{decimal_fields[left]}__{decimal_fields[right]}"
+        char_fit[name] = interaction_oof[:, index]
+        char_score[name] = interaction_score[:, index]
+    assert char_fit.shape[1] == char_score.shape[1] == 27
+''' + source[end:]
+exec(compile(source, "<numeric_copula_interactions_f0>", "exec"))
+PY
+```

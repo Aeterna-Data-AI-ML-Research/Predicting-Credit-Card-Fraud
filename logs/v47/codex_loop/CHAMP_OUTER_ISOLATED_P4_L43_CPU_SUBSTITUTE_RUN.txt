@@ -1,0 +1,91 @@
+Outer 0, inner 1/3
+Outer 0, inner 2/3
+Outer 0, inner 3/3
+Outer 1, inner 1/3
+Outer 1, inner 2/3
+Outer 1, inner 3/3
+Outer 2, inner 1/3
+Outer 2, inner 2/3
+Outer 2, inner 3/3
+Outer 3, inner 1/3
+Outer 3, inner 2/3
+Outer 3, inner 3/3
+Outer 4, inner 1/3
+Outer 4, inner 2/3
+Outer 4, inner 3/3
+{
+  "verification": "P4_L43_CPU_SUBSTITUTE_ISOLATION_CONTRACT_PASS",
+  "legacy_stream": "P4_L4.3_pure5f",
+  "feature_source_sha256": "46e01c1c26a2cdd7a50a266f11dadada5d280d78c8a0b9a9b5d689283337661f",
+  "substitute": "legacy nine step-grid features, Ridge(alpha=500), cross-fitted raw LR offset",
+  "outer_seed": 42,
+  "inner_seed": 2026,
+  "offset_seed": 2053,
+  "exact_streams_verified": 1,
+  "cpu_isolated_substitutes": 1,
+  "total_streams": 14,
+  "per_fold": [
+    {
+      "fold": 0,
+      "inner_oof_rows": 559968,
+      "held_rows": 139992,
+      "held_spearman_vs_legacy": 0.6986601403846637,
+      "test_spearman_vs_legacy_ensemble": 0.6180569976668754,
+      "held_sd": 0.0005338187378877503,
+      "test_sd": 3806650.34150416,
+      "held_sha256": "049b260327cf384236de9d178ab1aa79519b4dafa75c80d5f30a0509f51d7086",
+      "test_sha256": "62e1f171e14ab286666dd4c15f4cd065875a3364278b8ce2b751219a75fc2724"
+    },
+    {
+      "fold": 1,
+      "inner_oof_rows": 559968,
+      "held_rows": 139992,
+      "held_spearman_vs_legacy": 0.010579075504383752,
+      "test_spearman_vs_legacy_ensemble": 0.3879520020233606,
+      "held_sd": 0.00040881369170428896,
+      "test_sd": 2130076.3060590653,
+      "held_sha256": "01151a7726cba14254456b7e6472eb467333f91849e8d088ab28f2ce95f5c600",
+      "test_sha256": "b64e556b8104bb17674c197996484c8e9d7da2d29332cfe053b32c026452cdfd"
+    },
+    {
+      "fold": 2,
+      "inner_oof_rows": 559968,
+      "held_rows": 139992,
+      "held_spearman_vs_legacy": 0.8170105622610061,
+      "test_spearman_vs_legacy_ensemble": 0.5383591732923334,
+      "held_sd": 0.0006028386421711782,
+      "test_sd": 3044956.467777678,
+      "held_sha256": "d64d4c52957acfeaa90f20ccc7e34830a69d9d24e970084a511607285e0f2413",
+      "test_sha256": "b6cc71e15fd3324bfadacda36e2c4090dc2ae37d1e6bd13f2ec45585782e0a85"
+    },
+    {
+      "fold": 3,
+      "inner_oof_rows": 559968,
+      "held_rows": 139992,
+      "held_spearman_vs_legacy": 0.6922480833188785,
+      "test_spearman_vs_legacy_ensemble": 0.5321130182265016,
+      "held_sd": 0.0006267753347093039,
+      "test_sd": 3189449.4659472085,
+      "held_sha256": "50dbd010b83b1b6067f11e977a56eb1aae9aeeb7a4dacada7e3a781395c276dd",
+      "test_sha256": "1ff0cc60f173e0cf23e92428dc8bb770169402d4f1b87a8f2b7559a9888eceae"
+    },
+    {
+      "fold": 4,
+      "inner_oof_rows": 559968,
+      "held_rows": 139992,
+      "held_spearman_vs_legacy": 0.5325344241531701,
+      "test_spearman_vs_legacy_ensemble": 0.6407322614458639,
+      "held_sd": 0.0004890054092450638,
+      "test_sd": 1580545.8765496893,
+      "held_sha256": "acfee43b0651fd0cba87b31342f928bc8aeab430651c33e402d2d5dd2d2bc5e1",
+      "test_sha256": "69225f002e6c796d2f9ebb35a259a369cddb6a7611b1fe585c11e1cf515d092e"
+    }
+  ],
+  "feature_artifact": "preds/v47_sovereign/champ_outer_isolated_p4_l43_cpu_substitute.npz",
+  "independent_holdout": "PENDING",
+  "submission_ready": false,
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

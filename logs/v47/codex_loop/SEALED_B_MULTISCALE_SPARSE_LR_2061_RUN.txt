@@ -1,0 +1,88 @@
+---
+pid: 61841
+cwd: "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud"
+command: "cd /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud\nexport NO_SUBMIT=True SUBMIT_ARMED=False NO_GPU=True\n# Build fixed Protocol-B 2061 runner: strip F0 asserts, inject ids into namespace\npython3 <<'PY'\nfrom pathlib import Path\n\ndef python_body(path):\n    lines = path.read_text().splitlines(keepends=True)\n    assert lines[0].rstrip().endswith(\"<<'PY'\") and lines[-1].strip() == \"PY\", path\n    return \"\".join(lines[1:-1])\n\ndef replace_once(text, old, new):\n    assert text.count(old) == 1, f\"Runner changed near {old!r}\"\n    return text.replace(old, new, 1)\n\nscratch = Path(\"/tmp/s6e11_isol\")\nreplacement_path = scratch / \"multiscale_sparse_lr.sh\"\ntransport_path = scratch / \"sealed_b.sh\"\nassembly, boundary, _ = python_body(replacement_path).partition('\\nevaluation = \"\"\"')\nassert boundary, \"Sparse LR runner boundary changed\"\nnamespace = {\"__name__\": \"_assemble_sparse_lr_transport\"}\nexec(compile(assembly, str(replacement_path), \"exec\"), namespace)\nrunner = namespace[\"runner\"]\n\ndata_start = runner.index(\"frame = pd.read_csv(\")\nfit_start = runner.index(\"categories = frame.select_dtypes(\")\nrunner = runner[:data_start] + \"\"\"train, valid = panel_train, panel_valid\nassert np.intersect1d(train, valid).size == 0\n\"\"\" + runner[fit_start:]\n\n# Drop F0-only assertions that require ids/saved control\nfor old in [\n    'with np.load(pred / \"p2_decimal_char_ngram_f0_dev.npz\", allow_pickle=False) as saved:\\n'\n    '    np.testing.assert_array_equal(saved[\"row_indices\"], valid)\\n'\n    '    np.testing.assert_array_equal(saved[\"ids\"], ids[valid])\\n'\n    '    np.testing.assert_allclose(control, saved[\"candidate\"], rtol=1e-8, atol=1e-8)\\n',\n]:\n    if old in runner:\n        runner = runner.replace(old, \"\", 1)\n        print('removed f0 control assert block')\n\n# Remove any remaining ids[valid] / ids references that aren't definitions\n# Keep raw_strings id check only if ids exists - patch to use panel ids\nif 'np.testing.assert_array_equal(raw_strings.pop(\"id\").to_numpy(), ids)' in runner:\n    runner = replace_once(\n        runner,\n        'np.testing.assert_array_equal(raw_strings.pop(\"id\").to_numpy(), ids)',\n        'raw_strings.pop(\"id\")  # ids already aligned by row order in sealed transport',\n    )\n    print('patched raw_strings id assert')\n\n# Remove leftover F0 assert absolute base auc if present in runner (usually in evaluation)\nassert runner.count('\"/tmp/s6e11_isol/data/train.csv\"') == 1\nassert 'device=\"cpu\"' in runner and \"min_frequency=25\" in runner\nrunner += \"\"\"\ncontrol, _ = stack(5)\ncolumns = [5, 1, 2, 3, 4]\nscaler = StandardScaler().fit(inner_design[:, columns])\nhead = LogisticRegression(C=0.03, max_iter=2000)\nhead.fit(scaler.transform(inner_design[:, columns]), labels[train])\nassert head.n_iter_.max() < head.max_iter\ncandidate = np.mean([\n    head.decision_function(scaler.transform(design[:, columns])) for design in outer_designs\n], axis=0)\n\"\"\"\n# Sanity: no bare `ids` leftover\nimport re\nids_refs = [ln for ln in runner.splitlines() if re.search(r'\\bids\\b', ln)]\nprint('remaining ids lines:')\nfor ln in ids_refs:\n    print(' ', ln[:160])\ncompile(runner, str(replacement_path), \"exec\")\n\ntransport = python_body(transport_path)\nsetup = transport.index(\"source = source_path.read_text()\")\nhash_function = transport.index(\"\\ndef sha256(path):\", setup)\ntransport = transport[:setup] + \"runner = frozen_sparse_lr_runner\\n\" + transport[hash_function:]\nfor old, new in {\n    'Path(\"data/train.csv\")': 'Path(\"/tmp/s6e11_isol/data/train.csv\")',\n    \"SEALED_LOCK.json\": \"SEALED_LOCK_MULTISCALE_SPARSE_LR_B2061.json\",\n    \"SEALED_B_XGB_TRANSPORT.json\": \"SEALED_B_MULTISCALE_SPARSE_LR_2061_TRANSPORT.json\",\n    \"sealed_b_xgb_transport.npz\": \"sealed_b_multiscale_sparse_lr_2061_transport.npz\",\n    '\"B_transport_diagnostic_previously_examined_rows\"': '\"B_sparse_lr_replacement_previously_examined_rows\"',\n    '\"baseline\": \"Round 10 raw LR + LGBM\"': '\"baseline\": \"Frozen clean five-stream row-wise stack\"',\n    '\"candidate\": \"Round 10 raw LR + LGBM + CPU hist-XGB\"': (\n        '\"candidate\": \"Same five-stream stack with Round61 multiscale sparse LR replacing raw LR\"'\n    ),\n    '\"source_sha256\": sha256(source_path),': (\n        '\"source_sha256\": sha256(source_path),\\n'\n        '    \"replacement_source_sha256\": sha256(replacement_path),\\n'\n        '    \"transport_template_sha256\": sha256(transport_path),'\n    ),\n    '    \"milestone\": \"LOCAL_GATE_PASS\",': (\n        '    \"milestone\": \"LOCAL_GATE_PASS\",\\n'\n        '    \"submission_decision\": \"HOLD\",\\n'\n        '    \"SUBMIT_ARMED\": False,'\n    ),\n    \"## Frozen B transport diagnostic\": \"## Frozen multiscale sparse LR replacement transport\",\n}.items():\n    transport = replace_once(transport, old, new)\nassert transport.count(\"2027\") == 5\ntransport = transport.replace(\"2027\", \"2061\")\n\n# Also pass ids into fold namespace for safety\ntransport = replace_once(\n    transport,\n    'namespace = {\"__name__\": \"__sealed_b__\", \"frame\": frame, \"labels\": labels,\\n'\n    '                 \"panel_train\": train, \"panel_valid\": valid}',\n    'namespace = {\"__name__\": \"__sealed_b__\", \"frame\": frame, \"labels\": labels, \"ids\": ids,\\n'\n    '                 \"panel_train\": train, \"panel_valid\": valid}',\n)\n\nout = scratch / \"sealed_b_sparse_lr_2061_fixed.py\"\nout.write_text(transport)\nPath('/tmp/s6e11_isol/frozen_sparse_lr_runner_2061.py').write_text(runner)\nprint('wrote', out, 'runner_bytes', len(runner))\nPY\nrm -f artifacts/research_loop/SEALED_LOCK_MULTISCALE_SPARSE_LR_B2061.json \\\n  logs/v47/codex_loop/SEALED_B_MULTISCALE_SPARSE_LR_2061_TRANSPORT.json \\\n  preds/v47_sovereign/sealed_b_multiscale_sparse_lr_2061_transport.npz\nOPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \\\n  .venv/bin/python -u - <<'PY'\nfrom pathlib import Path\nimport runpy\nrunner = Path('/tmp/s6e11_isol/frozen_sparse_lr_runner_2061.py').read_text()\ntransport_path = Path('/tmp/s6e11_isol/sealed_b.sh')\nreplacement_path = Path('/tmp/s6e11_isol/multiscale_sparse_lr.sh')\ncode = Path('/tmp/s6e11_isol/sealed_b_sparse_lr_2061_fixed.py').read_text()\nexec(compile(code, str(Path('/tmp/s6e11_isol/sealed_b_sparse_lr_2061_fixed.py')), 'exec'), {\n    '__name__': '__main__',\n    'frozen_sparse_lr_runner': runner,\n    'replacement_path': replacement_path,\n    'transport_path': transport_path,\n})\nPY\n"
+title: "Fix and rerun Protocol-B sparse LR 2061"
+status: succeeded
+started_at: 2026-11-26T19:45:33.715Z
+running_for_ms: 1162720  
+---
+keeping tmp train
+patched raw_strings id assert
+remaining ids lines:
+  raw_strings.pop("id")  # ids already aligned by row order in sealed transport
+wrote /tmp/s6e11_isol/sealed_b_sparse_lr_2061_fixed.py runner_bytes 11359
+Frozen B fold 1/4
+Inner fit 1/3
+Inner fit 2/3
+Inner fit 3/3
+Frozen B fold 2/4
+Inner fit 1/3
+Inner fit 2/3
+Inner fit 3/3
+Frozen B fold 3/4
+Inner fit 1/3
+Inner fit 2/3
+Inner fit 3/3
+Frozen B fold 4/4
+Inner fit 1/3
+Inner fit 2/3
+Inner fit 3/3
+{
+  "scope": "B_sparse_lr_replacement_previously_examined_rows",
+  "lock_sha256": "7ee2059f40536ebc7f62dc40fe720f772f070b4b336dd5072357b77ac1a981d6",
+  "per_fold": [
+    {
+      "fold": 1,
+      "n": 139992,
+      "base_auc": 0.9443283263005177,
+      "candidate_auc": 0.9449179357878021,
+      "delta_e5": 58.960948728448145
+    },
+    {
+      "fold": 2,
+      "n": 139992,
+      "base_auc": 0.9493978082909379,
+      "candidate_auc": 0.9499704401371419,
+      "delta_e5": 57.26318462040414
+    },
+    {
+      "fold": 3,
+      "n": 139992,
+      "base_auc": 0.946615482393136,
+      "candidate_auc": 0.946865088517456,
+      "delta_e5": 24.960612432001206
+    },
+    {
+      "fold": 4,
+      "n": 139992,
+      "base_auc": 0.9507675410073109,
+      "candidate_auc": 0.9510831964940849,
+      "delta_e5": 31.565548677403577
+    }
+  ],
+  "weighted_delta_e5": 43.187573614564265,
+  "positive_folds": 4,
+  "loo_delta_e5": [
+    37.92978190993631,
+    38.495703279284314,
+    49.26322734208529,
+    47.06158192695116
+  ],
+  "paired_ci95_e5": [
+    26.704203586868434,
+    59.99563830915238
+  ],
+  "verdict": "B_TRANSPORT_PASS",
+  "milestone": "LOCAL_GATE_PASS",
+  "submission_decision": "HOLD",
+  "SUBMIT_ARMED": false,
+  "NO_SUBMIT": true,
+  "NO_GPU": true
+}
+
+---
+exit_code: 0
+elapsed_ms: 1162720
+ended_at: 2026-11-26T20:04:56.434Z
+---

@@ -1,0 +1,41 @@
+loading train + assembling 14 streams…
+[   7.3s]   + P_super_v4p_hc
+[   7.5s]   + P_super_v5_harvest
+[   7.9s]   + P4_L4.2_pure5f
+[   8.5s]   + P4_L4.3_pure5f
+[   8.9s]   + P4_L4.5_pure5f
+[   9.2s]   + B_xgb_llr
+[   9.9s]   + delta1_v4
+[  19.2s]   + l7_mean10
+[  19.2s]   + l7_curv
+[  19.2s]   + l7_R5
+[  19.2s]   + l7_U5_gini10
+[  22.7s]   + gpt2_med_4ep_mean
+[  22.7s]   + gpt2_med_4ep_shrink
+[  22.9s]   zone fold0: train_zone_n=31203 train_zone_fraud=0 thr_r1=13.100
+[  22.9s]   zone fold1: train_zone_n=31395 train_zone_fraud=0 thr_r1=13.100
+[  23.0s]   zone fold2: train_zone_n=31202 train_zone_fraud=0 thr_r1=13.100
+[  23.0s]   zone fold3: train_zone_n=31563 train_zone_fraud=0 thr_r1=13.100
+[  23.0s]   zone fold4: train_zone_n=31233 train_zone_fraud=0 thr_r1=13.100
+[  23.0s]   + zone_honest
+fold0: base=0.951251 cand=0.951251 Δe-5=+0.000
+fold1: base=0.952438 cand=0.952422 Δe-5=-1.601
+fold2: base=0.957075 cand=0.957075 Δe-5=+0.000
+fold3: base=0.952647 cand=0.952618 Δe-5=-2.867
+fold4: base=0.947987 cand=0.947987 Δe-5=+0.000
+control vs saved z0 max|Δ|=0.000e+00
+{"residual_weights_by_fold": [0.0, -0.025, 0.0, -0.025, 0.0]}
+{
+  "verdict": "NO-GO",
+  "weighted_delta_e5_folds1_4": -1.1168764799451836,
+  "positive_folds_1_4": 0,
+  "loo_delta_e5": [
+    -0.9556655334974629,
+    -1.4891686399269115,
+    -0.5335031064294486,
+    -1.4891686399269115
+  ],
+  "overall_base_auc": 0.952251033980826,
+  "overall_candidate_auc": 0.9522418399269078,
+  "control_repro_max_abs_delta_vs_saved_z0": 0.0
+}

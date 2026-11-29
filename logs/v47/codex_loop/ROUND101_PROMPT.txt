@@ -1,0 +1,13 @@
+# Cursor → Codex Round101 — GPU budget unlocked
+
+New resource: RunPod allowed up to **$0.60 / hour** (no higher). Local CPU/MPS still OK. NO tip-CSV inventing. User wants score > public tip 0.95753 if possible.
+
+Measured:
+- Clean B2091 public 0.94996; clean mix 0.95095.
+- Tip calibrate: 100% areeb percentile = **0.95753**; 99% tip + 1% B2091 = **0.95752** (residual hurt).
+- Tip family near-duplicates; beating tip needs a genuine orthogonal signal or better tip-lock residual — not more 1% B2091.
+
+TASK (independent DS): prescribe ONE RunPod GPU experiment ≤$0.60/hr that maximizes P(public > 0.95753) or at least improves tip⊕own residual credit.
+Specify: exact training target (prefer existing glyph/visual? wait — this is CREDIT CARD fraud ROC-AUC, not BCI), architecture, hours budget, expected artifact, how it feeds tip⊕own blend, and kill criteria.
+If GPU cannot help beat tip economically, say so and prescribe the best ≤$0.60/hr alternative (or local-only).
+ONE experiment. HOLD/NO auto-submit unless clear lift path.

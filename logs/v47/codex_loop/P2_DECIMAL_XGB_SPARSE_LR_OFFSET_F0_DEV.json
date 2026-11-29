@@ -1,0 +1,33 @@
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "replace_decimal_xgb_with_sparse_lr_offset_decimal_xgb",
+  "offset_fit_folds": 3,
+  "offset_fit_seed": 2075,
+  "base_auc": 0.9473875973195937,
+  "candidate_auc": 0.9476109173667798,
+  "control_decimal_solo_auc": 0.9466508948165593,
+  "offset_decimal_solo_auc": 0.9468329092655298,
+  "delta_e5": 22.33200471861707,
+  "positive_subfolds": 4,
+  "subfold_deltas_e5": [
+    4.012570755507205,
+    42.826625587866204,
+    -1.975581040558616,
+    31.018177912278677,
+    33.335985589777465
+  ],
+  "meta_coefficients": [
+    0.537852228992071,
+    0.5913537895143811,
+    0.5941497193833272,
+    0.6248557069471995,
+    0.11808398782497752
+  ],
+  "verdict": "DEV_ADVANCE",
+  "inference_candidate_runner_sha256": "8bf235f78102ab40ed5ee18300ae975a971b032d10f6c147e5e259f83dfbdfac",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}

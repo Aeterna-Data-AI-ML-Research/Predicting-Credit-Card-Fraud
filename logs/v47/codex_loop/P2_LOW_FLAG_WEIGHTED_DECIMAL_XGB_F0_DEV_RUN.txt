@@ -1,0 +1,52 @@
+Inner fit 1/5
+Inner fit 2/5
+Inner fit 3/5
+Inner fit 4/5
+Inner fit 5/5
+{
+  "scope": "historical_F0_DEV_ONLY",
+  "experiment": "replace_decimal_xgb_with_low_flag_weighted_decimal_xgb",
+  "weighting": {
+    "zero_or_one_flag": 4,
+    "two_or_more_flags": 1,
+    "both_label_classes": true,
+    "normalize_mean_weight_to": 1
+  },
+  "base_auc": 0.9473875973195937,
+  "candidate_auc": 0.9473803887342338,
+  "control_decimal_solo_auc": 0.9466508948165593,
+  "weighted_decimal_solo_auc": 0.9465451409215491,
+  "delta_e5": -0.7208585359852471,
+  "positive_subfolds": 3,
+  "subfold_deltas_e5": [
+    -0.5743331449092892,
+    5.425119841573345,
+    4.425612645964083,
+    -10.2123539615806,
+    0.08555665926834877
+  ],
+  "fraud_strata": {
+    "no_flags": {
+      "frauds": 809,
+      "delta_e5_per_fraud": 14.612587073997995,
+      "contribution_to_total_delta_e5": 5.058443706831142
+    },
+    "one_flag": {
+      "frauds": 986,
+      "delta_e5_per_fraud": -2.9758082774919408,
+      "contribution_to_total_delta_e5": -1.2555185971788847
+    },
+    "two_or_more_flags": {
+      "frauds": 542,
+      "delta_e5_per_fraud": -19.50568704771767,
+      "contribution_to_total_delta_e5": -4.523783645640984
+    }
+  },
+  "runner_sha256": "f11a012a7b983cdd1709f5aca6ade161de059a5598e2e05bbec2ea09effea26d",
+  "verdict": "NO-GO",
+  "independent_holdout": "PENDING",
+  "submission_decision": "HOLD",
+  "NO_SUBMIT": true,
+  "SUBMIT_ARMED": false,
+  "NO_GPU": true
+}
