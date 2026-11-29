@@ -1,0 +1,25 @@
+{
+  "NO_SUBMIT": true,
+  "solo_seq_mean": 0.9445337590968175,
+  "solo_lr_field24_std": 0.9447680769771227,
+  "solo_lgbm_kmat": null,
+  "lgbm_ran": false,
+  "disp_raw": 0.9992244839668274,
+  "KS_raw": 0.001835942268371582,
+  "R2_cand_on_z": 0.9106881328769175,
+  "delta_auc_f0_subfold_mean": 0.0,
+  "pos_subfolds": 0,
+  "subfold_deltas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "verdict": "FAIL",
+  "pod_spend_usd": 0.3237,
+  "active_v48_pods": 0,
+  "meta_solo": 0.9445337590968175,
+  "z_found": true,
+  "kmat_cached": false
+}

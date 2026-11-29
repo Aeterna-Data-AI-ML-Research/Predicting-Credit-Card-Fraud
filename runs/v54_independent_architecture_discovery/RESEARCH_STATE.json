@@ -1,0 +1,14 @@
+{
+  "NO_SUBMIT": true,
+  "cloud_spend_usd": 0.0,
+  "pods": 0,
+  "phase": "wave1_done",
+  "freeze_utc": "2026-11-30T19:59:00Z",
+  "baselines": {
+    "champ": 0.9526516,
+    "r4": 0.9527579
+  },
+  "phase0b_best": "tabm_busyaprime",
+  "updated_unix": 1795989520.0795462,
+  "wave1_best": "A03_resid_a0.05"
+}

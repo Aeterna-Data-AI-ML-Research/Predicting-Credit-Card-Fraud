@@ -1,0 +1,4 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+  0%|          | 0.00/7.52M [00:00<?, ?B/s]  0%|          | 16.0k/7.52M [00:00<01:15, 104kB/s]  5%|▍         | 384k/7.52M [00:00<00:04, 1.66MB/s]  7%|▋         | 576k/7.52M [00:00<00:05, 1.23MB/s]  9%|▉         | 720k/7.52M [00:00<00:07, 1.01MB/s] 11%|█         | 848k/7.52M [00:00<00:08, 859kB/s]  18%|█▊        | 1.33M/7.52M [00:01<00:04, 1.53MB/s] 28%|██▊       | 2.08M/7.52M [00:01<00:02, 2.82MB/s] 80%|████████  | 6.02M/7.52M [00:01<00:00, 11.4MB/s]100%|██████████| 7.52M/7.52M [00:02<00:00, 3.72MB/s]
+4 submissions remaining today.
+Successfully submitted to Predicting Credit Card Fraud

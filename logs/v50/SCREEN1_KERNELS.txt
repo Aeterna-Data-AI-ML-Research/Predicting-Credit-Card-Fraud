@@ -1,0 +1,33 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+ref                                                                 title                                               author                   lastRunTime                 totalVotes  
+------------------------------------------------------------------  --------------------------------------------------  -----------------------  --------------------------  ----------  
+kalidenaiarys/s6e11-fraud-public-reference-and-holdout-blend        S6E11 Fraud - Public Reference and Holdout Blend    Kaliden Aiarys           2026-11-29 17:04:33.537000           0  
+ngoxuanhau/s12-ensemble-tuned                                       S12 Ensemble Tuned                                  24021463 Ngô Xuân Hậu    2026-11-29 16:44:22.410000           0  
+mzishran/credit-card-fraud-two-corrections-one-ranking              Credit Card Fraud | Two Corrections, One Ranking    Mirza Ishran             2026-11-29 16:37:21.007000          43  
+dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements          S6E11 Fraud signal rank fusion four refinements     奶龙                       2026-11-29 16:02:27.030000          58  
+dhananjayk2609/s6e11-fraud-part-3-final-blend-lb-0-953              S6E11 Fraud | Part 3: Final Blend, LB 0.953         Dhananjay Kothawale      2026-11-29 15:50:32.250000           4  
+dhananjayk2609/s6e11-fraud-part-2-eda-and-modelling-plan            S6E11 Fraud | Part 2: EDA and Modelling Plan        Dhananjay Kothawale      2026-11-29 15:50:25.480000          16  
+dhananjayk2609/s6e11-fraud-part-1-shared-helper-module              S6E11 Fraud | Part 1: Shared Helper Module          Dhananjay Kothawale      2026-11-29 15:50:17.447000           8  
+ate111/notebook9e9913e7dc                                           notebook9e9913e7dc                                  Nowayyy:((               2026-11-29 15:36:47.677000           0  
+areebbb/s6e11-the-small-rank-shift-that-hit-0-95799                 S6E11 | The Small Rank Shift That Hit 0.95799       Areeb Ali                2026-11-29 15:16:12.473000          68  
+obiaf88/predicting-credit-fraud                                     Predicting Credit Fraud                             De Marchi Fabio          2026-11-29 14:54:58.473000           0  
+farhanagilalmunzid/credit-card-fraud-eda-lightgbm-xgboost-v5        Credit Card Fraud — EDA + LightGBM & XGBoost — V5   farhan agil al munzid    2026-11-29 14:44:41.660000           0  
+yekenot/ps-s6-e11-realmlp-pytabkit                                  PS|S6|E11: RealMLP · PyTabKit                       Vladimir Demidov         2026-11-29 14:27:07.313000          30  
+rishabhbafnaiiitd/s6e11-minimal-essential-sota-pipeline-lb-0-95798  S6E11 | Minimal Essential SOTA Pipeline LB 0.95798  Rishabh Bafna            2026-11-29 14:08:59.490000           9  
+rishabhbafnaiiitd/s6e11-beginner-to-sota-guide-lb-0-95798           🥇 S6E11 | Beginner to SOTA Guide | LB 0.95798       Rishabh Bafna            2026-11-29 13:53:26.080000          42  
+mfundosisulu/credit-card-fraud-multi-seed-lightgbm-blend            Credit Card Fraud: Multi-seed LightGBM Blend        Mfundo Sisulu            2026-11-29 13:31:29.577000           0  
+casati8/s6e11-fastai-fold                                           s6e11_fastai_fold                                   casati8                  2026-11-29 13:19:19.583000           3  
+mathsonchain/s6e11-fraud-what-worked-what-didn-t                    S6E11 Fraud: What Worked, What Didn’t               MathsOnChain             2026-11-29 10:29:09.303000          13  
+luthfimuthathohirin/credit-card-fraud-ensemble-forensics            Credit Card Fraud Ensemble Forensics                Luthfi Muthathohirin     2026-11-29 10:24:32.277000           1  
+rishabhbafnaiiitd/predicting-credit-card-fraud-beginner-friendly    Predicting Credit Card Fraud - Beginner Friendly    Rishabh Bafna            2026-11-29 09:34:53.467000           2  
+logeshwari12345/predicting-credit-card-fraud                        Predicting Credit Card Fraud                        Logeshwari Somasundaram  2026-11-29 07:11:29.790000           6  
+adilshamim8/predicting-credit-card-fraud-101                        Predicting Credit Card Fraud 101                    Adil Shamim              2026-11-29 06:47:55.270000          38  
+huyenah/ml-train-catboost                                           [ML] Train CatBoost                                 Huyen Anh                2026-11-29 06:15:51.150000           0  
+sanikamal/s6e11-tuning-seed-averaging-and-blending                  S6E11 - Tuning, Seed Averaging and Blending         Sani Kamal               2026-11-29 05:25:36.930000           0  
+pppppss/notebook8a3d8497ae                                          notebook8a3d8497ae                                  ppps                     2026-11-29 05:08:49.427000           0  
+mikhailnaumov/credit-card-fraud-xgb                                 Credit Card Fraud | XGB                             Mikhail Naumov           2026-11-29 04:28:50.487000          11  
+ngoxuanhau/s10-tune-xgb                                             s10-tune-xgb                                        24021463 Ngô Xuân Hậu    2026-11-29 03:50:51.437000           0  
+kava1/s6e11-predicting-credit-card-fraud                            S6E11 | Predicting Credit Card Fraud                kava1                    2026-11-29 03:41:35.417000          12  
+carlodavid/credit-card-fraud-lightgbm-5-fold-cv                     Credit Card Fraud - LightGBM 5-Fold CV              Carlo David              2026-11-29 03:26:20.910000           0  
+monya1/s6e11-zero-fraud-zones-and-rank-extrapolation                S6E11 Zero Fraud Zones and Rank Extrapolation       Alen Sheriyazdanov       2026-11-29 02:50:01.730000          27  
+goutamsharma12/new-approach-2                                       new-approach-2                                      Goutam sharma            2026-11-29 02:33:32.773000           0  

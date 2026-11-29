@@ -1,0 +1,493 @@
+{
+  "NO_SUBMIT": true,
+  "gpu_pods": 0,
+  "recipes": {
+    "dennis_current_kernel": {
+      "status": "STUB_REPUBLISH",
+      "verbatim": "Current dennis6886/s6e11-fraud-signal-rank-fusion-four-refinements ONLY copies a parent submission.csv with SHA 0431623428f150... (assert + shutil.copyfile). No four-refinement algebra remains.",
+      "historical_from_goodpjw_docs": [
+        "R1 (0.95554): MED=median([L(R)-LT, L(S)-LT, L(CV_led)-LT]); CAPD=q96(|MED|); D554=L(LT + 0.12*clip(MED,-CAPD,CAPD))",
+        "R2 (0.95562 dennis clip): move step Z back toward Y by 0.26 with 99th-percentile |gap| clip",
+        "R3: (historical) fusion residual probes around step T/U neighbors \u2014 source notebook now stub-only",
+        "R4: (historical) further rank-fusion on same lineage \u2014 live kernel is SHA 043162\u2026 stub copy; algebra not recoverable from current .ipynb"
+      ],
+      "tie_lines_causing_2192": "Live kernel: assert sha==043162\u2026; shutil.copyfile(parent_submission) \u2014 no algebra. Tie scar is in the copied CSV itself: 102 rows share exact floor, 39 share exact ceiling; U() average-rank leaves unique@12dp=297792 (=299984-2192).",
+      "ties": {
+        "unique12": 297792,
+        "extra_ties": 2192,
+        "n_at_min": 102,
+        "n_at_max": 39,
+        "cause": "Hard [0,1]-style compression leaves 102 identical floor scores and 39 identical ceiling scores; remaining ~2k ties are mid-rank collisions from clipped/quantized fusion. U(rankdata) does NOT break identical raw values into unique ranks under average-rank policy \u2192 unique U stays 297792."
+      }
+    },
+    "goodpjw_steps": {
+      "AC": "FILE_AC = Zr(L(FILE_AB) + 1.5*(0.225*CLIP43 + 1.875*EARLIER - 0.525*(MOVE43-CLIP43) - 0.5*RECENT - 0.1125*AXIS - 0.15*MOVE6 + 0.2*MSTEP))",
+      "AD": "FILE_AD = Zr(U(FILE_AC) + 0.008 * board_direction_ad.npy)  # 238 scored files, 0 on ZALL",
+      "AE": "FILE_AE = Zr(U(FILE_AD) + 0.03 * board_direction_ae.npy)   # 239 scored files",
+      "AG": "FILE_AG = Zr(rate(U(FILE_AC)) + 0.5 * DIR3)  # DIR3=board_direction_ag.npy",
+      "rate_verbatim": "def rate(u):\n    q = logit(u); qc = np.clip(q, CURVE[0, 0], CURVE[0, -1])\n    return expit(PchipInterpolator(CURVE[0], CURVE[1])(qc) + 0.5 * (q - qc))",
+      "CURVE_DIR3_notes": "CURVE=board_rate_curve.npy (OOF rate-vs-logit PCHIP fit); DIR3 fitted offline on 244 scored public files, assert abs(DIR3[ZALL]).max()<1e-6; both pinned in goodpjw2008/s6e11-board-model-pinned-inputs (board model itself not shipped)."
+    },
+    "areeb_095687": {
+      "role": "AG replay/audit (copies goodpjw submission.csv SHA 5a2c6e7b...)",
+      "probes_around_AG": [
+        "extrap \u03b1=0.45 \u2192 0.95692",
+        "extrap \u03b1=0.60 \u2192 0.95674",
+        "70/30 or 30/70 weight on four-refinement source \u2192 0.95700",
+        "remove both / only upper / only lower clip bounds \u2192 0.95700",
+        "80/20 rank mix + low-risk zones \u2192 0.95701 (published best in that notebook)"
+      ],
+      "earlier_probes_near_95559": "six residual probes tied 0.95558\u20130.95559"
+    },
+    "mzishran_extending_AG": {
+      "formula": "gap = L(AG)-L(AC); cap=q99(|gap|[~zones]); preds = Zr(L(AG) + 0.45*clip(gap,-cap,cap)); default USE_EXPERIMENTAL_VARIANT=False",
+      "claimed": "reproduces daoviet-style continuation; SHA assert 672aad3025cf... for default export",
+      "clipped_sibling": "mzishran/credit-card-fraud-clipped-rank-extrapolation (output present; Spearman vs AG \u2248 0.99979)"
+    }
+  },
+  "clip_damage": {
+    "dennis_r_dennis": {
+      "n_raw_ge_1": 0,
+      "n_raw_le_0": 0,
+      "n_changed_by_clip": 0,
+      "mean_rate_ag_on_top_clipped": null,
+      "mean_rate_ag_on_bot_clipped": null,
+      "unique12": 297792,
+      "n_at_min": 102,
+      "n_at_max": 39,
+      "note": "CSV already compressed; floor/ceiling multiplicity is the clip scar"
+    },
+    "monya_v4_core": {
+      "n_raw_ge_1": 39,
+      "n_raw_le_0": 111,
+      "n_changed_by_clip": 150,
+      "mean_rate_ag_on_top_clipped": 0.9738962412704322,
+      "mean_rate_ag_on_bot_clipped": 1.2698142928283172e-06
+    },
+    "monya_raw_extrap": {
+      "n_raw_ge_1": 23,
+      "n_raw_le_0": 123,
+      "n_changed_by_clip": 145,
+      "mean_rate_ag_on_top_clipped": 0.973477331668305,
+      "mean_rate_ag_on_bot_clipped": 1.2245805402564975e-06
+    }
+  },
+  "bank": {
+    "n_streams": 269,
+    "names_head": [
+      "full_bank_unpruned:.:lgb_diglead_l3_bag",
+      "full_bank_unpruned:.:lgb_diglead_bag",
+      "full_bank_unpruned:.:glm_dl_s50_bag",
+      "full_bank_unpruned:.:lgb_k_0",
+      "full_bank_unpruned:.:lgb_dig_s100_bag5",
+      "full_bank_unpruned:.:lgb_k_s100_0",
+      "full_bank_unpruned:.:xgb_k",
+      "full_bank_unpruned:.:lgb_dig_s100_bag",
+      "full_bank_unpruned:.:lgb_k_s100_1",
+      "full_bank_unpruned:.:lgb_k_1",
+      "full_bank_unpruned:.:ebm_i25_bag4",
+      "full_bank_unpruned:.:lgb_k_2",
+      "full_bank_unpruned:.:lgb_k_l7",
+      "full_bank_unpruned:.:lgb_dig_l7",
+      "full_bank_unpruned:s6e11-digit-to:joint_token_predictions:oof",
+      "full_bank_unpruned:.:glm_ohk2_bag",
+      "full_bank_unpruned:.:glm_joint",
+      "full_bank_unpruned:dir:artifacts_extra/masaya_records/logistic/out/lr_final",
+      "full_bank_unpruned:.:glm_ohk_c01",
+      "full_bank_unpruned:dir:artifacts_extra/masaya_records/distillation/out/final/blend_"
+    ],
+    "target_155": true
+  },
+  "DIR3_ridge": {
+    "R2_test_nz": 0.07326527240332426,
+    "n_streams": 269,
+    "alpha": 10.0,
+    "corr_DIR3_vs_hat_nz": 0.2706843796744581,
+    "DIR3_zero_on_zones": true
+  },
+  "DIR3_oof_beta_sweep": [
+    {
+      "beta": 0.05,
+      "mean_e5": 0.20873102226870444,
+      "pos": 3,
+      "sf5": 3,
+      "t25": 0.20261078323710577,
+      "folds": [
+        -1.2208589478590604,
+        1.5713018108431953,
+        0.7222643977233822,
+        2.8977576997935017,
+        -2.9268098491574968
+      ]
+    },
+    {
+      "beta": 0.15,
+      "mean_e5": -1.2634306999426137,
+      "pos": 3,
+      "sf5": 3,
+      "t25": -0.37338041364408164,
+      "folds": [
+        -6.883282014513714,
+        4.545806899869387,
+        0.1415321286946103,
+        6.895457739009014,
+        -11.016668252772366
+      ]
+    },
+    {
+      "beta": 0.3,
+      "mean_e5": -6.329086706864384,
+      "pos": 2,
+      "sf5": 2,
+      "t25": -0.8886289680106727,
+      "folds": [
+        -18.177664958285433,
+        7.836001654670799,
+        -4.618981030068969,
+        9.857534101043175,
+        -26.542323301681492
+      ]
+    },
+    {
+      "beta": 0.5,
+      "mean_e5": -16.61863828509302,
+      "pos": 2,
+      "sf5": 2,
+      "t25": -1.4302332192113913,
+      "folds": [
+        -35.85346441147274,
+        6.224617199235283,
+        -13.404537427452734,
+        9.759968594091895,
+        -49.81977537986681
+      ]
+    },
+    {
+      "beta": 0.8,
+      "mean_e5": -34.68333007797142,
+      "pos": 1,
+      "sf5": 1,
+      "t25": -2.138353706318558,
+      "folds": [
+        -65.08196222170248,
+        -4.369940412829454,
+        -26.21513706343448,
+        1.8173906054075317,
+        -79.56700129729822
+      ]
+    }
+  ],
+  "u_prop_v44": {
+    "audit": {
+      "gpt2_med_4ep_5f": {
+        "gate": {
+          "mean_e5": 0.0845791029280285,
+          "pos": 3,
+          "sf5": 3,
+          "t25": 1.0263963938794776,
+          "folds": [
+            0.388716515409282,
+            -0.06462938041407185,
+            0.08467070268247667,
+            0.07426164381207911,
+            -0.0601239668496234
+          ],
+          "alpha": 0.12,
+          "sign": -1
+        },
+        "R2_nz_vs_monya": 0.0037703104544294804,
+        "disp": 0.9999999999997967,
+        "KS": 4.349394776892446e-06,
+        "kept": true
+      },
+      "delta1_v4": {
+        "gate": {
+          "mean_e5": 0.03812029731875555,
+          "pos": 3,
+          "sf5": 3,
+          "t25": 0.46164919717797726,
+          "folds": [
+            -0.0573516170332411,
+            0.2644211668956231,
+            -0.21175443624121826,
+            0.15473765113682703,
+            0.04054872183578695
+          ],
+          "alpha": 0.12,
+          "sign": 1
+        },
+        "R2_nz_vs_monya": 1.0016369449063163e-07,
+        "disp": 1.0,
+        "KS": 2.3810630435661118e-06,
+        "kept": true
+      },
+      "U_C_tab": {
+        "gate": {
+          "mean_e5": 0.06958920799826629,
+          "pos": 3,
+          "sf5": 3,
+          "t25": 0.9247738534536508,
+          "folds": [
+            0.23080528802621458,
+            -0.1354731242741991,
+            -0.04396662175443211,
+            0.048472035274471637,
+            0.24810846271927645
+          ],
+          "alpha": 0.12,
+          "sign": -1
+        },
+        "R2_nz_vs_monya": 0.0032326355501084837,
+        "disp": 0.9999999999999992,
+        "KS": 3.3335111205845536e-06,
+        "kept": true
+      },
+      "l7_R5": {
+        "gate": {
+          "mean_e5": 0.06908369426295025,
+          "pos": 4,
+          "sf5": 4,
+          "t25": 0.9555580900436482,
+          "folds": [
+            0.13133364874517994,
+            0.25572105799565037,
+            0.08591357538723088,
+            -0.18674162316489884,
+            0.05919181235158888
+          ],
+          "alpha": 0.12,
+          "sign": 1
+        },
+        "R2_nz_vs_monya": 1.1485898215221322e-05,
+        "disp": 0.9999999999891495,
+        "KS": 1.2085487502755399e-05,
+        "kept": true
+      },
+      "U5_gini10": {
+        "gate": {
+          "mean_e5": 0.048893521640280824,
+          "pos": 4,
+          "sf5": 4,
+          "t25": 0.8369707373064214,
+          "folds": [
+            0.20873501807017192,
+            0.07488308017000733,
+            0.03247004929374242,
+            -0.15287334208524683,
+            0.08125280275272928
+          ],
+          "alpha": 0.08,
+          "sign": 1
+        },
+        "R2_nz_vs_monya": 5.161174717836352e-07,
+        "disp": 1.0,
+        "KS": 2.3810630435661118e-06,
+        "kept": true
+      },
+      "_combined": {
+        "R2_nz_vs_monya": 8.743130680952823e-07,
+        "gate": {
+          "mean_e5": 0.1483982896499647,
+          "pos": 4,
+          "sf5": 4,
+          "t25": 2.1748475087838237,
+          "folds": [
+            0.36105096573590956,
+            0.1914023957882982,
+            0.002330386317250799,
+            -0.0031071817563343984,
+            0.19031488216469938
+          ],
+          "alpha": 0.12
+        },
+        "kept": true,
+        "members": [
+          "gpt2_med_4ep_5f",
+          "delta1_v4",
+          "U_C_tab",
+          "l7_R5",
+          "U5_gini10"
+        ]
+      }
+    },
+    "kept": [
+      "gpt2_med_4ep_5f",
+      "delta1_v4",
+      "U_C_tab",
+      "l7_R5",
+      "U5_gini10"
+    ],
+    "n_kept": 5
+  },
+  "C3_crest": {
+    "alpha_or_a": 0.13554621848739495,
+    "t_nz_1mrho_ac_e4": 61.68206511111496,
+    "1mrho_nz_vs_c1_e4": 0.42800849213153747,
+    "1mrho_nz_vs_monya_e4": 0.4280078728968739,
+    "target_ac_e4": 61.5,
+    "err": 4.814014158325733
+  },
+  "C5_softzone": {
+    "oof_vs_zmodern_zr": {
+      "mean_e5": -3.0693138821735744,
+      "pos": 0,
+      "sf5": 0,
+      "t25": -7.892418156731982,
+      "folds": [
+        -3.0592191815337344,
+        -2.7669453481204975,
+        -2.7556041347631677,
+        -2.233752959879265,
+        -4.531047786571207
+      ]
+    },
+    "hard_ZALL_baseline_delta0": {
+      "mean_e5": 0.0,
+      "pos": 0,
+      "sf5": 0,
+      "t25": 0.0,
+      "folds": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "DIR3_beta": 0.05
+  },
+  "candidates": {
+    "C1_monya_unclipped": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v44_step2/C1_monya_unclipped.csv",
+      "sha256": "f5cbee297509a1fad68592133207e604b1e1f0b9b4dc41a857a9b6b48d9e686f",
+      "unique12": 299984,
+      "min": 1.6667555602965492e-06,
+      "max": 0.9999983332444397
+    },
+    "C2_rate_DIR3_dennis_clean": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v44_step2/C2_rate_DIR3_dennis_clean.csv",
+      "sha256": "85c652589d912f02f601bf82756b6b72856114c43fc79d54cbb3228a210798a8",
+      "unique12": 299984,
+      "min": 1.6667555602965492e-06,
+      "max": 0.9999983332444397
+    },
+    "C3_apex_crest_t7p88": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v44_step2/C3_apex_crest_t7p88.csv",
+      "sha256": "6489ce11c4c295bf28c2a1c0e05a7a6dda321ab88e2fb13c8aba0b060213ed4e",
+      "unique12": 299984,
+      "min": 1.6667555602965492e-06,
+      "max": 0.9999983332444397
+    },
+    "C4_C1_plus_prop_orth": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v44_step2/C4_C1_plus_prop_orth.csv",
+      "sha256": "8396ea8833f21bf87a07f8b1adfc9a67b73e9475b49e16495195c00a90ae65d0",
+      "unique12": 299984,
+      "min": 1.6667555602965492e-06,
+      "max": 0.9999983332444397
+    },
+    "C5_Private_Fortress_SoftZone": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v44_step2/C5_Private_Fortress_SoftZone.csv",
+      "sha256": "5bb8cb24cf3d3ea57037e64d063e3d00be1feffb44efd839e4d7f470e0cab450",
+      "unique12": 299984,
+      "min": 1.6667555602965492e-06,
+      "max": 0.9999983332444397
+    }
+  },
+  "comparison": [
+    {
+      "name": "Step_AG",
+      "sha12": "5a2c6e7bacb7",
+      "unique12": 299984,
+      "1mrho_all_vs_AG_e4": 0.0,
+      "1mrho_nz_vs_AG_e4": 0.0,
+      "1mrho_top10_vs_AG_e4": 1.1102230246251565e-12,
+      "1mrho_all_vs_monya_e4": 13.214671742254325,
+      "1mrho_nz_vs_monya_e4": 15.639678193415385,
+      "1mrho_top10_vs_monya_e4": 185.45941308699577,
+      "t_nz_vs_AC": 15.219075182197894
+    },
+    {
+      "name": "monya1",
+      "sha12": "4c0ac048ac30",
+      "unique12": 299811,
+      "1mrho_all_vs_AG_e4": 13.214671742254325,
+      "1mrho_nz_vs_AG_e4": 15.639678193415385,
+      "1mrho_top10_vs_AG_e4": 185.45941308699577,
+      "1mrho_all_vs_monya_e4": 2.220446049250313e-12,
+      "1mrho_nz_vs_monya_e4": 0.0,
+      "1mrho_top10_vs_monya_e4": 0.0,
+      "t_nz_vs_AC": 52.54369456978325
+    },
+    {
+      "name": "C1_monya_unclipped",
+      "sha12": "f5cbee297509",
+      "unique12": 299984,
+      "1mrho_all_vs_AG_e4": 13.21467569175283,
+      "1mrho_nz_vs_AG_e4": 15.639673916226782,
+      "1mrho_top10_vs_AG_e4": 185.45931850939334,
+      "1mrho_all_vs_monya_e4": 2.964783973880003e-07,
+      "1mrho_nz_vs_monya_e4": 7.673861546209082e-09,
+      "1mrho_top10_vs_monya_e4": 4.962573685318716e-06,
+      "t_nz_vs_AC": 52.54369172695284,
+      "sha256": "f5cbee297509a1fad68592133207e604b1e1f0b9b4dc41a857a9b6b48d9e686f"
+    },
+    {
+      "name": "C2_rate_DIR3_dennis_clean",
+      "sha12": "85c652589d91",
+      "unique12": 299984,
+      "1mrho_all_vs_AG_e4": 15.006433659795482,
+      "1mrho_nz_vs_AG_e4": 17.79711646244686,
+      "1mrho_top10_vs_AG_e4": 239.8228181903761,
+      "1mrho_all_vs_monya_e4": 11.915654293261912,
+      "1mrho_nz_vs_monya_e4": 14.148507786648779,
+      "1mrho_top10_vs_monya_e4": 227.81368141226886,
+      "t_nz_vs_AC": 57.49304692389767,
+      "sha256": "85c652589d912f02f601bf82756b6b72856114c43fc79d54cbb3228a210798a8"
+    },
+    {
+      "name": "C3_apex_crest_t7p88",
+      "sha12": "6489ce11c4c2",
+      "unique12": 299984,
+      "1mrho_all_vs_AG_e4": 17.930566936841252,
+      "1mrho_nz_vs_AG_e4": 21.223540522956608,
+      "1mrho_top10_vs_AG_e4": 248.87042870054054,
+      "1mrho_all_vs_monya_e4": 0.3614395498274803,
+      "1mrho_nz_vs_monya_e4": 0.4280078728968739,
+      "1mrho_top10_vs_monya_e4": 4.756213943647447,
+      "t_nz_vs_AC": 61.68206511111496,
+      "sha256": "6489ce11c4c295bf28c2a1c0e05a7a6dda321ab88e2fb13c8aba0b060213ed4e"
+    },
+    {
+      "name": "C4_C1_plus_prop_orth",
+      "sha12": "8396ea8833f2",
+      "unique12": 299984,
+      "1mrho_all_vs_AG_e4": 13.92312665325579,
+      "1mrho_nz_vs_AG_e4": 16.48121614658549,
+      "1mrho_top10_vs_AG_e4": 178.47625566940195,
+      "1mrho_all_vs_monya_e4": 0.2946472021581048,
+      "1mrho_nz_vs_monya_e4": 0.3499999761946704,
+      "1mrho_top10_vs_monya_e4": 2.1215903287341575,
+      "t_nz_vs_AC": 53.87614109435779,
+      "sha256": "8396ea8833f21bf87a07f8b1adfc9a67b73e9475b49e16495195c00a90ae65d0"
+    },
+    {
+      "name": "C5_Private_Fortress_SoftZone",
+      "sha12": "5bb8cb24cf3d",
+      "unique12": 299984,
+      "1mrho_all_vs_AG_e4": 159.72743240271203,
+      "1mrho_nz_vs_AG_e4": 188.875819768598,
+      "1mrho_top10_vs_AG_e4": 1466.0743700886846,
+      "1mrho_all_vs_monya_e4": 192.5166836618908,
+      "1mrho_nz_vs_monya_e4": 227.76929689243275,
+      "1mrho_top10_vs_monya_e4": 1973.7471184124922,
+      "t_nz_vs_AC": 171.653595443092,
+      "sha256": "5bb8cb24cf3d3ea57037e64d063e3d00be1feffb44efd839e4d7f470e0cab450"
+    }
+  ],
+  "HARD_STOP": {
+    "NO_SUBMIT": true,
+    "submissions_made": 0,
+    "quota_left": "8/10 untouched",
+    "await": "single-slot fire command"
+  }
+}

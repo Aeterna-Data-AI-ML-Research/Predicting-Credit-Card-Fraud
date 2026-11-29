@@ -79,8 +79,8 @@
     "saved champion lacks strict outer-fold isolation",
     "folds 1-4 exposed for signed-CB recipe"
   ],
-  "next_action": "after_n29_tip_calibrate_0_95794",
-  "notes": "N29 tip combines: areeb100=0.95794; areeb70+tarunAG30=0.95794; areeb995+B2091_0.5%=0.95793. Pin raised 0.95753\u21920.95794. Own residual still not credited.",
+  "next_action": "after_r103_cartoonist_provenance_fail",
+  "notes": "R103 GM: tip family saturated at 0.95794. Cartoonist residual wd=+0.039e-5 NO-GO (\u03c1(oof,tip)=0.9949, provenance fail). RunPod $0. NO_SUBMIT.",
   "isolated_champion_f0_diagnostic": {
     "saved_champion_auc": 0.9512507991341679,
     "isolated_stack_auc": 0.9446644275289812,
@@ -5642,5 +5642,38 @@
     "best_of_two": 0.95095,
     "lift_blend_over_b2091": 0.0009899999999999354,
     "verdict": "NO public lift vs 0.95726; blend slightly above pure B2091 but both well below pin"
-  }
+  },
+  "last_lever_suite": {
+    "report": "logs/v47/codex_loop/LEVER_SUITE_N29_DETAILED_REPORT.md",
+    "n_levers": 52,
+    "n_pass_exploratory": 21,
+    "tip_zall_primary_wd_e5": 7.0384,
+    "tip_zall_verdict": "NO-GO",
+    "b2091_zall_wd_e5": 11.6062,
+    "codex": "STOP tip\u2190ZALL; RunPod $0; HOLD",
+    "updated_at": "2026-11-29T13:30:20.567011+00:00"
+  },
+  "last_zone_verify": {
+    "recorded_at_utc": "2026-11-29T13:36:10.723757+00:00",
+    "public_pin": 0.95794,
+    "submissions": [
+      {
+        "ref": 59105768,
+        "file": "sub1_tip_hard_ZALL.csv",
+        "publicScore": 0.95794,
+        "delta_vs_pin": 0.0
+      },
+      {
+        "ref": 59105771,
+        "file": "sub2_tip_hard_Z1_only.csv",
+        "publicScore": 0.95794,
+        "delta_vs_pin": 0.0
+      }
+    ],
+    "best": 0.95794,
+    "beat_pin": false,
+    "zone_credit": false,
+    "note": "Both tip zone surgeries tied pin; no public lift. Confirms Codex STOP for tip\u2190ZALL tip-beat path."
+  },
+  "last_codex_round": "103"
 }

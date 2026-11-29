@@ -1,0 +1,32 @@
+[   0.0s] V50 Step B START NO_SUBMIT=$0
+[  16.3s] base z_modern+Zr=0.952652 z_sov=0.952251
+[  16.3s] === Screen1 late-Nov vault harvest ===
+[  37.6s]   KEEP V_TabPFN35 solo=0.948833 disp=1.0213 KS=0.0143 <- /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/external/banks/sadamtorres_ps-s6e11-tabpfn-gbdt-oof-test-pairs/pair_oof_tabpfn_100k.csv
+[  37.6s]   KEEP V_TabM solo=0.948529 disp=0.9906 KS=0.0102 <- /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/realmlp_dig_oof.npy
+[  37.6s]   KEEP V_EBM solo=0.949808 disp=0.9911 KS=0.0083 <- /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/ebm_dig_oof.npy
+[  37.6s] Screen1 passers=3 rejected=8
+[  37.6s] === Screen2A matched-K logmeanexp ===
+[  50.1s]   l7_s2026_5f τ=0.25 solo=0.949256 disp=0.9963 Δsov=-298.97e-5 Δmod=-337.62e-5
+[  51.9s]   l7_s2026_5f τ=0.5 solo=0.949243 disp=0.9963 Δsov=-300.23e-5 Δmod=-338.89e-5
+[  53.7s]   l7_s2026_5f τ=1.0 solo=0.949212 disp=0.9963 Δsov=-303.38e-5 Δmod=-342.03e-5
+[  55.6s]   l7_s2026_5f τ=2.0 solo=0.949140 disp=0.9961 Δsov=-310.65e-5 Δmod=-349.30e-5
+[  60.7s]   gpt2_med_4ep τ=0.25 solo=0.948139 disp=0.9528 Δsov=-413.92e-5 Δmod=-452.57e-5
+[  62.4s]   gpt2_med_4ep τ=0.5 solo=0.948123 disp=0.9529 Δsov=-415.45e-5 Δmod=-454.11e-5
+[  64.0s]   gpt2_med_4ep τ=1.0 solo=0.948087 disp=0.9530 Δsov=-419.05e-5 Δmod=-457.70e-5
+[  65.7s]   gpt2_med_4ep τ=2.0 solo=0.948016 disp=0.9532 Δsov=-426.09e-5 Δmod=-464.74e-5
+[  65.7s] === Screen2B case-control 20k MPS field24 ===
+[  66.9s]   device=mps cache=/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/cache_compact.npz
+[  75.7s]   case-control n=20000 pos=2337 neg=17663
+[   10.6s][W3]   order 1/2
+[   17.9s][W3]   order 2/2
+[ 199.0s]   pace dt200=16.0s ETA=26.6min dmax=8.11e-06
+[ 199.2s] === Screen3 Fortress_v50 (Platt + locked anchor, no tree residual) ===
+[ 202.2s]   pillar gpt2_med_4ep loaded
+[ 213.1s]   pillar l7_s2026_5f loaded
+[ 213.2s]   pillar delta1_v4 MISSING — will try delta_keyres fallback
+[ 213.4s]   pillar delta_keyres loaded
+[ 213.4s]   pillars=['z_modern_pub', 'gpt2_med_4ep', 'l7_s2026_5f', 'delta_keyres', 'V_TabPFN35', 'V_TabM', 'V_EBM']
+[ 217.0s]   +interaction gpt2_med_4ep vs delta_keyres
+[ 221.0s]   NOT STAGED Δ=-31.91e-5 pos=0/5 disp=1.0219
+[ 222.4s] WROTE V50_SCORECARD.json
+HARD_STOP NO_SUBMIT

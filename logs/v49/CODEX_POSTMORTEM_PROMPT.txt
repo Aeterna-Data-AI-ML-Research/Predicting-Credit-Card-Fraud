@@ -1,0 +1,18 @@
+# Codex DS Post-Mortem — V49.1 Fold-0 (STRICT BINARY)
+
+You are a Kaggle GM. Deadline ~24h. Public pin **0.95794**. NO_SUBMIT.
+
+## What ran
+- Pod `kdtub3rvhodtoq` Secure A40 $0.59/hr CA-MTL-1 · ~32 min · ~$0.31 · torn down (404). **0 V49 pods**.
+- W1 TabPFN-3.5: **TABPFN_AUTH_SKIP** (no HF_TOKEN/TABPFN_TOKEN)
+- W3 gpt2_med field24: **SKIP_NO_CKPT** (3.4GB fold_0.pt upload ~1MB/s, aborted)
+- W2 Target-Anywhere GPT-2: pretok OK (max_seq=207, 0% trunc, 1-tok True/False), then **PACE ABORT** rps=135.6 train_ETA=275m total_ETA=924m (>55m gate)
+- Gate: **0 signals**, any_pass=false, NO_SCALE
+- Foreign pod `0y9fo6esfx825a` was never touched by this script (only deleted `kdtub3rvhodtoq`)
+
+## Required answer (binary + one line each)
+Return exactly one of:
+1. `SCALE_5F (<winner_name>, 4 parallel pods, ETA + $)` — only if a completed F0 signal PASSed (none did)
+2. `FREEZE_AND_LOCK_FINAL2` with exact Pick #1 / Pick #2 hedge recommendation
+
+Also: one sentence on whether a fast vectorized W2 retry is worth ≤$1 more before deadline, or stop.

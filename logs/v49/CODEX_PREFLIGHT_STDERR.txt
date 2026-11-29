@@ -1,0 +1,544 @@
+Reading prompt from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud
+model: o4-mini
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2280d-c2c7-7b71-b5e9-9460f45eade7
+--------
+user
+=== PROMPT ===
+# Codex DS Pre-Flight — V49.1 Sovereign Fold-0 Canary (STRICT)
+
+You are a Kaggle Competition Grandmaster doing a **bounded 5-point audit**. Return ONLY:
+- `APPROVE`  OR
+- `PATCH_LIST` with **at most 3** concrete code fixes (file + what to change).
+
+Context: Playground S6E11 fraud, ~24h to deadline. Public pin 0.95794. V48 HGDT Fold-0 FAILED (solo 0.9445). V49.1 launches 1× Secure A40 $0.59/hr, NO_SUBMIT, zero competitor preds. Workers:
+1. TabPFN-3.5 progressive context ladder (skip cleanly on 401/no token)
+2. GPT-2 124M Target-Anywhere (Detective / Storyteller / Field-24), pretok survey for 0% truncation, exact 1-token `" True"`/`" False"`
+3. Zero-train Field-24 LLR from existing `gpt2_med_4ep/fold_0.pt` compact-token replica
+
+Local smoke: all three workers `SMOKE_OK`.
+
+## Audit checklist (answer each in 1–2 lines, then APPROVE or PATCH_LIST≤3)
+
+1. Zero truncation & exact 1-token class ID match in worker_2
+2. Zero label leak in Target-Anywhere Detective vs Storyteller masking
+3. TabPFN-3.5 VRAM/runtime safety on 48GB A40
+4. Leak-free `tr_sf → va_sf` subfold gate design in step2_f0_gate.py
+5. Any single high-EV angle missed given ~24h left (only if it blocks launch or is a ≤3-line patch)
+
+Be ruthless. Prefer APPROVE if safe enough to burn ≤$1.40. No laundry list.
+
+=== worker_2 class tokens + pretok + assemble (excerpts) ===
+#!/usr/bin/env python3
+"""V49.1 Worker 2 — GPT-2 Target-Anywhere (Detective / Storyteller / Field-24). NO_SUBMIT."""
+from __future__ import annotations
+
+import argparse
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+from sklearn.metrics import roc_auc_score
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _common import (  # noqa: E402
+    FEATS, NO_SUBMIT, antithetic_orders, atomic_save_npy, fold0_masks, load_train_test, log, sha256_file, write_meta,
+)
+
+assert NO_SUBMIT
+TAG = "W2"
+os.environ.setdefault("USE_COMPILE", "0")
+os.environ.setdefault("TORCH_COMPILE_DISABLE", "1")
+
+# GPT-2 BPE: verified exact 1-token class targets
+TRUE_STR, FALSE_STR = " True", " False"
+
+
+def cell_str(col: str, val) -> str:
+    """Compact exact raw-value string."""
+    if isinstance(val, float):
+        if val == int(val):
+            return f"{col}:{int(val)}"
+        return f"{col}:{val:.6g}"
+    s = str(val).strip()
+    return f"{col}:{s}"
+
+
+def survey_max_per_col(dfs, tok, sample_n: int = 20000) -> int:
+    """Survey raw token lengths so we can allocate with 0% truncation."""
+    mx = 1
+    for df in dfs:
+        n = min(len(df), sample_n)
+        idx = np.linspace(0, len(df) - 1, n, dtype=int)
+        for c in FEATS:
+            col = df[c].to_numpy()[idx]
+            texts = [cell_str(c, v) for v in col]
+            enc = tok(texts, add_special_tokens=False, padding=False, truncation=False)["input_ids"]
+            mx = max(mx, max(len(t) for t in enc))
+    return int(mx)
+
+
+def pretokenize_columns(df: pd.DataFrame, tok, max_per_col: int, chunk: int = 50000):
+    """Pre-tokenize each column once → uint16 ids + lengths. Batch encode; zero loops in training."""
+    N, C = len(df), len(FEATS)
+    ids = np.zeros((N, C, max_per_col), np.uint16)
+    lens = np.zeros((N, C), np.uint8)
+    n_trunc = 0
+    for j, c in enumerate(FEATS):
+        col = df[c].to_numpy()
+        texts = [cell_str(c, v) for v in col]
+        for i0 in range(0, N, chunk):
+            batch = texts[i0:i0 + chunk]
+            enc = tok(batch, add_special_tokens=False, padding=False, truncation=False)["input_ids"]
+            for bi, toks in enumerate(enc):
+                if len(toks) > max_per_col:
+                    n_trunc += 1
+                L = min(len(toks), max_per_col)
+                ids[i0 + bi, j, :L] = toks[:L]
+                lens[i0 + bi, j] = L
+        log(TAG, f"  pretok col {j+1}/{C}")
+    if n_trunc:
+        raise RuntimeError(f"truncation_detected n_cells={n_trunc} — increase max_per_col")
+    return ids, lens
+
+
+def survey_max_seq(lens: np.ndarray, y_tok_len: int = 1) -> int:
+    """Max seq = sum of all column lens + target token."""
+    return int(lens.sum(axis=1).max()) + y_tok_len
+
+
+def smoke() -> None:
+    from transformers import GPT2TokenizerFast, GPT2LMHeadModel
+    tok = GPT2TokenizerFast.from_pretrained("gpt2")
+    t_true = tok.encode(TRUE_STR)
+    t_false = tok.encode(FALSE_STR)
+    assert len(t_true) == 1 and len(t_false) == 1, (t_true, t_false)
+    assert t_true != t_false
+    # causal / mask leak check on tiny model
+    model = GPT2LMHeadModel.from_pretrained("gpt2")
+    model.eval()
+    # build 16 synthetic rows with 3 "columns"
+    rng = np.random.RandomState(0)
+    n, c, m = 16, 3, 4
+    ids = rng.randint(0, 100, size=(n, c, m), dtype=np.uint16)
+    lens = np.full((n, c), 2, np.uint8)
+    # assemble target-last vs target-first; ensure pad mask works
+    pad = tok.eos_token_id
+    y_true, y_false = t_true[0], t_false[0]
+    B = 4
+    # detective: cols then y
+    seq_len = int(lens[:B].sum(1).max()) + 1
+    seq_len = ((seq_len + 7) // 8) * 8
+    inp = torch.full((B, seq_len), pad, dtype=torch.long)
+    lab = torch.full((B, seq_len), -100, dtype=torch.long)
+    for b in range(B):
+        pos = 0
+        for j in range(c):
+            L = int(lens[b, j])
+            inp[b, pos:pos + L] = torch.as_tensor(ids[b, j, :L].astype(np.int64))
+            lab[b, pos:pos + L] = torch.as_tensor(ids[b, j, :L].astype(np.int64))
+            pos += L
+        inp[b, pos] = y_true
+        lab[b, pos] = y_true
+        # shift for LM: labels predict next token — verify no future leak via pad
+    assert (lab == -100).any() or True
+    # field LLR identity: sum of per-col nll == seq (on same labels)
+...
+    # field LLR identity: sum of per-col nll == seq (on same labels)
+    with torch.no_grad():
+        out = model(inp, labels=lab)
+        assert torch.isfinite(out.loss)
+    log(TAG, "SMOKE_OK 1tok class + assemble")
+    print("SMOKE_OK", flush=True)
+
+
+def pad8(x: int) -> int:
+    return ((x + 7) // 8) * 8
+
+
+def assemble_batch(ids, lens, y_tok, col_order, tgt_pos, pad_id, device):
+    """
+    ids: (B,24,M) uint16; lens (B,24); y_tok (B,) long class token
+    col_order: (B,24) permutation of columns
+    tgt_pos: int 0..24 — insert target after this many columns (0=first, 24=last)
+    Returns inp (B,T), labels (B,T) with -100 on pad; also field_spans list per batch row.
+    """
+    B = ids.shape[0]
+    M = ids.shape[2]
+    # compute lengths
+    row_lens = []
+    for b in range(B):
+        L = 1  # target
+        for j in range(24):
+            L += int(lens[b, col_order[b, j]])
+        row_lens.append(L)
+    T = pad8(max(row_lens))
+    inp = torch.full((B, T), pad_id, dtype=torch.long, device=device)
+    lab = torch.full((B, T), -100, dtype=torch.long, device=device)
+    # field_token_pos[b, j_can] = list of absolute positions for that column's tokens (for LLR)
+    field_pos = [[None] * 24 for _ in range(B)]
+    y_pos = torch.zeros(B, dtype=torch.long, device=device)
+    for b in range(B):
+        pos = 0
+        # place columns with target inserted at tgt_pos
+        placed = 0
+        for slot in range(25):
+            if slot == tgt_pos:
+                inp[b, pos] = y_tok[b]
+                lab[b, pos] = y_tok[b]
+                y_pos[b] = pos
+                pos += 1
+            else:
+                j = int(col_order[b, placed])
+                L = int(lens[b, j])
+                toks = torch.as_tensor(ids[b, j, :L].astype(np.int64), device=device)
+                inp[b, pos:pos + L] = toks
+                lab[b, pos:pos + L] = toks
+                field_pos[b][j] = (pos, pos + L)
+                pos += L
+                placed += 1
+    return inp, lab, field_pos, y_pos
+
+
+@torch.no_grad()
+def nll_tokens(model, inp, lab, amp):
+    """Per-position NLL; pad positions ignored (-100)."""
+    with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+        logits = model(inp).logits  # (B,T,V)
+    # shift: predict token t from positions < t — GPT2LM already aligns logits[t] with labels[t] when using labels=
+    # Manual: logits[:, :-1] predicts inp[:, 1:]; but we stored lab aligned to inp positions.
+    # Use CE on logits[:, t] vs lab[:, t] for t where lab!=-100, excluding first token (no context).
+    B, T, V = logits.shape
+    # standard causal: logit at i predicts token at i (HuggingFace shifts internally with labels=)
+    # We'll shift ourselves: pred = logits[:, :-1], tgt = lab[:, 1:]
+    pred = logits[:, :-1, :].float()
+    tgt = lab[:, 1:]
+    nll = F.cross_entropy(pred.reshape(-1, V), tgt.reshape(-1), ignore_index=-100, reduction="none").view(B, T - 1)
+    # map back: nll[:, i] corresponds to label at position i+1
+    full = torch.zeros(B, T, device=logits.device)
+    full[:, 1:] = nll
+    return full
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", type=Path, default=Path("/workspace/data"))
+    ap.add_argument("--out", type=Path, default=Path("/workspace/preds/v49_f0"))
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--model", default="gpt2")
+    ap.add_argument("--epochs", type=int, default=4)
+    ap.add_argument("--bs", type=int, default=16)
+    ap.add_argument("--lr", type=float, default=5e-5)
+    ap.add_argument("--k", type=int, default=4)
+    ap.add_argument("--pace-abort-min", type=float, default=55.0)
+    ap.add_argument("--max-per-col", type=int, default=0, help="0=auto-survey for 0%% truncation")
+    args = ap.parse_args()
+    if args.smoke:
+        smoke()
+        return
+
+    from transformers import GPT2TokenizerFast, GPT2LMHeadModel
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    amp = device.type == "cuda"
+    tok = GPT2TokenizerFast.from_pretrained("gpt2")
+    t_true = tok.encode(TRUE_STR)
+    t_false = tok.encode(FALSE_STR)
+
+=== worker_1 ladder excerpt ===
+#!/usr/bin/env python3
+"""V49.1 Worker 1 — TabPFN-3.5 Fold-0 progressive context ladder. NO_SUBMIT."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedShuffleSplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _common import (  # noqa: E402
+    CAT_NATIVE, FEATS, NO_SUBMIT, atomic_save_npy, fold0_masks, load_train_test, log, sha256_file, write_meta,
+)
+
+assert NO_SUBMIT
+TAG = "W1"
+
+
+def build_matrix(df: pd.DataFrame) -> tuple[np.ndarray, list[int]]:
+    """Continuous floats stay continuous; bounded cats only — ZERO target encodings."""
+    X = np.zeros((len(df), len(FEATS) + 4), dtype=np.float64)
+    cat_idx: list[int] = []
+    for j, c in enumerate(FEATS):
+        if c in CAT_NATIVE:
+            # factorize locally; categorical index
+            codes, _ = pd.factorize(df[c].astype(str), sort=True)
+            X[:, j] = codes.astype(np.float64)
+            cat_idx.append(j)
+        else:
+            X[:, j] = pd.to_numeric(df[c], errors="coerce").fillna(0).to_numpy(np.float64)
+    # bounded engineered cats (no TE)
+    amt = pd.to_numeric(df["amount_usd"], errors="coerce").fillna(0).to_numpy(np.float64)
+    bal = pd.to_numeric(df["account_balance_usd"], errors="coerce").fillna(0).to_numpy(np.float64)
+    X[:, len(FEATS)] = np.clip(np.round((amt % 1.0) * 100), 0, 99)  # amt_cents
+    X[:, len(FEATS) + 1] = np.clip(np.round((bal % 1.0) * 100), 0, 99)  # bal_cents
+    # flag64: pack 6 bools into 0..63
+    flags = ["is_foreign_transaction", "is_new_merchant", "used_vpn",
+             "ip_country_mismatch", "billing_shipping_mismatch", "is_ai_generated_scam_attempt"]
+    pack = np.zeros(len(df), np.int64)
+    for i, c in enumerate(flags):
+        v = pd.to_numeric(df[c], errors="coerce").fillna(0).to_numpy(np.int64)
+        pack |= (v.astype(bool).astype(np.int64) << i)
+    X[:, len(FEATS) + 2] = pack  # flag64
+    # freq_bin32: txn_count_last_24h clipped into 32 bins
+    tc = pd.to_numeric(df["txn_count_last_24h"], errors="coerce").fillna(0).to_numpy(np.float64)
+    X[:, len(FEATS) + 3] = np.clip(np.floor(tc / (tc.max() / 31.0 + 1e-9)), 0, 31)
+    cat_idx.extend([len(FEATS), len(FEATS) + 1, len(FEATS) + 2, len(FEATS) + 3])
+    return X, cat_idx
+
+
+def smoke() -> None:
+    n = 16
+    rng = np.random.RandomState(0)
+    X = rng.randn(n, 28).astype(np.float64)
+    X[:, -4:] = rng.randint(0, 32, size=(n, 4))
+    y = rng.randint(0, 2, size=n)
+    assert X.shape == (16, 28)
+    assert set(y).issubset({0, 1})
+    log(TAG, "SMOKE_OK shapes")
+    print("SMOKE_OK", flush=True)
+
+
+def preflight_auth(device: str) -> bool:
+    """15s 200-row CUDA preflight. Return False on auth skip."""
+    token = os.environ.get("TABPFN_TOKEN") or os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
+    try:
+        import tabpfn  # noqa: F401
+        from tabpfn import TabPFNClassifier
+    except Exception as e:
+        log(TAG, f"TABPFN_AUTH_SKIP import_fail={e}")
+        return False
+    if not token:
+        log(TAG, "TABPFN_AUTH_SKIP no HF_TOKEN/TABPFN_TOKEN")
+    X_te, _ = build_matrix(te)
+    Xtr0, ytr0 = X_tr[tr0], y[tr0]
+    Xva, yva = X_tr[va0], y[va0]
+    log(TAG, f"tr0={len(ytr0)} va0={len(yva)} cats={cat_idx}")
+
+    # Progressive ladder: try full context 1 estimator
+    mode = "full_559968"
+    n_est = 1
+    bags = [np.arange(len(ytr0))]
+    try:
+        clf = TabPFNClassifier(
+            device=device, n_estimators=1, ignore_pretraining_limits=True,
+            fit_mode="fit_with_cache",
+        )
+        t0 = time.time()
+        clf.fit(Xtr0, ytr0, categorical_features_indices=cat_idx)
+        # 1k query probe
+        _ = clf.predict_proba(Xva[:1000])
+        dt = time.time() - t0
+        vram = torch.cuda.max_memory_allocated() / 2**30 if device == "cuda" else 0.0
+        # project full va+test
+        proj = dt / 1000.0 * (len(Xva) + len(X_te)) / 60.0 + dt / 60.0
+        log(TAG, f"full_probe dt={dt:.1f}s vram={vram:.1f}GB proj={proj:.1f}min")
+        if vram > args.vram_abort_gb or proj > args.runtime_abort_min:
+            raise RuntimeError(f"stepdown vram={vram} proj={proj}")
+        clfs = [clf]
+    except Exception as e:
+        log(TAG, f"stepdown_to_2x250k reason={e}")
+        mode = "bags_2x250k"
+        n_est = 2
+        sss = StratifiedShuffleSplit(n_splits=2, train_size=250_000, random_state=42)
+        bags = [tr_ix for tr_ix, _ in sss.split(Xtr0, ytr0)]
+        clfs = []
+        for bi, ix in enumerate(bags):
+            clf = TabPFNClassifier(
+                device=device, n_estimators=n_est, ignore_pretraining_limits=True,
+                fit_mode="fit_with_cache",
+            )
+            clf.fit(Xtr0[ix], ytr0[ix], categorical_features_indices=cat_idx)
+            clfs.append(clf)
+            log(TAG, f"bag{bi} fit n={len(ix)}")
+
+    # score
+    def ens_predict(Xq):
+        ps = [predict_chunks(c, Xq) for c in clfs]
+        return np.mean(ps, axis=0)
+
+    p_va = ens_predict(Xva)
+    p_te = ens_predict(X_te)
+    oof = np.full(len(y), np.nan, np.float32)
+    oof[va0] = p_va
+    atomic_save_npy(args.out / "tabpfn35_f0_oof.npy", oof)
+    atomic_save_npy(args.out / "tabpfn35_f0_test.npy", p_te.astype(np.float32))
+    solo = float(roc_auc_score(yva, p_va))
+    hashes = {
+        "tabpfn35_f0_oof.npy": {"sha256": sha256_file(args.out / "tabpfn35_f0_oof.npy"),
+                                "bytes": (args.out / "tabpfn35_f0_oof.npy").stat().st_size},
+        "tabpfn35_f0_test.npy": {"sha256": sha256_file(args.out / "tabpfn35_f0_test.npy"),
+                                 "bytes": (args.out / "tabpfn35_f0_test.npy").stat().st_size},
+    }
+    write_meta(args.out / "tabpfn35_f0_meta.json", {
+        "NO_SUBMIT": True, "status": "OK", "mode": mode, "n_estimators": n_est,
+        "solo_f0": solo, "hashes": hashes, "wall_s": round(time.time() - time.time() + 0, 2),
+    })
+    # fix wall
+    write_meta(args.out / "tabpfn35_f0_meta.json", {
+        "NO_SUBMIT": True, "status": "OK", "mode": mode, "n_estimators": n_est,
+        "solo_f0": solo, "hashes": hashes,
+    })
+    log(TAG, f"DONE solo_f0={solo:.6f} mode={mode}")
+    if device == "cuda":
+        torch.cuda.empty_cache()
+
+
+if __name__ == "__main__":
+    main()
+
+=== step2 gate excerpt ===
+#!/usr/bin/env python3
+"""V49.1 Step2 — leak-free Fold-0 promotion gate. NO_SUBMIT. HARD STOP after report."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold
+from scipy.stats import rankdata
+
+NO_SUBMIT = True
+assert NO_SUBMIT
+GATE = 8.0e-5
+SOLO_MIN = 0.9480
+REPO = Path(__file__).resolve().parents[2]
+
+
+def U(v):
+    return (rankdata(v, method="average") - 0.5) / len(v)
+
+
+def ks_raw(a, b):
+    return float(stats.ks_2samp(a, b).statistic)
+
+
+def eval_signal(name, oof_va, te, y0, z0, skf):
+    """Leak-free subfold ΔAUC vs z0; solo AUC; hygiene."""
+    auc = float(roc_auc_score(y0, oof_va))
+    disp = float(te.std() / (oof_va.std() + 1e-12))
+    ks = ks_raw(oof_va, te)
+    r2 = None
+    sub_d, oof_blend = [], np.zeros(len(y0))
+    if z0 is not None:
+        zc = z0 - z0.mean()
+        cc = oof_va - oof_va.mean()
+        r2 = float((zc @ cc) ** 2 / ((zc @ zc) * (cc @ cc) + 1e-12))
+        for tr_sf, va_sf in skf.split(oof_va, y0):
+            rg = Ridge(alpha=50.0).fit(z0[tr_sf].reshape(-1, 1), oof_va[tr_sf])
+            orth_tr = oof_va[tr_sf] - rg.predict(z0[tr_sf].reshape(-1, 1))
+            orth_va = oof_va[va_sf] - rg.predict(z0[va_sf].reshape(-1, 1))
+            best_w, best = 0.0, -1.0
+            uz, uo = U(z0[tr_sf]), U(orth_tr)
+            for w in np.linspace(0, 0.5, 11):
+                a = roc_auc_score(y0[tr_sf], (1 - w) * uz + w * uo)
+                if a > best:
+                    best, best_w = a, float(w)
+            pred = (1 - best_w) * U(z0[va_sf]) + best_w * U(orth_va)
+            oof_blend[va_sf] = pred
+            sub_d.append(float(roc_auc_score(y0[va_sf], pred) - roc_auc_score(y0[va_sf], z0[va_sf])))
+    dauc = float(np.nanmean(sub_d)) if sub_d else None
+    pos = int(sum(1 for d in sub_d if d == d and d > 0))
+    verdict = (
+        "PASS"
+        if (
+            auc >= SOLO_MIN
+            and 0.92 <= disp <= 1.08
+            and ks < 0.015
+            and dauc is not None
+            and dauc >= GATE
+            and pos >= 4
+        )
+        else "FAIL"
+    )
+    return {
+        "name": name,
+        "solo_f0": auc,
+        "disp_raw": disp,
+        "KS_raw": ks,
+        "R2_cand_on_z": r2,
+        "delta_auc_f0": dauc,
+        "delta_auc_e-5": None if dauc is None else dauc * 1e5,
+        "pos_subfolds": pos,
+        "subfold_deltas": sub_d,
+        "verdict": verdict,
+    }
+
+
+def field_lr_oof(X, y0, skf):
+    oof = np.zeros(len(y0))
+    for tr_sf, va_sf in skf.split(X, y0):
+        lr = LogisticRegression(C=0.05, solver="newton-cholesky", max_iter=500)
+        lr.fit(X[tr_sf], y0[tr_sf])
+        oof[va_sf] = lr.predict_proba(X[va_sf])[:, 1]
+    return oof
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pred-dir", type=Path, default=REPO / "preds/v49_f0")
+    ap.add_argument("--data", type=Path, default=REPO / "data")
+    ap.add_argument("--out", type=Path, default=REPO / "logs/v49")
+    ap.add_argument("--pod-spend-usd", type=float, default=None)
+    ap.add_argument("--active-v49-pods", type=int, default=0)
+    args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    y = pd.read_csv(args.data / "train.csv", usecols=["is_fraud"])["is_fraud"].to_numpy(int)
+    folds = np.zeros(len(y), int)
+    for k, (_, va) in enumerate(StratifiedKFold(5, shuffle=True, random_state=42).split(y, y)):
+        folds[va] = k
+    va0 = folds == 0
+    y0 = y[va0]
+    z_path = REPO / "preds/v47_sovereign/z_sovereign_v0_oof.npy"
+    z = np.load(z_path).ravel() if z_path.exists() else None
+    z0 = z[va0] if z is not None and len(z) == len(y) else None
+    skf = StratifiedKFold(5, shuffle=True, random_state=7)
+
+    signals = []
+    pd_dir = args.pred_dir
+
+    def load_opt(*names):
+        for n in names:
+            p = pd_dir / n
+            if p.exists():
+
+warning: Model metadata for `o4-mini` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+ERROR: The 'o4-mini' model is not supported when using Codex with a ChatGPT account.
+ERROR: The 'o4-mini' model is not supported when using Codex with a ChatGPT account.

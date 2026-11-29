@@ -1,0 +1,19 @@
+{
+  "created_id": "g1lsep6ri5qgsz",
+  "delete_status": 204,
+  "get_pod_after": 404,
+  "v48_pods_running": 0,
+  "foreign_pods_untouched": [
+    {
+      "id": "0y9fo6esfx825a",
+      "name": "ntl-q8v6-op36k",
+      "cost_usd_per_hr": 0.59,
+      "createdAt": "2026-11-29T14:57:00.756Z"
+    }
+  ],
+  "prepaid_before": 43.2189043652,
+  "prepaid_after": 42.7901486385,
+  "account_delta_usd": 0.4287557267,
+  "v48_gpu_estimate_usd": 0.3237,
+  "NO_SUBMIT": true
+}

@@ -1,0 +1,81 @@
+Reading additional input from stdin...
+OpenAI Codex v0.172.0
+--------
+workdir: /Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a2294d-8e2b-75a0-bc29-4cc67f026b53
+--------
+user
+You are independent DS Team Leader for S6E11 V54. NO_SUBMIT=$0. Final-2 locked. Freeze 2026-11-30 19:59 UTC. Local MPS/CPU only (no CUDA).
+
+Baselines: champ 0.952652; R4 0.952758 (+10.01e-5).
+
+## Novelty registry actions proposed
+ADVANCE: A01 xRFM, A02 RFF, A03 kernel residual, A11 oblique RF, A09 ModernNCA(after install)
+REGATE done: TabM/RealMLP/TabPFN
+KILL_DEFAULT: TabICLv2 (prior authentic F0 fail)
+FEASIBILITY_PROBE: TabDPT, LimiX, BART
+AFTER_WAVE2: authentic FT-T
+CONDITIONAL_LATE: SCARF/VIME/SAINT/TabNet
+
+## Phase0b re-gate vs R4 (tiny α into R4)
+| name | solo | ρR4 | best blend vsR4 e-5 | vsChamp e-5 | advance |
+| tabm_busyaprime | 0.937 | 0.880 | -1.90 | +8.11 | False |
+| tabm_harvest_5f | 0.946 | 0.897 | -5.12 | +4.89 | False |
+| realmlp_dig | 0.949 | 0.963 | -2.39 | +7.62 | False |
+| tabpfn_100k | 0.949 | 0.971 | -1.93 | +8.08 | False |
+None beat R4 (+10.01). Blending them into R4 hurts vs pure R4.
+
+Reply with enum per method (ADVANCE/ITERATE/REPLICATE/REPAIR/PIVOT/KILL/ASSET_GAP/FEASIBILITY_FAILURE/STOP) and ordered Wave1 execution list ≤6h CPU. Be terse.
+codex
+| Method | Decision |
+|---|---|
+| A01 xRFM | ADVANCE |
+| A02 RFF | ADVANCE |
+| A03 kernel residual | ADVANCE |
+| A11 oblique RF | ADVANCE |
+| A09 ModernNCA | ASSET_GAP |
+| TabM BusyAPrime, TabM Harvest 5F, RealMLP DIG, TabPFN 100K | STOP |
+| TabICLv2 | KILL |
+| TabDPT, LimiX, BART | ITERATE |
+| Authentic FT-T | STOP through Wave 2 |
+| SCARF, VIME, SAINT, TabNet | STOP pending late gate |
+
+**Wave 1 in order · 6h CPU cap**
+
+1. A02 RFF · 60m
+2. A03 kernel residual · 75m
+3. A01 xRFM · 90m
+4. A11 oblique RF · 90m
+5. Score and replicate the best positive blend vs R4 · 45m
+
+Use matched folds and tiny α into R4. Stop at the CPU cap or the freeze, whichever comes first. Final-2 stays locked. NO_SUBMIT=$0.
+tokens used
+6,047
+| Method | Decision |
+|---|---|
+| A01 xRFM | ADVANCE |
+| A02 RFF | ADVANCE |
+| A03 kernel residual | ADVANCE |
+| A11 oblique RF | ADVANCE |
+| A09 ModernNCA | ASSET_GAP |
+| TabM BusyAPrime, TabM Harvest 5F, RealMLP DIG, TabPFN 100K | STOP |
+| TabICLv2 | KILL |
+| TabDPT, LimiX, BART | ITERATE |
+| Authentic FT-T | STOP through Wave 2 |
+| SCARF, VIME, SAINT, TabNet | STOP pending late gate |
+
+**Wave 1 in order · 6h CPU cap**
+
+1. A02 RFF · 60m
+2. A03 kernel residual · 75m
+3. A01 xRFM · 90m
+4. A11 oblique RF · 90m
+5. Score and replicate the best positive blend vs R4 · 45m
+
+Use matched folds and tiny α into R4. Stop at the CPU cap or the freeze, whichever comes first. Final-2 stays locked. NO_SUBMIT=$0.

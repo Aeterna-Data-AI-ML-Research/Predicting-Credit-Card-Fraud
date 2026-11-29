@@ -1,0 +1,104 @@
+{
+  "eligible": [],
+  "audited": [
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/tip_cartoonist_r103/HOLD_tip_plus_cartoonist005.csv",
+      "sha256": "9ce9e4de0a36360a3921d76b00f204064c221c96e96d4621f92a1ccfcbc09bf3",
+      "n": 299984,
+      "finite": true,
+      "unique12": 299617,
+      "id_match": true,
+      "disp_vs_pick1": 0.9999999999964948,
+      "KS_vs_pick1": 3.333511120695576e-06,
+      "one_minus_rho_vs_59103659": 2.2191900539425546e-08,
+      "one_minus_rho_vs_59113526": 0.022417304411693872,
+      "oof_note": "NO-GO wd=+0.039e-5; \u03c1(oof,tip)=0.9949",
+      "provenance": "PROVENANCE_FAIL",
+      "reject_reasons": [
+        "PROVENANCE_FAIL",
+        "OOF_NO_GO_OR_REGRESSION",
+        "HYGIENE_CSV_FAIL",
+        "NO_MATCHED_OOF_DISP_KS"
+      ],
+      "eligible": false
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/tip_vs_tip_zall_r102/HOLD_tip95794_hard_ZALL.csv",
+      "sha256": "f93e66f99e2795ddf414a8d2889b94371a7257c532847a8f32a82fb4729b886b",
+      "n": 299984,
+      "finite": true,
+      "unique12": 299984,
+      "id_match": true,
+      "disp_vs_pick1": 0.999999999996536,
+      "KS_vs_pick1": 0.0,
+      "one_minus_rho_vs_59103659": 2.356057082764096e-08,
+      "one_minus_rho_vs_59113526": 0.022424729217975004,
+      "oof_note": "primary NO-GO wd=+7.04e-5 < +8 gate (5/5 pos); already LB=0.95794",
+      "provenance": "OK zone surgery",
+      "reject_reasons": [
+        "ALREADY_SUBMITTED",
+        "OOF_NO_GO_OR_REGRESSION"
+      ],
+      "eligible": false
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/lever_suite_n29/HOLD_tip_disagreement90_own005.csv",
+      "sha256": "104d3833e177a04672a4217616be51aa0fca38ff591e4794e149903885b346ea",
+      "n": 299984,
+      "finite": true,
+      "unique12": 299902,
+      "id_match": true,
+      "disp_vs_pick1": 0.9999999999965268,
+      "KS_vs_pick1": 3.333511120695576e-06,
+      "one_minus_rho_vs_59103659": 7.999519722190485e-07,
+      "one_minus_rho_vs_59113526": 0.022309269813049926,
+      "oof_note": "tip\u2190own disagree w0.05 NO-GO wd=-0.32e-5 pos=2/4 (OOF regression vs tip)",
+      "provenance": "test-surgery HOLD; tip\u2190own NO-GO",
+      "reject_reasons": [
+        "OOF_NO_GO_OR_REGRESSION",
+        "HYGIENE_CSV_FAIL",
+        "NO_MATCHED_OOF_DISP_KS"
+      ],
+      "eligible": false
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/lever_suite_n29/HOLD_tip_plus_own_overrank_w05.csv",
+      "sha256": "5426fd6b62e87c84d3a9b0923da1b78f5506a4148894ca7a6b544d914d7ce049",
+      "n": 299984,
+      "finite": true,
+      "unique12": 296248,
+      "id_match": true,
+      "disp_vs_pick1": 0.9999999999961133,
+      "KS_vs_pick1": 3.333511120695576e-06,
+      "one_minus_rho_vs_59103659": 6.212984769060625e-05,
+      "one_minus_rho_vs_59113526": 0.021444333494490708,
+      "oof_note": "tip\u2190own overrank w0.05 NO-GO wd=+0.90e-5 but suite notes: tip residual not tip-beat; tip\u2295own LB hurt history",
+      "provenance": "test-surgery; tip\u2190own below sealed tip-beat gate",
+      "reject_reasons": [
+        "OOF_NO_GO_OR_REGRESSION",
+        "HYGIENE_CSV_FAIL",
+        "NO_MATCHED_OOF_DISP_KS"
+      ],
+      "eligible": false
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/lever_suite_n29/HOLD_B2091_hard_ZALL.csv",
+      "sha256": "f60d4a90b588f840ab10693ad32bfad09600af1e06ee8602ed9d5104a5108a1f",
+      "n": 299984,
+      "finite": true,
+      "unique12": 299984,
+      "id_match": true,
+      "disp_vs_pick1": 0.999999999996536,
+      "KS_vs_pick1": 0.0,
+      "one_minus_rho_vs_59103659": 0.04974802210991558,
+      "one_minus_rho_vs_59113526": 0.02928811766846695,
+      "oof_note": "vs B2091 PASS wd=+11.61e-5 4/4; projected public ~0.95008 (known ~79e-4 below tip pin)",
+      "provenance": "OK on B2091 base; known public regression vs Final-2 banks",
+      "reject_reasons": [
+        "KNOWN_PUBLIC_REGRESSION_VS_FINAL2"
+      ],
+      "eligible": false
+    }
+  ],
+  "chosen": null
+}

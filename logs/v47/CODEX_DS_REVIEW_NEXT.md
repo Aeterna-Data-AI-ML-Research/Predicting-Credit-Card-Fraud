@@ -531,3 +531,13 @@ B_TRANSPORT_FAIL. Weighted within-fold Δe-5 -0.80576991, 1/4 positive, leave-on
 ## Frozen sparse character trigram tree transport
 
 B_TRANSPORT_FAIL. Weighted within-fold Δe-5 +7.03543628, 4/4 positive, leave-one-fold-out Δe-5 [6.41943749496073, 6.534299646972682, 7.0211950271570345, 8.166812938289098], paired 95% interval [2.719661809862037, 11.360870195078684]. Historical rows under SKF seed 2095. Independent holdout verification remains pending.
+
+## Round102 / 102b — Lever suite + tip←ZALL
+
+Suite: 52 levers. Tip←own residual family NO-GO. B2091+ZALL local PASS +11.61e-5 (clean-only ~0.95008 expected). Tip←hardZALL primary +7.04e-5 NO-GO (STOP). Secondary partition PASS ignored. RunPod $0. NO_SUBMIT. Detailed report: `logs/v47/codex_loop/LEVER_SUITE_N29_DETAILED_REPORT.md`.
+
+## Round103 — GM review + Cartoonist residual screen
+
+Codex (GM): pin 0.95794 is practical tip-family saturation; RunPod $0; one screen = tip ⊕ bin-centered Cartoonist XGB residual w=0.005.
+
+Executed: `TIP_CARTOONIST_RESIDUAL_R103.json` — oof↔tip Spearman **0.9949** (not orthogonal); wd **+0.039e-5** NO-GO; provenance UNRESOLVED (no cartoonist fold vector) → **PROVENANCE_FAIL**. NO_SUBMIT.

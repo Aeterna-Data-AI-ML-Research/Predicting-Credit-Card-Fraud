@@ -1,0 +1,16 @@
+You are Codex DS reviewer for S6E11 V53. NO_SUBMIT. $0. Deadline 2026-11-30 23:59 UTC.
+
+## Follow-up to your Batch1 request (P1b audit)
+
+Locked R4 blend (equal rank of champ_zr + 4 P_super members, drop v6):
+- rho vs champ_zr = 0.99695
+- rho vs raw z_modern_pub = 0.99910  (NEAR DUPLICATE of public stack)
+- leave-champ-out (4 P_super only, no champ): mean Δe5 vs champ_zr = -3.80 (negative; folds mostly negative except fold3/4)
+- pairwise sample 2e6: base_wrong=100909; fixed=19408; broken=19570; net=-162
+- Selection stability among 6 LOMO/R1 recipes: SAME recipe selected on all 5 outer folds; hold mean Δe5=+10.01; boot CI [3.56, 18.33]; verdict helper marked CONFIRMED
+- Caveat: selection pool was 6 recipes (LOMO family), not the original 29 (signed residuals were already dead)
+
+## Decide
+1) Given rho_zmod=0.999 and pairwise net≈0 (fixes≈breaks), is R4 a real private-hedge upgrade over pick2 (0.952652) or illusory re-ranking within the same stack?
+2) Next SINGLE action: (A) stage HOLD for human review NO_SUBMIT, (B) run P2 ranking-error specialist nested, (C) FREEZE Final-2 and stop research.
+3) Be decisive. Cite numbers.

@@ -1,0 +1,18 @@
+DS reviewer follow-up. Executed your NEXT_CMD exactly.
+
+## Codex R4 + α*(P3−champ) results
+| space | α | vs_champ Δe5 | vs_R4 Δe5 | pos_vs_R4 | net_fix vs R4 |
+| raw | 0.05 | +9.97 | −0.04 | 1/5 | +12 |
+| raw | 0.10 PRIMARY | +9.92 | −0.08 | 2/5 | +22 |
+| raw | 0.20 | +9.80 | −0.21 | 1/5 | +19 |
+| rank | same pattern | identical within noise |
+
+CODEX_PRIMARY_ADVANCE = False (failed ≥+2e-5 over R4 / ≥4/5 folds vs R4).
+
+## Broader iterate (I1–I4)
+- Best: I1_P1+regime_w0.05 → vs_champ **+10.06e-5** (only +0.05e-5 over R4 +10.01). Scale-PASS.
+- Fixed P4 with regime residual: mid_risk a0.2 → +6.34e-5 (weaker than R4).
+- No recipe cleared Codex advance bar (+12.01e-5).
+
+User wants full execution + better results, not silent freeze.
+Reply: DECISION (continue one more shot / stop research), if continue give ONE ≤20min recipe that could clear +12e-5, else confirm R4 is ceiling of cached stack. STOP_IF. NO_SUBMIT.

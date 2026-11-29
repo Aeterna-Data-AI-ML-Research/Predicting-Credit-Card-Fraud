@@ -1,0 +1,16 @@
+{
+  "NO_SUBMIT": true,
+  "signals": [],
+  "any_pass": false,
+  "promotion": "NO_SCALE",
+  "projected_folds_1_4": {
+    "parallel_pods": 4,
+    "gpu": "NVIDIA A40",
+    "usd_per_hr": 0.59,
+    "wall_clock_min_est": 90,
+    "usd_est": 3.54
+  },
+  "pod_spend_usd": 0.31,
+  "active_v49_pods": 0,
+  "z_found": true
+}

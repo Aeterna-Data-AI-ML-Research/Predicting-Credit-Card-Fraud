@@ -1,0 +1,194 @@
+{
+  "NO_SUBMIT_IF_ZERO_ELIGIBLE": true,
+  "n_audited": 8,
+  "n_eligible": 0,
+  "eligible_ranked": [],
+  "audit_rows": [
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/tip_cartoonist_r103/HOLD_tip_plus_cartoonist005.csv",
+      "exists": true,
+      "sha256": "9ce9e4de0a36360a3921d76b00f204064c221c96e96d4621f92a1ccfcbc09bf3",
+      "n": 299984,
+      "unique12": 299617,
+      "finite": true,
+      "id_match": true,
+      "disp_vs_pick1": 0.9999999999964948,
+      "KS_proxy": 3.333511120695576e-06,
+      "one_minus_rho_59103659": 2.2191900539425546e-08,
+      "one_minus_rho_59113526": 0.022417304411693872,
+      "oof_status": "NO-GO wd=+0.039e-5; PROVENANCE_FAIL (R103)",
+      "provenance": "PROVENANCE_FAIL",
+      "already_submitted": "no",
+      "notes": "cartoonist residual",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "PROVENANCE_FAIL",
+        "OOF_NO_GO_OR_NEGATIVE",
+        "UNIQUE12_FAIL=299617"
+      ]
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/tip_vs_tip_zall_r102/HOLD_tip95794_hard_ZALL.csv",
+      "exists": true,
+      "sha256": "f93e66f99e2795ddf414a8d2889b94371a7257c532847a8f32a82fb4729b886b",
+      "n": 299984,
+      "unique12": 299984,
+      "finite": true,
+      "id_match": true,
+      "disp_vs_pick1": 0.999999999996536,
+      "KS_proxy": 0.0,
+      "one_minus_rho_59103659": 2.356057082764096e-08,
+      "one_minus_rho_59113526": 0.022424729217975004,
+      "oof_status": "primary NO-GO +7.04e-5 < +8; LB already 0.95794 via 59105768",
+      "provenance": "OK",
+      "already_submitted": "59105768",
+      "notes": "tip\u2295hardZALL",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "ALREADY_SUBMITTED:59105768",
+        "OOF_NO_GO_OR_NEGATIVE"
+      ]
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/lever_suite_n29/HOLD_tip_disagreement90_own005.csv",
+      "exists": true,
+      "sha256": "104d3833e177a04672a4217616be51aa0fca38ff591e4794e149903885b346ea",
+      "n": 299984,
+      "unique12": 299902,
+      "finite": true,
+      "id_match": true,
+      "disp_vs_pick1": 0.9999999999965268,
+      "KS_proxy": 3.333511120695576e-06,
+      "one_minus_rho_59103659": 7.999519722190485e-07,
+      "one_minus_rho_59113526": 0.022309269813049926,
+      "oof_status": "tip\u2190own disagree w0.05 NO-GO \u22120.32e-5 pos=2/4",
+      "provenance": "test-surgery",
+      "already_submitted": "no",
+      "notes": "negative OOF vs tip",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "OOF_NO_GO_OR_NEGATIVE",
+        "UNIQUE12_FAIL=299902",
+        "NO_MATCHED_OOF_DISP_KS"
+      ]
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/lever_suite_n29/HOLD_tip_plus_own_overrank_w05.csv",
+      "exists": true,
+      "sha256": "5426fd6b62e87c84d3a9b0923da1b78f5506a4148894ca7a6b544d914d7ce049",
+      "n": 299984,
+      "unique12": 296248,
+      "finite": true,
+      "id_match": true,
+      "disp_vs_pick1": 0.9999999999961133,
+      "KS_proxy": 3.333511120695576e-06,
+      "one_minus_rho_59103659": 6.212984769060625e-05,
+      "one_minus_rho_59113526": 0.021444333494490708,
+      "oof_status": "tip\u2190own overrank NO-GO / not tip-beat; tip\u2295own historically hurt LB",
+      "provenance": "test-surgery",
+      "already_submitted": "no",
+      "notes": "unique@12 fail expected",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "OOF_NO_GO_OR_NEGATIVE",
+        "UNIQUE12_FAIL=296248",
+        "NO_MATCHED_OOF_DISP_KS"
+      ]
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/runs/lever_suite_n29/HOLD_B2091_hard_ZALL.csv",
+      "exists": true,
+      "sha256": "f60d4a90b588f840ab10693ad32bfad09600af1e06ee8602ed9d5104a5108a1f",
+      "n": 299984,
+      "unique12": 299984,
+      "finite": true,
+      "id_match": true,
+      "disp_vs_pick1": 0.999999999996536,
+      "KS_proxy": 0.0,
+      "one_minus_rho_59103659": 0.04974802210991558,
+      "one_minus_rho_59113526": 0.02928811766846695,
+      "oof_status": "vs B2091 PASS +11.61e-5 4/4; projected ~0.950 public (known Final-2 regression)",
+      "provenance": "OK_on_B2091",
+      "already_submitted": "no",
+      "notes": "known public regression vs banks",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "KNOWN_PUBLIC_REGRESSION_VS_FINAL2",
+        "CLEAN_SLOT_ONLY_PROJECTED_~0.950",
+        "NO_MATCHED_OOF_DISP_KS_FOR_ZALL_SURGERY"
+      ]
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v50_final2/pick2_honest_cv_zmodern_Zr_095265.csv",
+      "exists": true,
+      "sha256": "24f0cdc661777a2b80813ce4e529c4a46b1788e47a4166adfb425d65377e657a",
+      "n": 299984,
+      "unique12": 299984,
+      "finite": true,
+      "id_match": true,
+      "disp_vs_pick1": 0.999999999996536,
+      "KS_proxy": 0.0,
+      "one_minus_rho_59103659": 0.022425470882548093,
+      "one_minus_rho_59113526": 0.0,
+      "oof_status": "OOF 0.952652 honest 5f; banked Pick#2",
+      "provenance": "OK",
+      "already_submitted": "59113526",
+      "notes": "Final-2 anchor \u2014 do not re-submit",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "ALREADY_SUBMITTED:59113526",
+        "FINAL2_ANCHOR_LOCKED"
+      ]
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/submissions/tip_combine_2026-11-29/sub1_areeb95794_pct100.csv",
+      "exists": true,
+      "sha256": "a932bed25f58a7f39c769f57a922ee56e3bdee30d4bf190bae7528ea46492cbd",
+      "n": 299984,
+      "unique12": 299984,
+      "finite": true,
+      "id_match": true,
+      "disp_vs_pick1": 0.999999999996536,
+      "KS_proxy": 0.0,
+      "one_minus_rho_59103659": 0.0,
+      "one_minus_rho_59113526": 0.022425470882548093,
+      "oof_status": "public tip pin",
+      "provenance": "OK",
+      "already_submitted": "59103659",
+      "notes": "Final-2 Pick#1 \u2014 do not re-submit",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "ALREADY_SUBMITTED:59103659",
+        "FINAL2_ANCHOR_LOCKED"
+      ]
+    },
+    {
+      "file": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v50_final2/Fortress_v50_HOLD.csv",
+      "exists": false,
+      "sha256": null,
+      "n": null,
+      "unique12": null,
+      "finite": null,
+      "id_match": null,
+      "disp_vs_pick1": null,
+      "KS_proxy": null,
+      "one_minus_rho_59103659": null,
+      "one_minus_rho_59113526": null,
+      "oof_status": "NOT STAGED (V50 \u0394=\u221231.9e-5)",
+      "provenance": "MISSING",
+      "already_submitted": "n/a",
+      "notes": "Fortress_v50 never written",
+      "verdict": "QUARANTINE",
+      "reject_reasons": [
+        "MISSING_FILE"
+      ]
+    }
+  ],
+  "final2_anchors": {
+    "59103659": 0.95794,
+    "59113526": 0.95324
+  },
+  "decision": "STOP_NO_SUBMIT",
+  "submitted": null,
+  "remaining_daily_slots": "4/4 (no slot consumed)"
+}

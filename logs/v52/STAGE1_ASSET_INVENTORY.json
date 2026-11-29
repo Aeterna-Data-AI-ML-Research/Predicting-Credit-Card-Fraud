@@ -1,0 +1,271 @@
+{
+  "NO_SUBMIT": true,
+  "champion_auc": 0.9526516442966131,
+  "n_pairs": 125,
+  "pairs_top40": [
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v42_1_modern/z_modern_pub_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v42_1_modern/z_modern_pub_test.npy",
+      "solo": 0.9525980938547288,
+      "name": "z_modern_pub_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v42_1_modern/z_modern_all_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v42_1_modern/z_modern_all_test.npy",
+      "solo": 0.9525980938547288,
+      "name": "z_modern_all_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v8_part12_rect_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v8_part12_rect_test.npy",
+      "solo": 0.952596976791099,
+      "name": "P_super_v8_part12_rect_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v9_frontier_rect_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v9_frontier_rect_test.npy",
+      "solo": 0.952588355873978,
+      "name": "P_super_v9_frontier_rect_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_test.npy",
+      "solo": 0.9525700553960357,
+      "name": "P_super_v7_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_regime_only_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_regime_only_test.npy",
+      "solo": 0.9525445301751372,
+      "name": "P_super_v7_regime_only_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_grandmaster_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_grandmaster_test.npy",
+      "solo": 0.9525275453264356,
+      "name": "P_super_v6_grandmaster_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_cpu_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_cpu_test.npy",
+      "solo": 0.9525275453264356,
+      "name": "P_super_v7_cpu_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_wide_v5_rect_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_wide_v5_rect_test.npy",
+      "solo": 0.9525204519040231,
+      "name": "P_wide_v5_rect_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_master_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_master_test.npy",
+      "solo": 0.9524861793552201,
+      "name": "P_super_v7_master_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_restack_pub_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_restack_pub_test.npy",
+      "solo": 0.9524609871279194,
+      "name": "P_restack_pub_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_clean_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_clean_test.npy",
+      "solo": 0.9524528611643281,
+      "name": "P_super_v7_clean_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_restack_own_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_restack_own_test.npy",
+      "solo": 0.9524492086757603,
+      "name": "P_restack_own_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_clean_reg_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_clean_reg_test.npy",
+      "solo": 0.9524373130729982,
+      "name": "P_super_v7_clean_reg_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5p5_rect_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5p5_rect_test.npy",
+      "solo": 0.9523902496670884,
+      "name": "P_super_v5p5_rect_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_rect_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_rect_test.npy",
+      "solo": 0.9523739641795214,
+      "name": "P_super_v5_rect_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_harvest_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_harvest_test.npy",
+      "solo": 0.952340133322674,
+      "name": "P_super_v5_harvest_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5p5_clean_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5p5_clean_test.npy",
+      "solo": 0.952340133322674,
+      "name": "P_super_v5p5_clean_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v43_2_local_engines/e4_pillar_moe_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v43_2_local_engines/e4_pillar_moe_test.npy",
+      "solo": 0.9523398318385489,
+      "name": "e4_pillar_moe_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_hc_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_hc_test.npy",
+      "solo": 0.9523071344526307,
+      "name": "P_super_v4p_hc_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_hc_master_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_hc_master_test.npy",
+      "solo": 0.9522987751200661,
+      "name": "P_super_v4p_hc_master_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_7hc_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_7hc_test.npy",
+      "solo": 0.9522893544714001,
+      "name": "P_super_v4p_7hc_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4p_test.npy",
+      "solo": 0.9522827412110886,
+      "name": "P_super_v4p_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_pure_master_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_pure_master_test.npy",
+      "solo": 0.9522817574567661,
+      "name": "P_super_v7_pure_master_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_test.npy",
+      "solo": 0.952279598343182,
+      "name": "P_super_v6_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_pure_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v7_pure_test.npy",
+      "solo": 0.9522787820178913,
+      "name": "P_super_v7_pure_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4_master_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4_master_test.npy",
+      "solo": 0.9522711057013101,
+      "name": "P_super_v4_master_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v4_test.npy",
+      "solo": 0.9522570184189607,
+      "name": "P_super_v4_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_full_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_full_test.npy",
+      "solo": 0.9522529496573209,
+      "name": "P_super_v5_full_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v47_sovereign/z_sovereign_v0_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v47_sovereign/z_sovereign_v0_test.npy",
+      "solo": 0.952251033980826,
+      "name": "z_sovereign_v0_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v47_sovereign/z_sovereign_v1_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v47_sovereign/z_sovereign_v1_test.npy",
+      "solo": 0.9522487222917878,
+      "name": "z_sovereign_v1_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_clean_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_clean_test.npy",
+      "solo": 0.9522024964660795,
+      "name": "P_super_v6_clean_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_campaign_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v6_campaign_test.npy",
+      "solo": 0.9521916011492368,
+      "name": "P_super_v6_campaign_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_pure_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v5_pure_test.npy",
+      "solo": 0.9521717182369926,
+      "name": "P_super_v5_pure_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v3_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_v3_test.npy",
+      "solo": 0.9521489693921668,
+      "name": "P_super_v3_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_champ_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_super_champ_test.npy",
+      "solo": 0.9521424961532393,
+      "name": "P_super_champ_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_champ_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/P_champ_test.npy",
+      "solo": 0.9521381323088072,
+      "name": "P_champ_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/p7_super_newton_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/p7_super_newton_test.npy",
+      "solo": 0.9521031334884129,
+      "name": "p7_super_newton_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/cpu_transductive_histgb_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/cpu_transductive_histgb_test.npy",
+      "solo": 0.9520431614533047,
+      "name": "cpu_transductive_histgb_oof"
+    },
+    {
+      "oof": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/gb_gpt2_joint_oof.npy",
+      "test": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/gb_gpt2_joint_test.npy",
+      "solo": 0.9515759597515097,
+      "name": "gb_gpt2_joint_oof"
+    }
+  ],
+  "residual_paths_head": [
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v10_transductive_bulsah/v10_ridge_resid_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v10_transductive_bulsah/v10_ridge_resid_orth_LM_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/cb_native_ctr4_5f/cb_native_ctr4_5f_resid_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/cb_native_ctr4_5f/cb_native_ctr4_5f_resid_orth_LM_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v47_sovereign/champ_cb_signed_resid_oof_w-0.10.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/own_p24_keyres_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/macro_v11/delta_xgb_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/macro_v11/delta_lgb_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/macro_v11/delta_cat_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/macro_v11/delta_l4_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/nullspace_v3/delta_oof_winner.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/JEWEL_P4_L4.3_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/JEWEL_P4_L4.2_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/JEWEL_P4_L4.5_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/W1_E2_orig20k_inversion_and_bpe_exact_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/W1_E4_wilcoxon_twilight_mps_specialist_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/JEWEL_B_xgb_llr_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/JEWEL_v10_cb_d4_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/W1_E3_hier_eb_3d4d_and_stealth_fn_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v36_1/W1_E1_fixed_entity_balance_graph_delta_oof.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v47_sovereign/champ_cb_signed_resid_oof_w-0.10.npy",
+    "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/preds/v47_sovereign/champ_cb_signed_resid_oof_w-0.10.npy"
+  ]
+}

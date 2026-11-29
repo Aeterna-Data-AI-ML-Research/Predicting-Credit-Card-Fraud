@@ -1,0 +1,5 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+ref                                     title                                                     size  lastUpdated                 downloadCount  voteCount  usabilityRating  
+--------------------------------------  --------------------------------------------------  ----------  --------------------------  -------------  ---------  ---------------  
+sriram00777/s6e11-pinned-inputs-095422  S6E11 Pinned Inputs for 0.95422 CPU Blend            101213410  2026-11-23 17:35:40.123000            223          1  0.5294118        
+amanatar/s6e11-rank3-artifacts          S6E11 | Credit Card Fraud Sovereign Ensemble Vault    19362145  2026-11-06 20:12:10.927000            180          0  0.29411766       
