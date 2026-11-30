@@ -1,0 +1,91 @@
+{
+  "pin_lb": 0.95799,
+  "pin_ref": 59142587,
+  "candidates": {
+    "n32_shrink": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/n32_shrink.csv",
+      "sha16": "f161437d63aec7ac",
+      "one_minus_rho_pin": 0.0,
+      "rank_identical_pin": true,
+      "n_rank_changed": 0,
+      "p99_abs_rank_delta": 0.0,
+      "KS": 0.0,
+      "unique12": 299984
+    },
+    "n34_strong_middle": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/n34_strong_middle.csv",
+      "sha16": "9438730226cc0f61",
+      "one_minus_rho_pin": 3.75724134027422e-08,
+      "rank_identical_pin": false,
+      "n_rank_changed": 204881,
+      "p99_abs_rank_delta": 97.0,
+      "KS": 0.0,
+      "unique12": 299984
+    },
+    "n34_agree_middle": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/n34_agree_middle.csv",
+      "sha16": "c3be293ccc7e6ba8",
+      "one_minus_rho_pin": 4.5388237612797866e-10,
+      "rank_identical_pin": false,
+      "n_rank_changed": 136332,
+      "p99_abs_rank_delta": 11.0,
+      "KS": 0.0,
+      "unique12": 299984
+    },
+    "n32_push": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/n32_push.csv",
+      "sha16": "f42cb26a6ddce66c",
+      "one_minus_rho_pin": 4.1510514448006575e-07,
+      "rank_identical_pin": false,
+      "n_rank_changed": 235958,
+      "p99_abs_rank_delta": 352.0,
+      "KS": 0.0,
+      "unique12": 299984
+    },
+    "n32_lm_tail": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/n32_lm_tail.csv",
+      "sha16": "026135a1aa1c94f6",
+      "one_minus_rho_pin": 4.995293915177612e-07,
+      "rank_identical_pin": false,
+      "n_rank_changed": 194366,
+      "p99_abs_rank_delta": 420.0,
+      "KS": 0.0,
+      "unique12": 299984
+    },
+    "n32_exact": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/n32_exact.csv",
+      "sha16": "0882ebef4117e53c",
+      "one_minus_rho_pin": 3.672538650967283e-08,
+      "rank_identical_pin": false,
+      "n_rank_changed": 192464,
+      "p99_abs_rank_delta": 96.0,
+      "KS": 0.0,
+      "unique12": 299984
+    },
+    "submission": {
+      "path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/submission.csv",
+      "sha16": "f161437d63aec7ac",
+      "one_minus_rho_pin": 0.0,
+      "rank_identical_pin": true,
+      "n_rank_changed": 0,
+      "p99_abs_rank_delta": 0.0,
+      "KS": 0.0,
+      "unique12": 299984
+    }
+  },
+  "chosen": "n34_strong_middle",
+  "staged": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/out/v55_codex_followup/CODEX_n34_strong_middle_pct.csv",
+  "submit_path": "/Volumes/pics/kaggle/cc/Predicting-Credit-Card-Fraud/submissions/tip_refresh_2026-11-30/CODEX_n34_strong_middle_pct.csv",
+  "sha16": "ba407321601e6c3c",
+  "submit_justified": true,
+  "reason": "Official areeb unscored follow-up n34_strong_middle; distinct ranks vs 0.95799 pin; notebook final two-slot test",
+  "submit_ref": 59142751,
+  "publicScore": 0.95799,
+  "beat_pin": false,
+  "post_submit_status": "HOLD",
+  "selection": {
+    "pick1": 59142587,
+    "pick2": 59113526,
+    "note": "n34_strong_middle tied pin; no promote"
+  }
+}

@@ -2,13 +2,18 @@
   "NO_SUBMIT": true,
   "cloud_spend_usd": 0.0,
   "pods": 0,
-  "phase": "wave1_done",
+  "phase": "STOPPED_CODEX_V54_1",
   "freeze_utc": "2026-11-30T19:59:00Z",
-  "baselines": {
-    "champ": 0.9526516,
-    "r4": 0.9527579
-  },
-  "phase0b_best": "tabm_busyaprime",
-  "updated_unix": 1795989520.0795462,
-  "wave1_best": "A03_resid_a0.05"
+  "baselines": {"champ": 0.9526516, "r4": 0.9527579},
+  "best_research_oof": 0.9527579,
+  "best_name": "R4_LOMO",
+  "a01_smoke": false,
+  "a01_smoke_e5": -5.43,
+  "a04_tabm": false,
+  "a04_e5": -13.49,
+  "a08_tabdpt": "SMOKE_OK_THEN_STRICT_FAIL",
+  "a08_strict": false,
+  "a08_strict_e5": -4.63,
+  "codex_v54_1": "STOP",
+  "final2": ["59103659", "59113526"]
 }

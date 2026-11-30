@@ -1,0 +1,67 @@
+{
+  "NO_SUBMIT": true,
+  "method": "A08_TabDPT_strict_f0",
+  "version": "1.3.2",
+  "device": "cpu",
+  "n_context": 20000,
+  "solo_f0": 0.9404699183230598,
+  "fold0_raw": {
+    "fold0_e5": -1139.9798013510876,
+    "fold0_sf": 0,
+    "fold0_cand": 0.9404699183230598,
+    "fold0_base": 0.9518697163365707,
+    "screen_hint": false
+  },
+  "blends": [
+    {
+      "w": 0.03,
+      "fold0_e5": -4.628073442425329,
+      "fold0_sf": 0,
+      "fold0_cand": 0.9518234356021464,
+      "fold0_base": 0.9518697163365707,
+      "screen_hint": false
+    },
+    {
+      "w": 0.05,
+      "fold0_e5": -8.701126222554478,
+      "fold0_sf": 0,
+      "fold0_cand": 0.9517827050743451,
+      "fold0_base": 0.9518697163365707,
+      "screen_hint": false
+    },
+    {
+      "w": 0.08,
+      "fold0_e5": -16.48213978167057,
+      "fold0_sf": 0,
+      "fold0_cand": 0.951704894938754,
+      "fold0_base": 0.9518697163365707,
+      "screen_hint": false
+    },
+    {
+      "w": 0.1,
+      "fold0_e5": -22.15419916339334,
+      "fold0_sf": 0,
+      "fold0_cand": 0.9516481743449368,
+      "fold0_base": 0.9518697163365707,
+      "screen_hint": false
+    },
+    {
+      "w": 0.15,
+      "fold0_e5": -37.646285285242165,
+      "fold0_sf": 0,
+      "fold0_cand": 0.9514932534837183,
+      "fold0_base": 0.9518697163365707,
+      "screen_hint": false
+    }
+  ],
+  "best_blend": {
+    "w": 0.03,
+    "fold0_e5": -4.628073442425329,
+    "fold0_sf": 0,
+    "fold0_cand": 0.9518234356021464,
+    "fold0_base": 0.9518697163365707,
+    "screen_hint": false
+  },
+  "gate1_hint": false,
+  "elapsed_s": 1339.5806589126587
+}

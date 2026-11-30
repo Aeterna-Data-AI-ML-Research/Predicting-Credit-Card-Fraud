@@ -1,0 +1,51 @@
+ref,title,author,lastRunTime,totalVotes
+shakilanowersamrat/s6e11-credit-card-fraud-lightgbm-baseline,S6E11 Credit Card Fraud LightGBM Baseline,Shakil Anower Samrat,2026-11-29 19:23:03.220000,1
+josephnehrenz/s6e11-credit-card-fraud-detection-w-catboost,S6E11 - Credit Card Fraud Detection w/CatBoost,Joe,2026-11-30 01:26:49.493000,0
+ngoxuanhau/s12-ensemble-tuned,S12 Ensemble Tuned,24021463 Ngô Xuân Hậu,2026-11-29 16:44:22.410000,1
+kalidenaiarys/s6e11-fraud-public-reference-and-holdout-blend,S6E11 Fraud - Public Reference and Holdout Blend,Kaliden Aiarys,2026-11-29 21:21:34.127000,3
+farhanagilalmunzid/credit-card-fraud-eda-lightgbm-xgboost-v5,Credit Card Fraud — EDA + LightGBM & XGBoost — V5 ,farhan agil al munzid,2026-11-29 14:44:41.660000,0
+pppppss/notebook8a3d8497ae,notebook8a3d8497ae,ppps,2026-11-29 05:08:49.427000,0
+goutamsharma12/new-approach-2,new-approach-2,Goutam sharma,2026-11-29 02:33:32.773000,0
+namkhanh127/s11-tuning-catboost,s11-tuning-catboost,Đỗ Nam Khánh,2026-11-28 21:56:47.303000,0
+sanikamal/s6e11-tuning-seed-averaging-and-blending,"S6E11 - Tuning, Seed Averaging and Blending",Sani Kamal,2026-11-29 05:25:36.930000,1
+raj0321/s6e11-malyshev-signal-lab-faithful,s6e11-malyshev-signal-lab-faithful,Raj Ravi,2026-11-28 18:40:49.500000,0
+carlodavid/credit-card-fraud-lightgbm-5-fold-cv,Credit Card Fraud - LightGBM 5-Fold CV,Carlo David,2026-11-29 03:26:20.910000,0
+goutamsharma12/multi-paradigm-tabular-stacking-pipeline,Multi-Paradigm Tabular Stacking Pipeline,Goutam sharma,2026-11-28 17:10:10.707000,0
+rishabhbafnaiiitd/s6e11-minimalist-3-way-gbdt-blend,S6E11 | Minimalist 3-Way GBDT Blend,Rishabh Bafna,2026-11-28 16:48:50.797000,0
+namkhanh127/s08-merge-baseline,S08_merge_baseline,Đỗ Nam Khánh,2026-11-28 14:29:10.977000,0
+sanikamal/s6e11-feature-engineering-and-modeling,S6E11 - Feature Engineering and Modeling 🧠,Sani Kamal,2026-11-28 16:11:25.190000,1
+sametsssx/s6e11-honest-stack-312-oofs-zero-fraud-zones,S6E11 | Honest Stack: 312 OOFs + Zero-Fraud Zones,Samet Coşkun,2026-11-28 13:33:17.380000,10
+saladhchari/credit-card-fraud-lightgbm-baseline,Credit Card Fraud: LightGBM Baseline,Chari Saladh,2026-11-28 17:45:50.383000,0
+stepadepp/notebook23ff5cde1e,notebook23ff5cde1e,StepaDepp,2026-11-28 12:15:44.133000,0
+ngoxuanhau/s10-tune-xgb,s10-tune-xgb,24021463 Ngô Xuân Hậu,2026-11-29 03:50:51.437000,0
+duypruoi/vduy-rf-bagging-5fold,vduy-rf-bagging-5fold,duypruoi,2026-11-28 08:01:05.510000,0
+duypruoi/vduy-mlp-nn-5fold,vduy-mlp-nn-5fold,duypruoi,2026-11-28 07:44:03.600000,0
+raffiiullah/s6e11-fraud-lgbm-xgb-catboost-rank-blend,S6E11 Fraud: LGBM + XGB + CatBoost Rank Blend,Rafi Ullah,2026-11-28 07:39:24.153000,0
+inderpsingh/s6e11-credit-card-fraud-detection-with-catboost,S6E11: Credit Card Fraud Detection with CatBoost,Inder P Singh,2026-11-28 20:11:43.383000,0
+sanikamal/s6e11-data-analysis-and-visualization,S6E11 - Data Analysis and Visualization 📊,Sani Kamal,2026-11-28 07:05:51.160000,1
+sylvie23/s6e11-v19-original20k-training-ablation-glm-offset,S6E11_V19_Original20K_Training_Ablation_GLM_Offset, Sylvie23,2026-11-28 05:11:23.933000,0
+duypruoi/vduy-lgbm-fe-5fold,vduy-lgbm-fe-5fold,duypruoi,2026-11-28 07:18:41.007000,0
+tarunsingh931/s6e11-ag-continuation-alpha-curve-lb-0-95762,S6E11 AG Continuation Alpha Curve LB 0.95762,TarunSingh931,2026-11-28 02:45:30.037000,10
+aphoristicartist/s6e11-geometry-of-what-models-learn-cv-0-9500,S6E11 | Geometry of What Models Learn | CV 0.9500,aphoristicartist,2026-11-28 02:53:24.680000,1
+hittmg/261128playground-s6e11day4-ensemble,261128Playground S6E11Day4 Ensemble,HitTmg,2026-11-28 16:47:24.357000,0
+namanchanana/s6e11-from-catboost-to-diverse-ensemble-0-9577,S6E11 | From CatBoost to Diverse Ensemble | 0.9577,Naman Chanana,2026-11-28 14:33:56.347000,1
+alexalvord/s6e11-fraud-tuning-and-seed-blend-vs-baseline,S6E11 Fraud: Tuning and Seed Blend vs Baseline,Alex Alvord,2026-11-27 18:28:48.730000,0
+goutamsharma12/new-ap,new ap,Goutam sharma,2026-11-28 06:03:51.363000,1
+sylvie23/s6e11-v18-glm-feature-shallowtree-own-triple-blend,S6E11_V18_GLM_Feature_ShallowTree_Own_Triple_Blend, Sylvie23,2026-11-27 17:49:30.543000,0
+namkhanh127/base-catboost,base-catboost,Đỗ Nam Khánh,2026-11-27 16:06:25.537000,0
+dimitriostsiakoulias/s6e11-0-95105-lb-original-stack,S6E11 |  0.95105 LB | original stack,dimitrios tsiakoulias,2026-11-27 15:36:31.683000,1
+mfundosisulu/credit-card-fraud-multi-seed-lightgbm-blend,Credit Card Fraud: Multi-seed LightGBM Blend,Mfundo Sisulu,2026-11-29 13:31:29.577000,0
+liamob96/0-95742-blend-your-model-with-public-best,0.95742 | Blend Your Model with Public Best,Liam O’Brien,2026-11-27 13:49:03.893000,2
+debshibaditya/64-models-later-what-actually-moves-auc, 64 Models Later: What Actually Moves AUC,ShibadityaDeb,2026-11-27 14:38:17.893000,1
+huypenguin2006/lightgbm-tuning,lightgbm tuning,Nguyễn Quốc Huy,2026-11-27 11:34:07.633000,0
+kanuriviveknag/credit-card-fraud-jax-neural-net-gbdt-ensemble,Credit Card Fraud | JAX Neural Net + GBDT Ensemble,Vivek Nag Kanuri,2026-11-28 14:57:53.187000,0
+ngoxuanhau/s06-xgb-base,s06_xgb_base,24021463 Ngô Xuân Hậu,2026-11-27 09:06:09.277000,0
+davutkursun/s6e11-missed-frauds,s6e11 Missed Frauds,DavutKursun,2026-11-27 08:52:05.867000,2
+rishabhbhartiya/s6e11-credit-card-fraud-target-encoding-glm-b,S6E11 - Credit Card Fraud: target-encoding + GLM-b,Rishabh Bhartiya,2026-11-28 07:23:58.137000,3
+kanuriviveknag/credit-card-fraud-lightgbm-xgb-catboost-blend,Credit Card Fraud  LightGBM + XGB + CatBoost Blend,Vivek Nag Kanuri,2026-11-27 08:39:51.040000,2
+EagleOnAI/credit-card-fraud-prediction-lightgbm-catboost,"Credit Card Fraud Prediction | LightGBM, CatBoost ",Akash Jadhav,2026-11-27 06:26:59.857000,1
+sirrajnish/s6e11-multi-tier-risk-floors-feature-benchmark,[S6E11] Multi-Tier Risk Floors & Feature Benchmark,Call Me Cipher,2026-11-27 04:45:58.457000,0
+goutamsharma12/generative-discriminative-multi-paradigm-signed,Generative Discriminative Multi Paradigm Signed ,Goutam sharma,2026-11-27 07:12:40.587000,1
+vietanh2810/notebook16e9b365ee,notebook16e9b365ee,Trương Việt Anh,2026-11-27 09:17:48.213000,0
+carlosgranadosybarra/pd-final,PD Final,Carlos Granados Ybarra,2026-11-27 06:09:47.120000,0
+sylvie23/s6e11-v17-glm-offset-shallowtree-ownblend,S6E11_V17_GLM_Offset_ShallowTree_OwnBlend, Sylvie23,2026-11-27 17:05:21.387000,0

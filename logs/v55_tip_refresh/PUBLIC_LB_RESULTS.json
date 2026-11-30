@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-11-30T06:16:00Z",
+  "old_pin": 0.95794,
+  "old_pin_ref": 59103659,
+  "submissions": [
+    {
+      "ref": 59142587,
+      "file": "A_areeb95799_pct.csv",
+      "publicScore": 0.95799,
+      "delta_vs_old_pin": 0.00005,
+      "recipe": "avg-tie percentile of areeb V32 (n32_shrink/submission claimed 0.95799)"
+    },
+    {
+      "ref": 59142593,
+      "file": "B_areeb99_B2091_0.10pct.csv",
+      "publicScore": 0.95799,
+      "delta_vs_old_pin": 0.00005,
+      "recipe": "rankmix areeb95799_pct + 0.10% B2091"
+    },
+    {
+      "ref": 59142596,
+      "file": "D_areeb90_rish10.csv",
+      "publicScore": 0.95799,
+      "delta_vs_old_pin": 0.00005,
+      "recipe": "rankmix 90% areeb95799 + 10% rishabh95798"
+    }
+  ],
+  "best": 0.95799,
+  "beat_old_pin": true,
+  "dilute_or_mix_beyond_tip": false,
+  "recommended_pick1": 59142587,
+  "recommended_pick2": 59113526,
+  "final2_files_not_overwritten": [59103659, 59113526],
+  "winner_artifact_identity": "areeb n32_shrink.csv == submission.csv (sha f161437d63aec7ac)"
+}

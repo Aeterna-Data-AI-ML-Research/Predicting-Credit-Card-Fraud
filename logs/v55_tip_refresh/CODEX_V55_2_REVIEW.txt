@@ -1,0 +1,20 @@
+## CODEX V55-2 VERDICT
+STATUS: GO
+PRIMARY: Submit official areeb follow-up `n34_strong_middle` (avg-tie percentile) — notebook “final two-slot” test that changes middle-range correction size; distinct from scored V32 winner `n32_shrink`/`59142587` (p99 |Δrank|≈97, 204k rank flips, 1−ρ≈4e-8).
+SECONDARY: Hold `n34_agree_middle` (agreement-gated middle) as next-only if n34_strong regresses; do not burn a slot on n32_push / n32_lm_tail (already scored worse in-notebook: 0.95798 / 0.95796).
+SUBMIT_IF: Candidate is an official unscored notebook follow-up, rank-nonidentical to pin 0.95799, hygiene 299984/finite/IDs OK, and ≤1 verify submit remaining under freeze.
+DO_NOT: CV residual / I1/R4 promotion; B2091 dilute >0.10%; reinvent shrink alphas; overwrite Final-2 files; multi-submit spray.
+RATIONALE:
+- Public tip axis is the only live EV; CV path STOP (I1 −31e-5 vs Pick2).
+- Pin is V32 `n32_shrink` @ 0.95799; notebook explicitly stages two follow-ups beyond that default.
+- `n34_strong_middle` is the size-of-correction probe; small p99 move matches prior winning regime (~96).
+- Ultra-dilute / tip–tip today tied pin — no additive own-signal credit.
+- Single verify submit maximizes information before freeze; keep Pick2 `59113526`.
+- If LB ≤0.95799: HOLD further tip surgery; select `59142587` as Pick1.
+- If LB >0.95799: promote new ref to Pick1.
+- Board ~0.970 remains out of reach from public notebook assets available locally.
+
+
+## VERIFY RESULT
+ref 59142751 · n34_strong_middle · public **0.95799** (tie, no lift)
+POST: HOLD further tip surgery. Keep Pick1=59142587 Pick2=59113526.

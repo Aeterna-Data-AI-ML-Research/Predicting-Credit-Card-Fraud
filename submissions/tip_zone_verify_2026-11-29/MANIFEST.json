@@ -1,0 +1,22 @@
+{
+  "NO_SUBMIT_override": "user_requested_up_to_2_verify",
+  "public_pin": 0.95794,
+  "rationale": {
+    "sub1": "tip+hard ZALL \u2014 only tip surgery with positive OOF (+7.04e-5 near-miss); 7596 rank changes",
+    "sub2": "tip+Z1 only \u2014 Z1 drove clean PASS; milder tip surgery than full ZALL"
+  },
+  "files": {
+    "sub1": {
+      "path": "submissions/tip_zone_verify_2026-11-29/sub1_tip_hard_ZALL.csv",
+      "sha256": "f93e66f99e2795ddf414a8d2889b94371a7257c532847a8f32a82fb4729b886b"
+    },
+    "sub2": {
+      "path": "submissions/tip_zone_verify_2026-11-29/sub2_tip_hard_Z1_only.csv",
+      "sha256": "f98e0853f785d540c30c16a2318229c8ac9fba3fa00289cf1b3f5c39fcf5a477"
+    }
+  },
+  "controls": {
+    "reject_B2091_ZALL": "expected ~0.95008, cannot beat pin",
+    "reject_tip_own_residual": "LB already hurt 0.95793/0.95752"
+  }
+}

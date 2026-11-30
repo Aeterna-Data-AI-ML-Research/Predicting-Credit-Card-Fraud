@@ -1,0 +1,101 @@
+[
+  {
+    "name": "areeb_95799",
+    "path": "artifacts/public_notebooks_2026-11-30/areebbb_s6e11-the-small-rank-shift-that-hit-0-95799/submission.csv",
+    "sha16": "f161437d63aec7ac",
+    "one_minus_rho_pin": 0.005253430447095697,
+    "one_minus_rho_pick2": 0.026599897309529053,
+    "maxabs_pin": 0.8430249613312711,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "rishabh_95798",
+    "path": "artifacts/public_notebooks_2026-11-30/rishabhbafnaiiitd_s6e11-beginner-to-sota-guide-lb-0-95798/submission.csv",
+    "sha16": "0882ebef4117e53c",
+    "one_minus_rho_pin": 0.005254161392110879,
+    "one_minus_rho_pick2": 0.0265816476236429,
+    "maxabs_pin": 0.843024961331271,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "areeb_95782",
+    "path": "artifacts/public_notebooks_2026-11-30/areebbb_s6e11-which-signals-rank-fraud-lb-0-95782/submission.csv",
+    "sha16": "f161437d63aec7ac",
+    "one_minus_rho_pin": 0.005253430447095697,
+    "one_minus_rho_pick2": 0.026599897309529053,
+    "maxabs_pin": 0.8430249613312711,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "kaliden",
+    "path": "artifacts/public_notebooks_2026-11-30/kalidenaiarys_s6e11-fraud-public-reference-and-holdout-blend/submission.csv",
+    "sha16": "d969a261a035af19",
+    "one_minus_rho_pin": 0.005254444299995109,
+    "one_minus_rho_pick2": 0.026592874642712427,
+    "maxabs_pin": 0.8430249613312711,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "maths",
+    "path": "artifacts/public_notebooks_2026-11-30/mathsonchain_s6e11-fraud-what-worked-what-didn-t/submission.csv",
+    "sha16": "d0670860ae435974",
+    "one_minus_rho_pin": 0.0410915770727831,
+    "one_minus_rho_pick2": 0.01714303183233279,
+    "maxabs_pin": 0.9507559099708139,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "rishabh_old",
+    "path": "artifacts/public_notebooks_2026-11-29b/rishabh_95794/submission.csv",
+    "sha16": "d60a226845e89eeb",
+    "one_minus_rho_pin": 3.1589849625035527e-08,
+    "one_minus_rho_pick2": 0.02243289030268658,
+    "maxabs_pin": 0.019621046455810975,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "tarunAG",
+    "path": "artifacts/public_notebooks_2026-11-29/tarunsingh931_s6e11-ag-continuation-alpha-curve-lb-0-95762/submission.csv",
+    "sha16": "bca04657400744ef",
+    "one_minus_rho_pin": 0.0011710629919402527,
+    "one_minus_rho_pick2": 0.021586261786411876,
+    "maxabs_pin": 0.9129586911301937,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "monya",
+    "path": "out/v44_nov26_board/PUB_monya_zerofraud_zones_095726.csv",
+    "sha16": "4c0ac048ac30dbec",
+    "one_minus_rho_pin": 0.0023292112987527425,
+    "one_minus_rho_pick2": 0.01922139797653699,
+    "maxabs_pin": 0.9153954877593472,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  },
+  {
+    "name": "B2091",
+    "path": "submissions/exp_combine_2026-11-27/sub1_B2091_fieldwise_char_primary.csv",
+    "sha16": "1002d2e52f5ed6e2",
+    "one_minus_rho_pin": 0.05773981706312026,
+    "one_minus_rho_pick2": 0.03686967809825947,
+    "maxabs_pin": 0.9610643625210014,
+    "identical_pin": false,
+    "rank_identical_pin": false,
+    "n": 299984
+  }
+]
