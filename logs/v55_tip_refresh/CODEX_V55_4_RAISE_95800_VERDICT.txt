@@ -1,0 +1,19 @@
+## CODEX V55-4 RAISE-95800 VERDICT
+STATUS: HOLD
+PICK1: 59159027 (K_95801_full, public 0.95800)
+PICK2: 59113526 (honest CV hedge, public 0.95324)
+PRIMARY: Freeze Final-2 as 59159027 + 59113526; no submit from current inventory
+SECONDARY: Watch-only for a new official public notebook CSV claiming >0.95800 before freeze (~19:59 UTC); nothing else
+SUBMIT_IF: Only a freshly harvested official tip CSV, rank-nonidentical to 59159027, hygiene 299984/finite/IDs OK, with claimed public >0.95800 (preferably ≥0.95802)
+DO_NOT: Submit pair_and_gpdvae_1/2; tempered/direct re-fires; invent blends/dilutes; CV/I1/R4/wide-pool/SCAN4/TabPack; overwrite 59103659/59113526; burn last slot on micro-noise
+RATIONALE:
+- Pin 59159027 already is the notebook’s winner export (`submission.csv` ≡ `candidate_full`); claimed 0.95801 rounded to 0.95800.
+- Sibling exports tempered/direct already scored 0.95799 — moving off `full` lost 1e-5.
+- `pair_and_gpdvae_1/2` are distinct but tiny residuals vs pin (p99 |Δrank| 11 / 21; 1−ρ ~5e-10 / 1.6e-9).
+- Notebook GPDVAE hold_gain ≈1.09e-7 over 98+pair; cal_gain ≈4e-6 — not a public-lift signal.
+- Notebook itself did not promote GPDVAE to `submission.csv`; only `candidate_full` was qualified for official eval.
+- No unscored official tip in-hand claiming >0.95800; npz files are not submittable tips.
+- Prior 0.95799 tip family (areeb/n34/B2091/90-10) all tied — tip surgery exhausted at that rung.
+- CV path remains STOP; $0 / 0 pods / tip-axis-only leaves no alternate raise channel.
+- Last ~1 submit has negative EV on GPDVAE micro-edits (high TIE/regress risk, near-zero chance to clear 0.95800).
+- HOLD selection; reopen GO only on a new external tip artifact, not this notebook’s leftovers.

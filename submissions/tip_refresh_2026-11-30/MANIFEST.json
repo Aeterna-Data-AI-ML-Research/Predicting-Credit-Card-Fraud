@@ -1,16 +1,54 @@
 {
   "created_utc": "2026-11-30T06:35:00Z",
   "old_pin": 0.95794,
-  "new_pin": 0.95799,
+  "new_pin": 0.958,
   "note": "CSV bodies omitted from git (regenerable); see logs/v55_tip_refresh/",
   "submissions": [
-    {"ref": 59142587, "file": "A_areeb95799_pct.csv", "publicScore": 0.95799},
-    {"ref": 59142593, "file": "B_areeb99_B2091_0.10pct.csv", "publicScore": 0.95799},
-    {"ref": 59142596, "file": "D_areeb90_rish10.csv", "publicScore": 0.95799},
-    {"ref": 59142751, "file": "CODEX_n34_strong_middle_pct.csv", "publicScore": 0.95799},
-    {"ref": 59143464, "file": "CODEX_n34_agree_middle_pct.csv", "publicScore": 0.95799}
+    {
+      "ref": 59142587,
+      "file": "A_areeb95799_pct.csv",
+      "publicScore": 0.95799
+    },
+    {
+      "ref": 59142593,
+      "file": "B_areeb99_B2091_0.10pct.csv",
+      "publicScore": 0.95799
+    },
+    {
+      "ref": 59142596,
+      "file": "D_areeb90_rish10.csv",
+      "publicScore": 0.95799
+    },
+    {
+      "ref": 59142751,
+      "file": "CODEX_n34_strong_middle_pct.csv",
+      "publicScore": 0.95799
+    },
+    {
+      "ref": 59143464,
+      "file": "CODEX_n34_agree_middle_pct.csv",
+      "publicScore": 0.95799
+    },
+    {
+      "ref": 59159027,
+      "file": "K_95801_full.csv",
+      "publicScore": 0.958
+    },
+    {
+      "ref": 59159031,
+      "file": "K_95801_tempered.csv",
+      "publicScore": 0.95799
+    },
+    {
+      "ref": 59159035,
+      "file": "K_95801_direct.csv",
+      "publicScore": 0.95799
+    }
   ],
-  "recommended_pick1": 59142587,
+  "recommended_pick1": 59159027,
   "recommended_pick2": 59113526,
-  "final2_files_untouched": [59103659, 59113526]
+  "final2_files_untouched": [
+    59103659,
+    59113526
+  ]
 }
