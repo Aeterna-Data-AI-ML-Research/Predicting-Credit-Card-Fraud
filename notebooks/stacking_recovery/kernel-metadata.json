@@ -9,7 +9,7 @@
   "enable_tpu": "false",
   "enable_internet": "false",
   "dataset_sources": ["moranzavdi/s6e11-recovery-bundle-0-94985"],
-  "competition_sources": [],
+  "competition_sources": ["playground-series-s6e11"],
   "kernel_sources": [],
   "model_sources": []
 }
