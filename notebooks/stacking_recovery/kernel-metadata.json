@@ -1,7 +1,7 @@
 {
-  "id": "moranzavdi/s6e11-honest-stacking-recovery-private-lb-0-94985",
-  "title": "S6E11 | Honest Stacking Recovery | Private 0.94985",
-  "code_file": "s6e11-winning-recovery-private-lb-0-94985.ipynb",
+  "id": "moranzavdi/s6e11-stacking-recovery",
+  "title": "S6E11 | Stacking Recovery | Private 0.94985",
+  "code_file": "stacking_recovery.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": "true",

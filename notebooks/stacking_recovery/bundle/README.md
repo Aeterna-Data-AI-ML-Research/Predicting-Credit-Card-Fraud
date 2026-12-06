@@ -1,6 +1,6 @@
 # S6E11 recovery notebook: data bundle
 
-Small, self-contained inputs for `s6e11-winning-recovery-private-lb-0-94985.ipynb`
+Small, self-contained inputs for `stacking_recovery.ipynb`
 (Kaggle Playground Series S6E11, *Predicting Credit Card Fraud*, metric ROC-AUC).
 Everything here is derived from our own pipeline outputs or captured with the Kaggle CLI on
 2026-12-06; no competition raw data (`train.csv` / `test.csv`) is included, only labels,

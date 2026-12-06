@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-NB_DIR = ROOT / "notebooks" / "s6e11_private_recovery_094985"
+NB_DIR = ROOT / "notebooks" / "stacking_recovery"
 BUNDLE = NB_DIR / "bundle"
 FINAL = "18_champ_Z1_lt_131.csv"
 
@@ -93,7 +93,7 @@ def test_champion_is_highest_oof_clean_candidate():
 
 
 def test_notebook_executed_and_claims_checked():
-    nb = json.loads((NB_DIR / "s6e11-winning-recovery-private-lb-0-94985.ipynb").read_text())
+    nb = json.loads((NB_DIR / "stacking_recovery.ipynb").read_text())
     code_cells = [c for c in nb["cells"] if c["cell_type"] == "code"]
     assert code_cells and all(c["outputs"] for c in code_cells)
     assert not any(o.get("output_type") == "error" for c in code_cells for o in c["outputs"])

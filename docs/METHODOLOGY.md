@@ -1,7 +1,7 @@
 # Methodology
 
 How candidate stacks are validated, built and audited in this repository. The reference implementation
-is `src/s6e11/engine.py`; the notebook `notebooks/s6e11_private_recovery_094985` demonstrates every step
+is `src/s6e11/engine.py`; the notebook `notebooks/stacking_recovery` demonstrates every step
 on checked-in data.
 
 ## 1. Validation protocol

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the small, self-contained data bundle used by the S6E11 recovery notebook.
 
-The notebook (``notebooks/s6e11_private_recovery_094985``) must be runnable by someone
+The notebook (``notebooks/stacking_recovery``) must be runnable by someone
 who does NOT have this repository, the 1.5 GB OOF/Test prediction matrices, or our
 Kaggle credentials.  This script copies / derives every small input the notebook needs
 into ``<notebook dir>/bundle`` and writes a ``MANIFEST.json`` with SHA-256 checksums that
@@ -17,7 +17,7 @@ Inputs (read-only, produced by the earlier Dec-6 pipeline scripts):
                playground-series-s6e11-publicleaderboard-*.csv}   (Kaggle CLI snapshots, 2026-12-06)
 
 Outputs:
-    notebooks/s6e11_private_recovery_094985/bundle/*
+    notebooks/stacking_recovery/bundle/*
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-NB_DIR = ROOT / "notebooks" / "s6e11_private_recovery_094985"
+NB_DIR = ROOT / "notebooks" / "stacking_recovery"
 BUNDLE = NB_DIR / "bundle"
 CACHE = ROOT / "tmp" / "dec6_cache"
 LOGS = ROOT / "logs" / "dec6"

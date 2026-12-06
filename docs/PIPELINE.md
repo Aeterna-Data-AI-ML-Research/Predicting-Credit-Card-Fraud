@@ -12,7 +12,7 @@ pytest                         # engine unit tests + bundle/notebook integrity t
 python scripts/build_notebook.py   # re-executes the notebook (~40 s) and rewrites the .ipynb
 ```
 
-The notebook (`notebooks/s6e11_private_recovery_094985/`) only reads `bundle/`, verifying every file
+The notebook (`notebooks/stacking_recovery/`) only reads `bundle/`, verifying every file
 against `bundle/MANIFEST.json`. It also runs on Kaggle: upload `bundle/` as a dataset (see
 `bundle/dataset-metadata.json`) and attach it; the notebook searches `/kaggle/input`.
 

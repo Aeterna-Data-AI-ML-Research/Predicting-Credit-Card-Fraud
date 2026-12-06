@@ -25,7 +25,7 @@ which is a **5th-place equivalent** of 3,769 teams (late submission, so not offi
 src/s6e11/engine.py      pure-NumPy engine: exact AUC, rank transforms, L2 logistic stacker (Newton),
                          paired-bootstrap gate, zero-fraud-zone parking, scale audit
 scripts/                 pipeline stages (make_meta -> build_pool -> ... -> build_notebook); see docs/PIPELINE.md
-notebooks/s6e11_private_recovery_094985/
+notebooks/stacking_recovery/
     *.ipynb              executed, self-contained analysis notebook
     bundle/              12 MB checksummed data bundle the notebook runs on (also a Kaggle dataset)
     kernel-metadata.json Kaggle kernel descriptor
@@ -52,8 +52,8 @@ Use the engine directly:
 import numpy as np
 from s6e11 import fast_auc, paired_gate_check, apply_zero_zones
 
-meta = np.load("notebooks/s6e11_private_recovery_094985/bundle/meta_slim.npz")
-oof = np.load("notebooks/s6e11_private_recovery_094985/bundle/champ_noTab_orth37_cbag_oof.npy")
+meta = np.load("notebooks/stacking_recovery/bundle/meta_slim.npz")
+oof = np.load("notebooks/stacking_recovery/bundle/champ_noTab_orth37_cbag_oof.npy")
 y, folds = meta["y"].astype(int), meta["folds"].astype(int)
 
 print(fast_auc(y, oof))                                          # 0.952726

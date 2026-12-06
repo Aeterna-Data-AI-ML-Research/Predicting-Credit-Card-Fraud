@@ -1,6 +1,6 @@
 # Results
 
-All scores are ROC-AUC from Kaggle. Source of truth: `notebooks/s6e11_private_recovery_094985/bundle/`
+All scores are ROC-AUC from Kaggle. Source of truth: `notebooks/stacking_recovery/bundle/`
 (`late_submissions_scores.json`, `kaggle_snapshot/`), captured with `scripts/fetch_kaggle_snapshots.py`
 on 2026-12-06. The notebook recomputes the derived numbers and fails if any quoted figure disagrees
 with the data.

@@ -20,8 +20,8 @@ import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook, new_output
 
 ROOT = Path(__file__).resolve().parents[1]
-NB_DIR = ROOT / "notebooks" / "s6e11_private_recovery_094985"
-NB_PATH = NB_DIR / "s6e11-winning-recovery-private-lb-0-94985.ipynb"
+NB_DIR = ROOT / "notebooks" / "stacking_recovery"
+NB_PATH = NB_DIR / "stacking_recovery.ipynb"
 
 
 def md(text: str):
@@ -37,7 +37,7 @@ def build_cells():
 
     # ------------------------------------------------------------------ 0. Title / overview
     cells.append(md(r"""
-# S6E11 | Honest Stacking Recovery: Private LB 0.94985 (late submission, 5th-place equivalent)
+# S6E11 | Stacking Recovery: Private LB 0.94985 (late submission, 5th-place equivalent)
 
 **Competition:** [Kaggle Playground Series S6E11 — Predicting Credit Card Fraud](https://www.kaggle.com/competitions/playground-series-s6e11) · **Metric:** ROC-AUC · **Task:** rank 299,984 test transactions by fraud risk (`id,is_fraud` submission).
 
