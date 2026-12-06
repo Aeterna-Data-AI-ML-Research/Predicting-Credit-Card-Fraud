@@ -1,149 +1,96 @@
-# Predicting Credit Card Fraud (Kaggle Playground S6E11)
+# Predicting Credit Card Fraud: Kaggle Playground S6E11
 
-Local research repo for [playground-series-s6e11](https://www.kaggle.com/competitions/playground-series-s6e11).
+Stacking pipeline, validation gates and audit tools for the Kaggle competition
+[Playground Series S6E11 - Predicting Credit Card Fraud](https://www.kaggle.com/competitions/playground-series-s6e11)
+(metric: ROC-AUC; 699,960 training rows, 299,984 test rows, 1.67% fraud).
 
-**Current tip lock (2026-11-24):** Public LB **`0.95569`** — goodpjw **Step_AB** (`SLOT01`, SHA `3e1dba5d…`) and held flat on Diag_A / FWD_AB_AA / δ1_v4. Peephole micro-jumps (`< 0.30e-4`) **terminated**; V42 macro-leap engines did **not** clear +5e-5 OOF (see below).
+The repository documents one lesson in particular: **chasing the public leaderboard failed** (public 0.95800 became
+private 0.94609), and rebuilding the stack with strict out-of-fold validation recovered a **private 0.94985**,
+which is a **5th-place equivalent** of 3,769 teams (late submission, so not officially ranked; the winner scored
+0.95019).
 
-Earlier public releases: **`0.95490`** (ref `58521009`, `notebooks/lb_095490/`) · **`0.95330`** (ref `58151250`, `notebooks/lb_095330/`).
+| Submission | Public LB | Private LB |
+|---|---:|---:|
+| Public-board peak (`K_95801_full.csv`) | 0.95800 | 0.94609 |
+| **Final, `18_champ_Z1_lt_131.csv`** | 0.95309 | **0.94985** |
 
-## Public notebook (LB 0.95490)
+> **Read before quoting the number.** The 20 late submissions were scored against the private labels, so the
+> choice of ideas was informed by private feedback, and gaps of a few `1e-5` among the top variants are far
+> below the noise of the private split. See [docs/RESULTS.md](docs/RESULTS.md) and the notebook's
+> Sections 0 and 6.
 
-| | |
-|---|---|
-| **Notebook** | [S6E11 \| Public Board Leap \| LB 0.95490](https://www.kaggle.com/code/moranzavdi/s6e11-public-board-leap-lb-0-95490) *(local package; publish when ready)* |
-| **Dataset** | [s6e11-board-leap-lb-095490](https://www.kaggle.com/datasets/moranzavdi/s6e11-board-leap-lb-095490) *(local package)* |
-| **Local path** | `notebooks/lb_095490/` |
-| **Frozen CSV** | `notebooks/lb_095490/dataset/submission_095490.csv` |
-| **SHA-256** | `6ea4f9bad68a61753a5c9484b13ec1536c4d5218f56c352e950670a3b078e8b4` |
-| **Kaggle ref** | `58521009` |
-
-Rebuild: load goodpjw **step E** (0.95487) + **step F** (0.95489), apply `rankfrac(L(F)+0.5·(L(F)−L(E)))`, SHA-check against the frozen CSV. No in-kernel retrain.
-
-### Credits (please upvote upstream work)
-
-Full linked tables live in the notebook; summary:
-
-- **goodpjw2008** — [Board Model + RealMLP \| LB 0.95489](https://www.kaggle.com/code/goodpjw2008/s6e11-board-model-realmlp-lb-0-95489) (step E/F parents)
-- **Asterios Panoras** — [0.95487 analysis](https://www.kaggle.com/code/asteriospanoras/s6e11-lb-0-95487-top-public-and-score-analysis) · [public-board-files](https://www.kaggle.com/datasets/asteriospanoras/s6e11-public-board-files)
-- **Sriram S** — [TabM Ensemble \| 0.95482](https://www.kaggle.com/code/sriram00777/s6e11-tabm-ensemble-eda-lb-0-95482) · [pinned-inputs](https://www.kaggle.com/datasets/sriram00777/s6e11-pinned-inputs-095422)
-- **yekenot**, **busyaprime**, **BhuvanNR**, **alexchilton**, **areebbb**, **Malyshev Danil**, **sameershaikh27**, **mathsonchain**, **amanatar**
-
-## Public notebook (LB 0.95330)
-
-
-| | |
-|---|---|
-| **Notebook** | [S6E11 \| Grandmaster Ladder \| LB 0.95330](https://www.kaggle.com/code/moranzavdi/s6e11-grandmaster-ladder-lb-0-95330) |
-| **Dataset** | [s6e11-strike9-lb-095330](https://www.kaggle.com/datasets/moranzavdi/s6e11-strike9-lb-095330) |
-| **Local path** | `notebooks/lb_095330/` |
-| **Frozen CSV** | `notebooks/lb_095330/dataset/submission_095330.csv` |
-| **SHA-256** | `f4a7a4f8636c99fabd82945c7d81956c5559c609dcb55cde6d4e03f80b0ea105` |
-
-The notebook does **not** retrain the full private stack in-kernel. It loads the byte-identical Strike-9 CSV (SHA-checked), validates ids against `sample_submission.csv`, and writes `/kaggle/working/submission.csv`. Running + submitting that file should land on **Public LB 0.95330**.
-
-### What “Strike 9” is
-
-`0.95330` is the end of a local **LB-gradient ladder** on top of a Part-12 / Fraud-Signal-Lab backbone, not a single model:
-
-| Step | Idea | Public LB |
-|---|---|---:|
-| `v8` | Part-12 wide LM + FSL-style rank-logit blend | 0.95307 |
-| Slot 3 | verified F0/F2 contrastive upgrade | 0.95312 |
-| Att 2 → Att 3 | multi-axis LB-gradient continuation | 0.95315 → 0.95317 |
-| Strike 2 | honest 5-fold orthogonal harvest (NADE / Sameer / kNN / P4 / Graph) | 0.95319 |
-| Strike 3A | + GLM-quad + graph GLM | 0.95322 |
-| Strike 4A | continuation | 0.95323 |
-| Strike 6 | reverse harmful pre-Part-12 tree dilution | 0.95325 |
-| Strike 7 → 8 | keep riding the high-slope axis | 0.95327 → **0.95329 (#1)** |
-| **Strike 9** | slope-weighted 2D step | **0.95330 (#1)** |
-
-Mechanics that mattered in practice:
-
-1. Work in **rank-logit** space; map test scores onto a fixed OOF reference with PCHIP quantiles.
-2. Inject only **nested 5-fold orthogonal** residuals (LOFO OLS against the backbone controls).
-3. Prefer **tiny Spearman distance** steps (`1-ρ ≈ 1e-5`) over large reshuffles.
-4. Drop collinear public tree bags that dilute the LM backbone (Strike 5A cost **−0.00008** LB).
-
-Repro scripts for the later ladder steps:
-
-- `scripts/gm_top1_strike4_6_7_8_repro.py`
-- `scripts/gm_top1_strike9_final_max.py`
-
-## Credits (please upvote upstream work)
-
-This score sits on public notebooks/datasets as well as our local training. Full linked tables live in the [public notebook](https://www.kaggle.com/code/moranzavdi/s6e11-grandmaster-ladder-lb-0-95330); summary:
-
-- **goodpjw2008** — Part 12 wide stack + 2nd LM; [fraud-series-artifacts](https://www.kaggle.com/datasets/goodpjw2008/s6e11-fraud-series-artifacts); [oof-bank](https://www.kaggle.com/datasets/goodpjw2008/s6e11-oof-bank)
-- **Malyshev Danil** — [Fraud Signal Lab](https://www.kaggle.com/code/malyshevdanil/fraud-signal-lab-gpt-2-and-glm-fusion) (FSL blend recipe)
-- **sameershaikh27** — [Wide Pooled Stack · Every Bank Found](https://www.kaggle.com/code/sameershaikh27/s6e11-fraud-wide-pooled-stack-every-bank-found)
-- **megayak**, **masayakawamata** — target-first LM / shallow-tree members and settings
-- **areebbb** — [Wide Stack + Shallow-Tree Fusion · 0.95300](https://www.kaggle.com/code/areebbb/s6e11-wide-stack-shallow-tree-fusion-0-95300)
-- **sadamtorres** — TabPFN–GBDT OOF/test pairs
-- **alexchilton** — public OOF bank / shallow-tree stack
-- Also referenced in the climb: Chris Deotte (target-first idea), mathsonchain, amanatar, lucifer19
-
-## Repo layout (high level)
+## Repository layout
 
 ```
-notebooks/lb_095490/     # public 0.95490 notebook + frozen dataset CSV (board leap)
-notebooks/lb_095330/     # public 0.95330 notebook + frozen dataset CSV
-scripts/v41_*.py         # V41 tip-lock / Step6b–6e portfolio builders
-scripts/v42_*.py         # V42 macro-leap architect (NO_SUBMIT audits)
-preds/                   # local OOF & test prediction banks (gitignored bulk)
-out/v41_*/ out/v42_*/    # staged tip CSVs (local; regenerable, not committed)
-submissions/             # scored CSVs (mostly gitignored)
-logs/v41/ logs/v42/      # tip-lock manifests, 2D diagonal + macro-leap reports
-logs/overnight/          # JSON diagnostics & submit plans
-docs/                    # research notes / audits
-external/                # pulled public kernels & OOF banks
+src/s6e11/engine.py      pure-NumPy engine: exact AUC, rank transforms, L2 logistic stacker (Newton),
+                         paired-bootstrap gate, zero-fraud-zone parking, scale audit
+scripts/                 pipeline stages (make_meta -> build_pool -> ... -> build_notebook); see docs/PIPELINE.md
+notebooks/s6e11_private_recovery_094985/
+    *.ipynb              executed, self-contained analysis notebook
+    bundle/              12 MB checksummed data bundle the notebook runs on (also a Kaggle dataset)
+    kernel-metadata.json Kaggle kernel descriptor
+tests/                   unit tests for the engine; integrity tests for the bundle, submission and notebook
+docs/                    METHODOLOGY.md, PIPELINE.md, RESULTS.md, archive/ (older research notes)
+docker/gpt2_storyteller/ CPU Docker image replicating the public GPT-2 + GReaT approach locally
 ```
 
-## Current tip (2026-11-24) — V41 tip lock + V42 macro freeze
+Competition data, prediction banks, caches and submission CSVs are **not** committed (they live in git-ignored
+local directories, see [docs/PIPELINE.md](docs/PIPELINE.md)).
 
-| | |
-|---|---|
-| **Public tip** | **0.95569** |
-| **Spearhead** | goodpjw **Step_AB** (`SLOT01_pub_Step_AB_095569.csv`, SHA `3e1dba5d31e01b6f…`) |
-| **Frozen 2D hold** | `Diag_A` (`f83c899dbe63…`) = `0.05e-4` StepAC ⊕ `0.10e-4` +δ1_v4 @ total `0.150e-4` → LB **0.95569** (flat) |
-| **Policy** | Peephole linear nudges `< 0.30e-4` **TERMINATED**. No submit of SLOT09/10 / Diag_B / quarantined areeb/−C3 axes. |
-| **Reports** | `logs/v41/V41_STEP6B_CLEAN_MANIFEST.md` · `logs/v41/V41_STEP6E_2D_DIAGONAL.md` · `logs/v42/V42_MACRO_LEAP_REPORT.md` · `logs/v41/V41_SLOT_DECISION_STATE.md` |
+## Quickstart
 
-### V41 live burn ladder (2026-11-24)
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"          # numpy, pytest, nbformat
+pytest                           # 21 tests, about 2 s
+python scripts/build_notebook.py # re-executes the notebook from bundle/ (about 40 s)
+```
 
-| Slot / cand | Idea | `1−ρ` vs AB | Public LB | Δ vs tip |
-|---|---|---:|---:|---:|
-| **SLOT01** | Step_AB tip lock | 0 | **0.95569** | 0 |
-| SLOT02 | AB×areeb geodesic clip985 | 0.028e-4 | 0.95568 | −1 tick |
-| SLOT06 | −C3_harvest_p4 orth | 0.280e-4 | 0.95568 | −1 tick |
-| FWD_AB_AA | +secant `L(AB)−L(AA)` | 0.030e-4 | **0.95569** | 0 (flat) |
-| Cand3 δ1_v4 | `+delta1_v4 ⊥ z_pub_only` | 0.150e-4 | **0.95569** | 0 (flat) |
-| **Diag_A** | 2D orth StepAC ⊕ δ1 | 0.150e-4 | **0.95569** | 0 (flat) |
+Use the engine directly:
 
-Quarantined (do not submit): SLOT03/04/05/07 (areeb-family), SLOT08 (−C3 axis), Cand_UID_clean, Diag_C (δ_combo fails loser≤0). Held: Diag_B, SLOT09/10, Cand1/Cand2.
+```python
+import numpy as np
+from s6e11 import fast_auc, paired_gate_check, apply_zero_zones
 
-Two live-verified **0.95569** rays from AB (near-orthogonal, cos≈−0.005):
+meta = np.load("notebooks/s6e11_private_recovery_094985/bundle/meta_slim.npz")
+oof = np.load("notebooks/s6e11_private_recovery_094985/bundle/champ_noTab_orth37_cbag_oof.npy")
+y, folds = meta["y"].astype(int), meta["folds"].astype(int)
 
-1. **Ray1** public secant / anti-S02 (`FWD_AB_AA` / StepAC)
-2. **Ray2** proprietary Stage-B `+delta1_v4 ⊥ z_pub_only` (OOF +1.53e-5, 4/5)
+print(fast_auc(y, oof))                                          # 0.952726
+parked = apply_zero_zones(oof, [meta["tr_risk"] < 13.1])         # park fraud-free rows at the bottom
+print(paired_gate_check(y, folds, oof, parked))                  # +2.76e-5, 5/5 folds, p05 +2.41e-5
+```
 
-### V42 macro-leap audit (`NO_SUBMIT`)
+## Method in one paragraph
 
-| Engine | Finding | Δe5 vs `z_pub_only+Zr` |
-|---|---|---:|
-| E1 SCAN4 within-cohort `id` | IDs **sequential** → raw `u_g` KS fails; SCAN4 0.57489 = **size leak**; hash-u KS-ok but hurts | **−12.2** |
-| E2 cohort EB offset / τ | Capped offsets ≈0; uncapped destroys AUC | **0.00** best |
-| E3 StageB_v42 + Wilcoxon | gpt2 pillar shape miss; stack collapses | **−101.7** / −0.14 |
+Base models (our own GBDT / GPT-2 language-model / GLM members plus public-notebook OOF banks) are audited for
+leakage and OOF-vs-test scale mismatches, ranked-transformed, and combined by an L2-regularised logistic
+regression whose per-column penalty grows with the size of a correlation cluster of near-duplicate models.
+Orthogonal partial-signal columns, `C`-bagging and a conservative zero-fraud zone
+(`merchant_risk_score < 13.1`, no fraud in training) complete the champion. Every change must clear a gate on
+a fixed `StratifiedKFold(5, shuffle=True, random_state=42)`: pooled delta, fold wins and a paired bootstrap.
+Details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
-**No engine cleared the +5e-5 macro gate.** Tip remains Diag_A / Step_AB @ **0.95569**. Scripts: `scripts/v41_step*.py`, `scripts/v42_macro_leap_architect.py`.
+## Reproducibility
 
-### Prior ATH markers
+- **From a clean clone:** the notebook, tests and bundle rebuild need only NumPy. Every bundle file is verified
+  against `bundle/MANIFEST.json`, and the notebook fails if any number quoted in its text disagrees with the data.
+- **Regenerating the stacker experiments** requires the full 700k x 380 OOF/test matrices built from local and
+  public-notebook predictions, which are not distributed here. The exact steps, directories and timings are in
+  [docs/PIPELINE.md](docs/PIPELINE.md).
+- Earlier research code, logs and notebooks were removed from the working tree but remain in git history:
+  `git checkout archive/pre-cleanup-2026-12-06`.
 
-| Date | Public ATH | Note |
-|---|---:|---|
-| 2026-11-20 | 0.95531 | V29 consume goodpjw Board Model (`docs/V29_SCORE_LEAP.md`) |
-| 2026-11 | 0.95426 | V22 sriram-manifold ladder |
-| — | 0.95490 / 0.95330 | Public notebook freezes (above) |
+## Credits
 
-## License / competition rules
+The stack builds on the public work of the Kaggle community and on the write-ups of the top teams: 2nd place
+[Altan Sener](https://www.kaggle.com/competitions/playground-series-s6e11/writeups/2nd-place-solution),
+4th place [Ole-Jakob](https://www.kaggle.com/competitions/playground-series-s6e11/writeups/4th-place-solution-writeup),
+and the 7th, 10th and 41st place write-ups listed in the notebook. Public notebook authors whose OOF banks
+populate the pool include goodpjw2008, megayak, yukuo14, davutkursun, xiffly, masayakawamata, malyshevdanil,
+muhakabartay, areebbb and amanatar. Please upvote their work.
 
-Respect Kaggle competition rules when using or redistributing predictions. Upstream notebooks/datasets keep their own licenses; credit them if you build on this release.
+## License
+
+Apache-2.0 for the code in this repository (see [LICENSE](LICENSE)). Upstream notebooks and datasets keep
+their own licenses, and Kaggle competition rules apply to any use or redistribution of predictions.

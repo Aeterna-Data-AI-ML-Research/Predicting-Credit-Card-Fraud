@@ -1,0 +1,33 @@
+[
+  {
+    "key": "nov30_public_peak",
+    "label": "Nov 30 public-board peak (K_95801_full.csv)",
+    "ref": "59159027",
+    "cv": null,
+    "cv_note": "no honest CV (board-ladder submission)"
+  },
+  {
+    "key": "nov29_pick2",
+    "label": "Nov 29 final pick 2 (pick2_honest_cv_zmodern_Zr)",
+    "ref": "59113526",
+    "cv": 0.952652,
+    "cv_note": "OOF recorded in the Kaggle submission description"
+  },
+  {
+    "key": "nov30_stage_i1",
+    "label": "Nov 30 final pick 1 (STAGE_I1_iter_best)",
+    "ref": "59141941",
+    "cv": 0.952759,
+    "cv_note": "OOF recorded in the Kaggle submission description"
+  },
+  {
+    "key": "nov07_prop_ridge",
+    "label": "Nov 7 personal best (sub_w2_pure_prop_ridge)",
+    "ref": "58078477",
+    "cv": null,
+    "cv_note": "older than the 200-row submission window",
+    "public": 0.95233,
+    "private": 0.94938,
+    "verified": false
+  }
+]

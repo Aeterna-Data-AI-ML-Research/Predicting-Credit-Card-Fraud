@@ -1,0 +1,58 @@
+{
+  "champ_noTab_orth37_cbag_oof.npy": {
+    "sha256": "c464935107ad7c1d6587c9670bd716a1e07733d8782f60dabf9977d58f04a924",
+    "bytes": 2799968
+  },
+  "champion_diagnostics.json": {
+    "sha256": "e0f32c70b022b84f7a993ac489f530aaef897085d7fa2c8ba823cbfdf1d60799",
+    "bytes": 12744
+  },
+  "champion_report.json": {
+    "sha256": "7bb8c12df171e52403c78ce34474e3fd092c73c4f47417cd798a7c1a15198d73",
+    "bytes": 7152
+  },
+  "experiments_report.json": {
+    "sha256": "93397a469a68b77a86e42b37a69c7ac32af1ae2a258a083350ede1ef350fd9e9",
+    "bytes": 32484
+  },
+  "final_submission_18_champ_Z1_lt_131.csv": {
+    "sha256": "f17470089d42ad05b328d81296f5b2a3e304cc370d4f135915bfcf1ac9567f9a",
+    "bytes": 5399724
+  },
+  "historical_milestones.json": {
+    "sha256": "e46dbf24167ae812fcdc69e99656fb5ff9f9c6c4e6da97dfe9b5bb87331bcc77",
+    "bytes": 881
+  },
+  "kaggle_snapshot/private_leaderboard.csv": {
+    "sha256": "8fd4fbbfefd186ca9fd5f1abe43bb57d051f9588c5c5106b66238e5cbaecf417",
+    "bytes": 238099
+  },
+  "kaggle_snapshot/public_leaderboard.csv": {
+    "sha256": "5dcde2f29b52904a9eaa9fd404dcc18ed5429c2021a9ad87f006d37ba3d3cecc",
+    "bytes": 211808
+  },
+  "kaggle_snapshot/submissions_snapshot.csv": {
+    "sha256": "bdede208003a89b5a29b48d079fc24ee9e648bd05beb6075e86df16a39fea9ce",
+    "bytes": 39420
+  },
+  "late_submissions_scores.json": {
+    "sha256": "2cbf170b9c304a926335c8b2e5a4010c2dbc6c66cc1fce452ea2b06b093497e1",
+    "bytes": 5214
+  },
+  "meta_slim.npz": {
+    "sha256": "b8eed4201251fbdb85168d06493d6780d6f0b6ee19b473f4d7336bb74d0d8533",
+    "bytes": 2497723
+  },
+  "pool_meta.json": {
+    "sha256": "0729dd9e864dc70f464cd031cd53eead4fcb1a0a4b52fa85d9481e6358e1443c",
+    "bytes": 202195
+  },
+  "s6e11_engine.py": {
+    "sha256": "d155e46db25c6efbed184900c453f50a3eeb884d531248817bf966e519934368",
+    "bytes": 26372
+  },
+  "scale_audit.json": {
+    "sha256": "25e1890a9401d18463db2ff737d636643f28027dd9b6de8a636e8a7faece09c6",
+    "bytes": 107639
+  }
+}

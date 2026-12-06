@@ -1,8 +1,0 @@
-{
-  "LB_C3": 0.95726,
-  "line": "58939384  C3_apex_crest_t7p88.csv                                2026-11-26 09:30:50.340000  v44 Step2 C3: unclipped apex continuation t_nz=7.85 (0.428e-4 vs C1_095726, unique=299984)                                                 SubmissionStatus.COMPLETE  0.95726                    ",
-  "status": "COMPLETE",
-  "ref": 58939384,
-  "delta_vs_095726": 0.0,
-  "quota_remaining": "6/10"
-}

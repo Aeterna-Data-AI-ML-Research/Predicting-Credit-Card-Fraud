@@ -1,0 +1,201 @@
+ref,fileName,date,description,status,publicScore,privateScore
+59439208,20_quarantine_tainted_leak.csv,2026-12-06 11:43:28.870000,dec6 late 20: Clean+83 Quarantine Stage2/WideLM leak (OOF 0.953299),SubmissionStatus.COMPLETE,0.95135,0.94840
+59439204,19_champ_Z1_128_hedge_ama30.csv,2026-12-06 11:43:21.807000,dec6 late 19: D1P-hedge 70% Champ Z1<12.8 + 30% Amanatar (OOF 0.952853),SubmissionStatus.COMPLETE,0.95334,0.94975
+59439199,18_champ_Z1_lt_131.csv,2026-12-06 11:43:14.693000,dec6 late 18: Champ + Georgy Z1<13.1 (OOF 0.952753),SubmissionStatus.COMPLETE,0.95309,0.94985
+59439190,17_champ_Z1_lt_128.csv,2026-12-06 11:43:07.587000,dec6 late 17: Champ + conservative Z1<12.8 (OOF 0.952749),SubmissionStatus.COMPLETE,0.95309,0.94984
+59439181,16_champ_noTab_orth37_cbag_noZ.csv,2026-12-06 11:43:00.710000,dec6 late 16: Champ 377 noTabPFN + 37 partial + Cbag noZ (OOF 0.952726),SubmissionStatus.COMPLETE,0.95306,0.94981
+59439178,15_opp25_global75.csv,2026-12-06 11:42:53.897000,dec6 late 15: Oppenheimer 25% hard-row + 75% global (OOF 0.952627),SubmissionStatus.COMPLETE,0.95299,0.94984
+59439171,14_altan_85S1_15LAPS_L.csv,2026-12-06 11:42:47.260000,dec6 late 14: Altan 85% S1 + 15% LAPS-L blend (OOF 0.952681),SubmissionStatus.COMPLETE,0.95283,0.94983
+59439164,13_altan_fixed_S1_L.csv,2026-12-06 11:42:40.633000,dec6 late 13: Altan S1 tight centroid clusters+sumcols L (OOF 0.952663),SubmissionStatus.COMPLETE,0.95292,0.94981
+59439159,12_laps16_uniformR.csv,2026-12-06 11:42:33.540000,dec6 late 12: Altan 16-seed LAPS on UniformRank (OOF 0.952165),SubmissionStatus.COMPLETE,0.95195,0.94940
+59439155,11_all380_tranbadat_cbag.csv,2026-12-06 11:42:26.770000,dec6 late 11: all 380 clean L1 Tranbadat C-bag L (OOF 0.952674),SubmissionStatus.COMPLETE,0.95292,0.94980
+59439153,10_all380_logit_rank.csv,2026-12-06 11:42:19.810000,dec6 late 10: all 380 clean L1 LogitRank C=0.01 (OOF 0.952663),SubmissionStatus.COMPLETE,0.95294,0.94980
+59439146,09_all380_native_logit_std.csv,2026-12-06 11:42:12.890000,dec6 late 09: all 380 clean L1 NativeLogitStd C=0.02 (OOF 0.952627),SubmissionStatus.COMPLETE,0.95296,0.94984
+59439140,08_all380_uniform_rank.csv,2026-12-06 11:42:05.857000,dec6 late 08: all 380 clean L1 UniformRank C=0.05 (OOF 0.951647),SubmissionStatus.COMPLETE,0.95207,0.94892
+59439133,07_pub348_logit_rank.csv,2026-12-06 11:41:58.877000,dec6 late 07: pub 348 clean L1 LogitRank C=0.01 (OOF 0.952641),SubmissionStatus.COMPLETE,0.95301,0.94981
+59439126,06_own32_logit_rank_Z1_128.csv,2026-12-06 11:41:51.853000,dec6 late 06: own 32 pure L1 LogitRank + Z1<12.8 (OOF 0.95190+Z1),SubmissionStatus.COMPLETE,0.95217,0.94942
+59439115,05_pub_amanatar_sovereign_095340.csv,2026-12-06 11:41:44.710000,dec6 late 05: pub amanatar sub_sovereign_095340_top7_reference,SubmissionStatus.COMPLETE,0.95340,0.94852
+59439112,04_pub_davutkursun_what_worked.csv,2026-12-06 11:41:37.783000,dec6 late 04: pub davutkursun what-worked wide+stack+Z12 0.95269,SubmissionStatus.COMPLETE,0.95338,0.94926
+59439105,03_pub_davutkursun_wall_92mem.csv,2026-12-06 11:41:30.527000,dec6 late 03: pub davutkursun wall 92-mem stack 0.95261,SubmissionStatus.COMPLETE,0.95325,0.94952
+59439096,02_pub_nilanjansaha123_trie_gpt2.csv,2026-12-06 11:41:23.687000,dec6 late 02: pub nilanjansaha123 96-key+GPT2 hybrid 0.95110,SubmissionStatus.COMPLETE,0.95158,0.94823
+59439083,01_pub_muhakabartay_own_only.csv,2026-12-06 11:40:59.380000,dec6 late 01: pub muhakabartay own-only 5f CV 0.95135,SubmissionStatus.COMPLETE,0.95155,0.94819
+59222457,rebuild_095354.csv,2026-12-01 20:32:36.947000,,SubmissionStatus.COMPLETE,0.95354,0.94877
+59159035,K_95801_direct.csv,2026-11-30 13:07:27.873000,v55 verify #3: kaliden candidate_direct avg-tie pct vs pin 0.95799,SubmissionStatus.COMPLETE,0.95799,0.94609
+59159031,K_95801_tempered.csv,2026-11-30 13:07:22.373000,v55 verify #2: kaliden candidate_tempered avg-tie pct vs pin 0.95799,SubmissionStatus.COMPLETE,0.95799,0.94609
+59159027,K_95801_full.csv,2026-11-30 13:07:16.707000,v55 verify #1: kaliden claimed 0.95801 full (candidate_full) avg-tie pct vs pin 0.95799,SubmissionStatus.COMPLETE,0.95800,0.94609
+59143464,CODEX_n34_agree_middle_pct.csv,2026-11-30 06:35:17.340000,v55 verify: areeb n34_agree_middle (agreement-gated middle) vs pin 0.95799; Final-2 untouched,SubmissionStatus.COMPLETE,0.95799,0.94608
+59142751,CODEX_n34_strong_middle_pct.csv,2026-11-30 06:18:44.187000,v55 Codex GO: areeb n34_strong_middle follow-up (middle-correction size) vs pin 0.95799; Final-2 untouched,SubmissionStatus.COMPLETE,0.95799,0.94607
+59142596,D_areeb90_rish10.csv,2026-11-30 06:15:11.223000,v55 tip-tip: 90% areeb95799 + 10% rishabh95798 rankmix,SubmissionStatus.COMPLETE,0.95799,0.94609
+59142593,B_areeb99_B2091_0.10pct.csv,2026-11-30 06:15:04.143000,v55 ultra-dilute: areeb95799_pct + 0.10% B2091 rankmix (0.5% previously -1e-5),SubmissionStatus.COMPLETE,0.95799,0.94609
+59142587,A_areeb95799_pct.csv,2026-11-30 06:14:57.833000,v55 tip refresh: areeb V32 claimed 0.95799 avg-tie percentile; Final-2 untouched,SubmissionStatus.COMPLETE,0.95799,0.94608
+59141941,STAGE_I1_iter_best.csv,2026-11-30 05:58:53.593000,v53 final-day I1_iter_best OOF0.952759 (+10.06e-5 vs 0.952652) 5/5 folds; Final-2 untouched,SubmissionStatus.COMPLETE,0.95293,0.94922
+59113526,pick2_honest_cv_zmodern_Zr_095265.csv,2026-11-29 16:49:25.540000,"v50 Pick2 Private Hedge: honest 5f CV z_modern_pub+Zr (OOF=0.952652, 0 board probing)",SubmissionStatus.COMPLETE,0.95324,0.94898
+59105771,sub2_tip_hard_Z1_only.csv,2026-11-29 13:35:34.410000,verify tip+Z1-only vs pin 0.95794 (Z1 drove clean zone PASS),SubmissionStatus.COMPLETE,0.95794,0.94598
+59105768,sub1_tip_hard_ZALL.csv,2026-11-29 13:35:29.820000,verify tip+hardZALL vs pin 0.95794 (R102 near-miss +7e-5 OOF),SubmissionStatus.COMPLETE,0.95794,0.94598
+59103690,sub3_areeb995_B2091_05pct.csv,2026-11-29 12:45:00.713000,N29 #3: 99.5% areeb95794 + 0.5% B2091 residual pct (smaller than hurtful 1%),SubmissionStatus.COMPLETE,0.95793,0.94601
+59103669,sub2_areeb70_tarunAG30.csv,2026-11-29 12:44:34.790000,N29 #2: 70% areeb95794 + 30% tarun AG-continuation alpha-curve rank pct,SubmissionStatus.COMPLETE,0.95794,0.94582
+59103659,sub1_areeb95794_pct100.csv,2026-11-29 12:44:20.750000,N29 #1: 100% new areeb tip 0.95794 avg-tie percentile calibrate,SubmissionStatus.COMPLETE,0.95794,0.94598
+59016063,slot2_areeb99_B2091_1pct.csv,2026-11-27 19:15:27.217000,R100 Codex slot2: 99% areeb95753 pct + 1% B2091 pct; residual probe,SubmissionStatus.COMPLETE,0.95752,0.94563
+59016058,slot1_areeb95753_percentile100.csv,2026-11-27 19:15:17.737000,R100 Codex slot1: 100% areeb95753 avg-tie percentile; anchor calibrate,SubmissionStatus.COMPLETE,0.95753,0.94556
+59015834,sub2_rankmix_B2091_B2071_B2065_z0.csv,2026-11-27 19:07:55,EXP_combine #2: rankmix B2091+B2071+B2065 (dual-B PASS family) x0.65 + z0 x0.35; clean levers combine verify,SubmissionStatus.COMPLETE,0.95095,0.94696
+59015830,sub1_B2091_fieldwise_char_primary.csv,2026-11-27 19:07:46.220000,EXP_combine #1: clean B2091 fieldwise char-likelihood dual-B PASS (+49e-5 local); exact HOLD replay; no tip CSV,SubmissionStatus.COMPLETE,0.94996,0.94570
+58939384,C3_apex_crest_t7p88.csv,2026-11-26 09:30:50.340000,"v44 Step2 C3: unclipped apex continuation t_nz=7.85 (0.428e-4 vs C1_095726, unique=299984)",SubmissionStatus.COMPLETE,0.95726,0.94549
+58938284,C1_monya_unclipped.csv,2026-11-26 09:04:11.303000,"v44 Step2 C1: monya1 exact + unclipped 0.974-fraud ceiling & dennis ties (unique=299984, sha=f5cbee297509)",SubmissionStatus.COMPLETE,0.95726,0.94567
+58928099,PUB_monya_zerofraud_zones_095726.csv,2026-11-26 05:16:26.310000,V44 #2 public monya1 zero-fraud zones + rank extrapolate on AG/dennis frontier claimed LB 0.95726 sha=4c0ac048ac30dbec,SubmissionStatus.COMPLETE,0.95726,0.94567
+58928095,PUB_StepAG_goodpjw_095687.csv,2026-11-26 05:16:21.563000,V44 #1 public Step AG from goodpjw Board Model notebook LB 0.95687 sha=5a2c6e7bacb74249 (beyond our Step_AB tip 0.95569),SubmissionStatus.COMPLETE,0.95687,0.94646
+58868180,AB_x_modern_soft_2D_e0.10.csv,2026-11-25 05:02:28.470000,V43 pub⊕prop Step_AB×modern_soft_2D tip-lock e4=0.10 gateΔe5=1.13 pos=4 sha=733a7ceb1132,SubmissionStatus.COMPLETE,0.95568,0.94681
+58868161,AB_x_own_restack_rmap_e0.10.csv,2026-11-25 05:02:05.990000,V43 pub⊕prop Step_AB×own_restack_rmap tip-lock e4=0.10 gateΔe5=1.75 pos=4 sha=391654a6d145,SubmissionStatus.COMPLETE,0.95568,0.94684
+58868148,AB_x_own_restack_rmap_e0.05.csv,2026-11-25 05:01:44.660000,V43 pub⊕prop Step_AB×own_restack_rmap tip-lock e4=0.05 gateΔe5=1.75 pos=4 sha=ae62d94d8b93,SubmissionStatus.COMPLETE,0.95568,0.94681
+58868123,AB_x_modern_rmap_e0.10.csv,2026-11-25 05:01:10.343000,V43 pub⊕prop Step_AB×modern_rmap tip-lock e4=0.10 gateΔe5=2.22 pos=4 sha=355bdd4112df,SubmissionStatus.COMPLETE,0.95568,0.94683
+58868089,AB_x_modern_rmap_e0.05.csv,2026-11-25 05:00:15.100000,V43 pub⊕prop Step_AB×modern_rmap tip-lock e4=0.05 gateΔe5=2.22 pos=4 sha=435eb5f6b59a,SubmissionStatus.COMPLETE,0.95568,0.94680
+58861666,DiagA_x_modern_w0.25.csv,2026-11-25 02:20:37.727000,V43 max5 Diag_A⊕z_modern_pub rank-blend w=0.25 (V42.1 +5.21e-5 bank) sha=59fd8dbe5cd4,SubmissionStatus.COMPLETE,0.95548,0.94775
+58861615,DiagA_x_modern_w0.15.csv,2026-11-25 02:19:13.277000,V43 max5 Diag_A⊕z_modern_pub rank-blend w=0.15 (V42.1 +5.21e-5 bank) sha=24591788a8cd,SubmissionStatus.COMPLETE,0.95559,0.94741
+58861598,DiagA_x_modern_w0.08.csv,2026-11-25 02:18:51.143000,V43 max5 Diag_A⊕z_modern_pub rank-blend w=0.08 (V42.1 +5.21e-5 bank) sha=5e85b5e85493,SubmissionStatus.COMPLETE,0.95565,0.94714
+58861546,Cand2_Board_StepAC.csv,2026-11-25 02:17:40.167000,V43 max5 #2 Cand2 Board StepAC held ray @0.06e-4 sha=f0418672156e,SubmissionStatus.COMPLETE,0.95569,0.94678
+58861436,Diag_B_0p060AC_0p160d1_tot0p220e4.csv,2026-11-25 02:14:17.827000,test Diag_B,SubmissionStatus.COMPLETE,0.95569,0.94683
+58833058,Diag_A_0p050AC_0p100d1_tot0p150e4.csv,2026-11-24 13:51:42.530000,"v41 Step6e Diag_A: 2D orth Zr(AB + 0.05e-4 StepAC + 0.10e-4 delta1_v4) @ 0.150e-4 (anti-S02 -0.608, anti-S06 -0.147)",SubmissionStatus.COMPLETE,0.95569,0.94681
+58830325,Cand3_Orth_Proprietary_Bank.csv,2026-11-24 12:48:02.177000,"v41 Step6d: AB + clip985(+delta1_v4_orth) Zr-locked @ 0.150e-4 (OOF +1.53e-5 4/5, loser<=0)",SubmissionStatus.COMPLETE,0.95569,0.94678
+58828734,Cand_FWD_AB_AA_0p030e4.csv,2026-11-24 12:11:44.607000,v41 Step6c: FWD_AB_AA clip985 +0.379*(L(AB)-L(AA)) Zr-locked @ 0.030e-4 (anti-S02 -0.958),SubmissionStatus.COMPLETE,0.95569,0.94676
+58828153,SLOT06_AB_C3_harvest_p4_clip985_0p28e4.csv,2026-11-24 11:56:52.753000,V41 Slot06: C3_harvest_p4 contrastive- clip985 on AB @0.28e-4 SHA-9648c0bf zero-zanch,SubmissionStatus.COMPLETE,0.95568,0.94670
+58828075,SLOT02_AB_clip985_areeb_a0p32.csv,2026-11-24 11:54:50.957000,V41 Slot02: AB×areeb geodesic clip985 a0.32 SHA-4787cf9f 1-rho 0.028e-4,SubmissionStatus.COMPLETE,0.95568,0.94670
+58827299,SLOT01_pub_Step_AB_095569.csv,2026-11-24 11:37:53.940000,V41 Slot01: Step_AB 0.95569 SHA-3e1dba5d tip lock,SubmissionStatus.COMPLETE,0.95569,0.94673
+58783483,S19_areeb065_ATH035.csv,2026-11-23 14:53:02.173000,v40.S19_areeb065_ATH035: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95567,0.94679
+58783474,S10_ATH_along_areeb_0p50e4.csv,2026-11-23 14:52:54.930000,v40.S10_ATH_along_areeb_0p50e4: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95550,0.94693
+58783470,S17_centAG_uid_0p30e4.csv,2026-11-23 14:52:47.817000,v40.S17_centAG_uid_0p30e4: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95566,0.94655
+58783466,S15_areeb_cb_orth_0p35e4.csv,2026-11-23 14:52:41.003000,v40.S15_areeb_cb_orth_0p35e4: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95567,0.94664
+58783460,S14_areeb_uid_orth_0p50e4.csv,2026-11-23 14:52:34.403000,v40.S14_areeb_uid_orth_0p50e4: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95567,0.94664
+58783454,S13_areeb_uid_orth_0p25e4.csv,2026-11-23 14:52:27.283000,v40.S13_areeb_uid_orth_0p25e4: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95567,0.94664
+58783448,S07_areeb_along_gpw_0p20e4.csv,2026-11-23 14:52:20.220000,v40.S07_areeb_along_gpw_0p20e4: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95567,0.94664
+58783445,S04_cent_areeb_gpw.csv,2026-11-23 14:52:13.590000,v40.S04_cent_areeb_gpw: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95566,0.94655
+58783440,S02_PUB_goodpjw_95562.csv,2026-11-23 14:52:06.553000,v40.S02_PUB_goodpjw_95562: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95562,0.94644
+58783433,S01_PUB_areeb_95567.csv,2026-11-23 14:51:59.383000,v40.S01_PUB_areeb_95567: public+prop ladder vs ATH0.95550 (areeb0.95567/gpw0.95562 mix),SubmissionStatus.COMPLETE,0.95567,0.94664
+58747109,sub_v39_ATHv2_CBorth_a0.010.csv,2026-11-22 23:42:24.847000,v39.last: ATH_v2 + signed CatBoost-orth (LB-calibrated after +CB hurt),SubmissionStatus.COMPLETE,0.95549,0.94696
+58740122,sub_v39_MAX_v2_cb_a0.02.csv,2026-11-22 20:09:57.870000,v39.MAX: ATH_v2+CatBoost-uid orth a=0.02 (micro after a0.04 hurt),SubmissionStatus.COMPLETE,0.95547,0.94697
+58740101,sub_v39_MAX_uid_peak_a0365.csv,2026-11-22 20:09:24.177000,v39.MAX: LGBM-uid peak refine a=0.0365 (parabola vertex vs 0.04=0.95550),SubmissionStatus.COMPLETE,0.95550,0.94693
+58740045,sub_v39_MAX_v2_cb_LB_a0.04.csv,2026-11-22 20:08:05.370000,v39.MAX: ATH_v2(0.95550)+CatBoost-uid orth a=0.04 (LB-calibrated peak scale),SubmissionStatus.COMPLETE,0.95542,0.94697
+58738545,sub_v39_S6_gemini_peer_goodpjw_orth_a035_on_ATHv2.csv,2026-11-22 19:31:09.053000,v39.S6 Gemini: low-rho peer orth a=0.035 on ATH_v2(0.95550),SubmissionStatus.COMPLETE,0.95549,0.94711
+58738440,sub_v39_S5_gemini_uid_entity_a009.csv,2026-11-22 19:28:25.760000,v39.S5 Gemini: uid-entity residual a=0.09 on ATH (ridge probe after 0.95550),SubmissionStatus.COMPLETE,0.95543,0.94715
+58738374,sub_v39_S4_gemini_uid_entity_a004.csv,2026-11-22 19:26:48.403000,v39.S4 Gemini: uid-entity LGBM residual a=0.04 on ATH (OOF~0.940),SubmissionStatus.COMPLETE,0.95550,0.94695
+58738195,sub_v39_S3_gemini_pullback_0p65_ATH_logit.csv,2026-11-22 19:22:32.677000,v39.S3 Gemini: 0.65 ATH + 0.35 areeb logit pullback after V37/V38 FAIL,SubmissionStatus.COMPLETE,0.95548,0.94670
+58738107,sub_v39_S2_gemini_raw_v37_1.csv,2026-11-22 19:20:18.230000,v39.S2 Gemini: v37_1 SINGLE_BEST 0p85x after ZCA FAIL (DS-consult #2),SubmissionStatus.COMPLETE,0.95543,0.94663
+58737932,sub_v39_S1_gemini_raw_v38_2.csv,2026-11-22 19:15:45.243000,v39.S1 Gemini: v38_2 ZCA-ORTH probe vs ATH0.95548 (DS-consult #1/5),SubmissionStatus.COMPLETE,0.95543,0.94665
+58677646,sub_v35_S4_v10gate_StepO_0.30e4_on_areeb.csv,2026-11-21 16:22:06.833000,"v35.S4 LAST: v10_orth_LM gate-faithful +w=0.023 on ATH0.95547 @omr=0.30e-4 | ρ(v10,areeb)=-0.016 orth axis | leap saturated after S3 flat",SubmissionStatus.COMPLETE,0.95548,0.94670
+58677564,sub_v35_S2_BOLD_areeb_leap_2e4.csv,2026-11-21 16:19:23.737000,v35.S3 BOLD overshoot past ATH0.95547 along proven leap ray @omr=2.0e-4 | S2 was null-inject waste | ladder,SubmissionStatus.COMPLETE,0.95547,0.94645
+58677491,sub_v35_S2_v10orth_on_areeb_0.30e4.csv,2026-11-21 16:17:37.817000,v35.S2 v10_orth_LM MethodB+cone on NEW ATH0.95547 @0.30e-4 | local gate 5/5 22/25 t25=6.17 | ladder,SubmissionStatus.COMPLETE,0.95547,0.94670
+58677394,sub_v35_S1_PUB_areeb_asterios_95547.csv,2026-11-21 16:14:50.203000,v35.S1 PUB areeb≡asterios 0.95547 | lock public leap omr(ATH)=4.02e-4 | ladder 1/4 left after probe,SubmissionStatus.COMPLETE,0.95547,0.94670
+58677162,sub_v31_2_SLOT1_C2_GateA_native_momentum.csv,2026-11-21 16:08:14.890000,quota probe — ignore if rejected,SubmissionStatus.COMPLETE,0.95537,0.94699
+58656569,sub_v31_3_GM_SINGLE_PROBE.csv,2026-11-21 07:41:32.347000,v31.3 GM SINGLE | orth⊥SLOT2-SLOT1 | BoardV3/GateB | max1 keep5+,SubmissionStatus.COMPLETE,0.95537,0.94694
+58654120,sub_v31_2_SLOT2_ride_ath.csv,2026-11-21 06:31:28.893000,v31.2 SLOT2 ride ATH +0.22e-4,SubmissionStatus.COMPLETE,0.95537,0.94689
+58654095,sub_v31_2_SLOT1_C2_GateA_native_momentum.csv,2026-11-21 06:31:01.547000,v31.2 SLOT1 C2_GateA_native_momentum | hardened gates | max1-2 keep6-8,SubmissionStatus.COMPLETE,0.95537,0.94699
+58649537,sub_v31_1_SLOT2_anchor_lock_095536.csv,2026-11-21 04:10:15.563000,v31.1 SLOT2 anchor lock StepO 0.95536,SubmissionStatus.COMPLETE,0.95536,0.94708
+58649528,sub_v31_1_SLOT1_stepO_5flm.csv,2026-11-21 04:09:51.383000,v31.1 SLOT1 StepO+5fLM L7+gpt2med @0.35e-4 | max2 keep8,SubmissionStatus.COMPLETE,0.95534,0.94720
+58623090,sub_v30_BOLD_maths_from_areeb_0p5.csv,2026-11-20 16:54:32.503000,v30.BOLD_maths_0p5 | last-slot diversity BOLD along MathsOnChain axis from ATH0.95534,SubmissionStatus.COMPLETE,0.95532,0.94743
+58623021,sub_v30_SLOT5_cent3_areeb_gpw_mal.csv,2026-11-20 16:52:45.283000,v30.SLOT5_cent3 | V23 Case2 geodesic of areeb+gpw+mal,SubmissionStatus.COMPLETE,0.95534,0.94724
+58623019,sub_v30_STAR_areeb_along_gpw_0.26e4.csv,2026-11-20 16:52:40.243000,v30.STAR_gpw_0.26 | star A/B overshoot past gpw from ATH,SubmissionStatus.COMPLETE,0.95532,0.94732
+58623016,sub_v30_STAR_areeb_along_mal_0.26e4.csv,2026-11-20 16:52:35.830000,v30.STAR_mal_0.26 | star A/B along Malyshev residual axis from ATH,SubmissionStatus.COMPLETE,0.95534,0.94715
+58623012,sub_v30_DUAL_areeb_gpw.csv,2026-11-20 16:52:29.840000,v30.DUAL_areeb_gpw | variance-cancel centroid of 0.95534+0.95533,SubmissionStatus.COMPLETE,0.95533,0.94726
+58623004,sub_v30_PUB_malyshev.csv,2026-11-20 16:52:24.363000,v30.PUB_malyshev | integrate Malyshev residual100 (Areeb×goodpjw) public,SubmissionStatus.COMPLETE,0.95534,0.94719
+58622803,sub_v30_BOLD_areeb_from_gpw_0p5.csv,2026-11-20 16:46:58.863000,v30.sub_v30_BOLD_areeb_from_gpw_0p5 | integrate public >ATH0.95531 + V23-adapted star prep,SubmissionStatus.COMPLETE,0.95534,0.94722
+58622796,sub_v30_PUB_gpw_95533.csv,2026-11-20 16:46:51.723000,v30.sub_v30_PUB_gpw_95533 | integrate public >ATH0.95531 + V23-adapted star prep,SubmissionStatus.COMPLETE,0.95533,0.94728
+58622788,sub_v30_PUB_areeb_95534.csv,2026-11-20 16:46:45.087000,v30.sub_v30_PUB_areeb_95534 | integrate public >ATH0.95531 + V23-adapted star prep,SubmissionStatus.COMPLETE,0.95534,0.94724
+58609056,sub_v29_PUB_gpw_sub_95531.csv,2026-11-20 10:45:22.003000,v29.PUB_gpw_sub_95531 | consume goodpjw Board Model LB 0.95531 (leap off ATH 0.95511),SubmissionStatus.COMPLETE,0.95531,0.94735
+58565140,sub_v27b_BOLD_sub_from_H_0p5.csv,2026-11-19 14:43:05.820000,v27b.BOLD_sub_from_H_0p5 | probe past ATH0.95509 on sub←I/H axis,SubmissionStatus.COMPLETE,0.95509,0.94741
+58565133,sub_v27b_BOLD_sub_from_I_1p0.csv,2026-11-19 14:42:58.940000,v27b.BOLD_sub_from_I_1p0 | probe past ATH0.95509 on sub←I/H axis,SubmissionStatus.COMPLETE,0.95511,0.94728
+58565128,sub_v27b_BOLD_sub_from_I_0p75.csv,2026-11-19 14:42:52.223000,v27b.BOLD_sub_from_I_0p75 | probe past ATH0.95509 on sub←I/H axis,SubmissionStatus.COMPLETE,0.95510,0.94732
+58564127,sub_v27_BOLD_H_from_G_0p5.csv,2026-11-19 14:21:13.420000,v27.BOLD_H_from_G_0p5 | leap off ATH0.95490 via goodpjw board G/H/I/sub 0.95508,SubmissionStatus.COMPLETE,0.95502,0.94739
+58564119,sub_v27_BOLD_sub_from_I_0p5.csv,2026-11-19 14:21:06.620000,v27.BOLD_sub_from_I_0p5 | leap off ATH0.95490 via goodpjw board G/H/I/sub 0.95508,SubmissionStatus.COMPLETE,0.95509,0.94736
+58564111,sub_v27_BOLD_I_from_H_0p5.csv,2026-11-19 14:20:59.487000,v27.BOLD_I_from_H_0p5 | leap off ATH0.95490 via goodpjw board G/H/I/sub 0.95508,SubmissionStatus.COMPLETE,0.95503,0.94763
+58564100,sub_v27_PUB_stepG.csv,2026-11-19 14:20:51.733000,v27.PUB_stepG | leap off ATH0.95490 via goodpjw board G/H/I/sub 0.95508,SubmissionStatus.COMPLETE,0.95498,0.94765
+58564086,sub_v27_PUB_stepH.csv,2026-11-19 14:20:44.833000,v27.PUB_stepH | leap off ATH0.95490 via goodpjw board G/H/I/sub 0.95508,SubmissionStatus.COMPLETE,0.95504,0.94751
+58564078,sub_v27_PUB_stepI.csv,2026-11-19 14:20:37.477000,v27.PUB_stepI | leap off ATH0.95490 via goodpjw board G/H/I/sub 0.95508,SubmissionStatus.COMPLETE,0.95504,0.94759
+58564071,sub_v27_PUB_gpw_sub_95508.csv,2026-11-19 14:20:30.243000,v27.PUB_gpw_sub_95508 | leap off ATH0.95490 via goodpjw board G/H/I/sub 0.95508,SubmissionStatus.COMPLETE,0.95508,0.94744
+58521009,sub_v26b_BOLD_F_from_E_0p5.csv,2026-11-18 18:15:12.513000,v26b.BOLD_F_from_E_0p5 | ρ(ATH_E)=0.435e-4 | extrapolate board stepF past E,SubmissionStatus.COMPLETE,0.95490,0.94789
+58521001,sub_v26b_DUAL_F_stepD.csv,2026-11-18 18:15:00.660000,v26b.DUAL_F_stepD | ρ(ATH_E)=0.320e-4 | rank-avg stepF + stepD(0.95482),SubmissionStatus.COMPLETE,0.95486,0.94799
+58520996,sub_v26b_PUB_gpw_stepF_95489.csv,2026-11-18 18:14:49.393000,v26b.PUB_gpw_stepF_95489 | ρ(ATH_E)=0.193e-4 | goodpjw submission.csv stepF (author LB 0.95489); nested vs E was 0/5 — public gamble,SubmissionStatus.COMPLETE,0.95489,0.94793
+58520796,sub_v26_ATH_to_stepD_6p0e4.csv,2026-11-18 18:08:34.290000,v26.ATH_to_stepD_6p0e4 | ρ(ATH)=6.000e-4 | w=0.5200 toward 0.95482 @~6e-4,SubmissionStatus.COMPLETE,0.95469,0.94813
+58520790,sub_v26_PUB_good_step_c_095450.csv,2026-11-18 18:08:20.783000,v26.PUB_good_step_c_095450 | ρ(ATH)=4.625e-4 | goodpjw stepC ~0.95450,SubmissionStatus.COMPLETE,0.95450,0.94807
+58520781,sub_v26_PUB_parent_095447.csv,2026-11-18 18:08:07.730000,v26.PUB_parent_095447 | ρ(ATH)=4.253e-4 | Asterios v17 parent formula ~0.95447,SubmissionStatus.COMPLETE,0.95447,0.94799
+58520772,sub_v26_PUB_boardmodel_v4.csv,2026-11-18 18:07:54.113000,v26.PUB_boardmodel_v4 | ρ(ATH)=26.326e-4 | asterios pin boardmodel v4,SubmissionStatus.COMPLETE,0.95487,0.94800
+58520766,sub_v26_DUAL_stepD_busyTabM.csv,2026-11-18 18:07:40.827000,v26.DUAL_stepD_busyTabM | ρ(ATH)=20.123e-4 | rank-avg of 0.95482 & 0.95465,SubmissionStatus.COMPLETE,0.95476,0.94792
+58520759,sub_v26_PUB_busy_tabm_095465.csv,2026-11-18 18:07:27.093000,v26.PUB_busy_tabm_095465 | ρ(ATH)=23.176e-4 | published busy TabM LB~0.95465,SubmissionStatus.COMPLETE,0.95465,0.94775
+58520743,sub_v26_PUB_good_step_d_095482.csv,2026-11-18 18:07:12.913000,v26.PUB_good_step_d_095482 | ρ(ATH)=22.135e-4 | published goodpjw stepD LB~0.95482,SubmissionStatus.COMPLETE,0.95482,0.94804
+58468284,sub_v24_AREEB_bold_SRI440_from_R2.csv,2026-11-17 12:20:15.767000,v24.AREEB_bold SRI440+0.5*(SRI440-R2) | ρ(440)=1.647e-4 ρ(R2)=14.809e-4,SubmissionStatus.COMPLETE,0.95439,0.94810
+58468214,sub_v24_R2_x_S95417_95_5.csv,2026-11-17 12:17:30.423000,v24.R2_x_S95417_95_5 | ρ(R2)=0.252e-4 ρ(440)=6.573e-4 | soft staged leftover,SubmissionStatus.COMPLETE,0.95426,0.94815
+58468189,sub_v24_R2_dmlp_v15_w0.30.csv,2026-11-17 12:16:51.343000,v24.R2_dmlp_v15_w0.30 | ρ(R2)=6.143e-4 ρ(440)=6.070e-4 | R2 + 0.30*(L(N15)-L(C)),SubmissionStatus.COMPLETE,0.95432,0.94790
+58468168,sub_v24_R2_to_SRI440_1p20e4.csv,2026-11-17 12:16:12.533000,v24.R2_to_SRI440_1p20e4 | ρ(R2)=1.200e-4 ρ(440)=2.166e-4 | blend w=0.4265 toward sri440 | ρ=1.200e-4,SubmissionStatus.COMPLETE,0.95434,0.94807
+58468156,sub_v24_R2_to_GPW32_0p35e4.csv,2026-11-17 12:15:34.150000,v24.R2_to_GPW32_0p35e4 | ρ(R2)=0.350e-4 ρ(440)=5.071e-4 | w=0.1879 ρ=0.350,SubmissionStatus.COMPLETE,0.95430,0.94803
+58468140,sub_v24_SRI440_x_S95417_90_10.csv,2026-11-17 12:14:54.250000,v24.SRI440_x_S95417_90_10 | ρ(R2)=6.795e-4 ρ(440)=1.006e-4 | Areeb on new high × shallow 0.95417,SubmissionStatus.COMPLETE,0.95436,0.94837
+58468120,sub_v24_DUAL_R2_GPW32_dmlp30.csv,2026-11-17 12:14:15.140000,v24.DUAL_R2_GPW32_dmlp30 | ρ(R2)=7.011e-4 ρ(440)=1.970e-4 | sriram-style dual-base avg with R2+gpw32 @0.30 v15,SubmissionStatus.COMPLETE,0.95440,0.94796
+58468106,sub_v24_R2_dmlp_v15_w0.22.csv,2026-11-17 12:13:35.297000,v24.R2_dmlp_v15_w0.22 | ρ(R2)=3.306e-4 ρ(440)=5.009e-4 | R2 + 0.22*(L(N15)-L(C)),SubmissionStatus.COMPLETE,0.95432,0.94794
+58468092,sub_v24_R2_to_SRI440_0p60e4.csv,2026-11-17 12:12:56.730000,v24.R2_to_SRI440_0p60e4 | ρ(R2)=0.600e-4 ρ(440)=3.214e-4 | blend w=0.3015 toward sri440 | ρ=0.600e-4,SubmissionStatus.COMPLETE,0.95432,0.94806
+58468079,sub_v24_SRI440_pub.csv,2026-11-17 12:12:18.207000,v24.SRI440_pub | ρ(R2)=6.586e-4 ρ(440)=0.000e-4 | published sriram submission.csv (0.95440),SubmissionStatus.COMPLETE,0.95440,0.94811
+58421235,sub_v23_1b_SAMEER_ORTH_0p28e4.csv,2026-11-16 07:19:37.870000,v23.1b SAMEER_ORTH_0p28e4 | ρ(R2)=0.280e-4 ρ(sri)=1.571e-4 | ρ(R2)=0.280e-4,SubmissionStatus.COMPLETE,0.95425,0.94802
+58421210,sub_v23_1b_ALEX15_4188470e_ORTH_0p30.csv,2026-11-16 07:18:56.360000,v23.1b ALEX15_4188470e_ORTH_0p30 | ρ(R2)=0.300e-4 ρ(sri)=1.784e-4 | ρ(R2)=0.300 nested=5/5 t=8.43,SubmissionStatus.COMPLETE,0.95423,0.94805
+58421181,sub_v23_1b_R2_gpw21_90_10.csv,2026-11-16 07:18:15.570000,v23.1b R2_gpw21_90_10 | ρ(R2)=0.059e-4 ρ(sri)=1.029e-4 | ρ(R2)=0.059e-4,SubmissionStatus.COMPLETE,0.95426,0.94803
+58420808,sub_v23_1_AREEB_antiK2_reflect.csv,2026-11-16 07:06:23.107000,v23.1 AREEB R2+1.0*(R2-K2) anti-orth reflect | ρ(R2)=0.450e-4 ρ(sri)=1.346e-4 ρ(K2)=1.799e-4,SubmissionStatus.COMPLETE,0.95424,0.94791
+58420785,sub_v23_1_GPW_comp_ORTH_0p30e4.csv,2026-11-16 07:05:39.223000,v23.1 GPW_comp_ORTH @0.30e-4 from R2 | ρ(R2)=0.300e-4 ρ(sri)=1.506e-4 members=11 nested_screen=5/5_t9,SubmissionStatus.COMPLETE,0.95425,0.94801
+58420245,sub_v23_NEG_TWI_Uorth_0p35e4.csv,2026-11-16 06:50:37.520000,v23.NEG_TWI −U_orth4 @0.35e-4 from R2 | ρ(R2)=0.350e-4 ρ(sri)=1.476e-4 tw=0.779 sign=-1,SubmissionStatus.COMPLETE,0.95417,0.94775
+58420179,sub_v23_R1_1p75e4_pure_ray1.csv,2026-11-16 06:49:01.773000,v23.R1_1p75e4 pure Ray-1 no-orth | ρ(sri)=1.750e-4 ρ(R2)=0.042e-4 ρ(P2)=0.644e-4 w=0.03163,SubmissionStatus.COMPLETE,0.95426,0.94801
+58420156,sub_v23_R1_1p55e4_pure_ray1.csv,2026-11-16 06:48:13.117000,v23.R1_1p55e4 pure Ray-1 no-orth | ρ(sri)=1.550e-4 ρ(R2)=0.016e-4 ρ(P2)=0.542e-4 w=0.02977,SubmissionStatus.COMPLETE,0.95426,0.94801
+58419106,sub_v23_p0b_LIVE_R2_alex_90_10.csv,2026-11-16 06:16:57.853000,v23.p0b 90/10 R2_095426+0.10*alex_main | ρ(XS)=0.9901 1−ρ(R2)=1.001e-4 band=True,SubmissionStatus.COMPLETE,0.95425,0.94828
+58416464,sub_v23_p0_LIVE_cross_family_blend.csv,2026-11-16 05:00:29.390000,v23.p0 cross-family sri_95422+0.05*alex_main | ρ(XS)=0.9894 1−ρ(X)=0.270e-4 gate=True,SubmissionStatus.COMPLETE,0.95423,0.94811
+58393141,sub_v22_6_SLOT5.csv,2026-11-15 16:41:28.117000,v22.6 SLOT5 geodesic_TWI_M3_lineage | ρ=0.380e-4 tw=0.78,SubmissionStatus.COMPLETE,0.95412,0.94792
+58393111,sub_v22_6_SLOT4.csv,2026-11-15 16:40:34.310000,v22.6 SLOT4 TWI_gLB*_from_ATH_tie_centroid_r2_live+k2_live+slot1 | ρ=0.400e-4 tw=0.79,SubmissionStatus.COMPLETE,0.95416,0.94799
+58392892,sub_v22_6_SLOT3.csv,2026-11-15 16:34:52.243000,v22.6 SLOT3 U_3zone_moe_on_r2_live+k2_live+slot1 | ρ=0.280e-4,SubmissionStatus.COMPLETE,0.95425,0.94802
+58392850,sub_v22_6_SLOT2.csv,2026-11-15 16:33:47.910000,v22.6 SLOT2 2B_tri_centroid_twilight | ρ=0.260e-4,SubmissionStatus.COMPLETE,0.95421,0.94800
+58392813,sub_v22_6_SLOT1.csv,2026-11-15 16:32:39.627000,v22.6 SLOT1 Pure_U_orth_super_on_R2_0p32e4 | ρ=0.320e-4,SubmissionStatus.COMPLETE,0.95426,0.94801
+58392107,sub_v22_5_LIVE_crest_orth4.csv,2026-11-15 16:13:23.997000,v22.5 K2_Ray1_Crest_2p05e4_plus_Orth4_0p45e4 | ρ(R2)=0.450e-4 ρ(sri)=2.054e-4 OOF ridge 5/5 t=13.79 min=+9.15,SubmissionStatus.COMPLETE,0.95426,0.94809
+58388832,sub_v22_3_LIVE_ridge_continuation.csv,2026-11-15 14:41:05.310000,v22.3 R2_P2_Continuation_plus_DeDiluted_dMLP_1p25e4 | ρs=1.250e-4 ρP2=0.400e-4 c7=+0.001 OOF sri 5/5 t=14.74,SubmissionStatus.COMPLETE,0.95426,0.94801
+58388361,sub_v22_2_HARDENED_LIVE_microleap.csv,2026-11-15 14:29:16.287000,v22.2h P2_MicroGeodesic_Sriram095422_x_C1095407_plus_5FLM_0p55e4 | ρs=0.550e-4 maxB=0.1613 c7=-0.039 OOF sri 5/5 t=15.83,SubmissionStatus.COMPLETE,0.95425,0.94805
+58387086,sub_v22_1b_LIVE_leap.csv,2026-11-15 13:54:04.210000,v22.1 leap C2pure_fixed_scale C2pure_sri+prop_wp0.050 | vsATH ρ=26.689e-4 vsSri ρ=4.371e-4 c7=+0.046 OOF vsSriProx 5/5 m=+17.52,SubmissionStatus.COMPLETE,0.95416,0.94793
+58386493,sub_v22_1_LIVE_leap.csv,2026-11-15 13:37:26.407000,v22.1 leap C1_fallback_pure_lineage C1_ATH_dMLP_w0.10 | vsATH ρ=16.469e-4 vsSri ρ=28.241e-4 c7=+0.000 OOF vsSriProx 5/5 m=+92.57,SubmissionStatus.COMPLETE,0.95407,0.94836
+58354736,sub_v20_LIVE_slot9_overnight_cpu_promoted.csv,2026-11-14 20:13:40.847000,v20-overnight Slot9: E2_heavy_ridge_w0.020 vs Slot8 0.95395 | H2H mean=+15.23e-5 min=+9.86 1-ρ=0.658e-4 c7=+0.000 F2=0.0000,SubmissionStatus.COMPLETE,0.95399,0.94852
+58353711,sub_v20_1_LIVE_slot9_zca_forgotten_hw.csv,2026-11-14 19:35:51.020000,v20.1 Slot9: cache_P2_raw_L7_w0.020 ZCA-Bo12 forgotten-HW vs Slot8 0.95395 | H2H mean=+17.50e-5 min=+9.86 1-ρ=0.778e-4 c7=+0.084 F2=0.000,SubmissionStatus.COMPLETE,0.95393,0.94859
+58344471,sub_v19_4_LIVE_slot8_A_cat_wo0.016_wc0.012_wu0.012.csv,2026-11-14 13:31:22.413000,v19.4 Slot8: A_cat_wo0.016_wc0.012_wu0.012 vs Slot5 ATH | H2H mean=+3.29e-5 min=+0.26 1-ρ=0.407e-4 strict=True,SubmissionStatus.COMPLETE,0.95395,0.94858
+58342549,sub_v19_0_LIVE_slot7_zero_echo_peer_hybrid.csv,2026-11-14 12:13:37.723000,v19.0 Slot7: Slot5(0.95394)+zero-echo M5_peer_hybrid w=0.0090 1-ρ=0.148e-4 R1-free raw_disp-gated,SubmissionStatus.COMPLETE,0.95391,0.94859
+58340240,sub_v18_1_LIVE_slot6_Slot5_plus_R1_pure_Bo10_w0p022.csv,2026-11-14 10:36:58.353000,"v18.1 Slot6: Slot5 (0.95394) + orth(R1_pure | Bo10_S5) Newton TE (w=0.022, 5/5 all 3 bases, min_fold=+4.5e-5, t=4.53, F1/F2/F3 pass)",SubmissionStatus.COMPLETE,0.95392,0.94856
+58339747,sub_v17_9_LIVE_slot5_Slot3_plus_R2_LGB_w0p020.csv,2026-11-14 10:14:19.143000,"v17.9: Slot3 (0.95389) + R2 Newton-residual LGB (w=0.020, 5/5 on S3+twin+NNLS, 20/25 sf, t=3.72, F1/F2/F3 pass)",SubmissionStatus.COMPLETE,0.95394,0.94859
+58339181,sub_v17_6_LIVE_slot4_Slot3_plus_G1e_w0p018.csv,2026-11-14 09:50:35.237000,"v17.6 Slot4: Slot3 (0.95389) + forensic-clean G1e risk-gated BPE-vs-QLM (w=0.018, 1-rho=0.194e-4, 5/5 folds, 21/25 sf, t=3.38)",SubmissionStatus.COMPLETE,0.95387,0.94861
+58332767,sub_v16_5_LIVE_slot3_Slot1_plus_d1_w0p0355.csv,2026-11-14 05:17:31.597000,"v16.5 Slot3: Slot1 (0.95389) + d1_v4 polish (w_d1=0.0355, 5/5 main folds, 17/25 sf soft-gate, t=2.91)",SubmissionStatus.COMPLETE,0.95389,0.94862
+58332062,sub_v16_3_LIVE_slot2_FamilyE_0p50e4.csv,2026-11-14 04:53:26.347000,"v16.3 Slot2: Step winning 5-fold L7_s2026 Family E from 0.20e-4 (0.95389) to 0.50e-4 (w=0.0165, inc 1-rho=0.068e-4 vs Slot1)",SubmissionStatus.COMPLETE,0.95389,0.94859
+58331440,sub_v16_1_LIVE_slot1_FamilyE_0p20e4.csv,2026-11-14 04:34:04.247000,"v16.1 Slot1: ATH 0.95388 + 5-fold L7_s2026 (K=10) Family E tail-weighted 2-seed swap (1-rho=0.20e-4, 5/5 main, 19/25 sf, t=3.14)",SubmissionStatus.COMPLETE,0.95389,0.94859
+58320243,sub_v15_LIVE_rung2_L7s2026_5f_plus_f0fix_0p22e4.csv,2026-11-13 20:17:55.413000,V15 Rung2 tied: 0.7A+0.3B @0.220e-4 after R1=0.95388,SubmissionStatus.COMPLETE,0.95388,0.94858
+58320228,sub_v15_LIVE_rung1_L7s2026_5f_0p08e4.csv,2026-11-13 20:17:09.440000,V15 Rung1: A_L7swap @1-ρ=0.080e-4 gate0 pass (5f antithetic L7_s2026),SubmissionStatus.COMPLETE,0.95388,0.94858
+58310699,sub_v13p4_LIVE1_lgb_d1_v15_w0.008.csv,2026-11-13 13:44:27.343000,"v13.4 LIVE1: ATH 0.95388 + w=0.008 Platt-StageB LGB_only (5/5 main, 19/25 sf, t=3.85, 1-rho=0.125e-4)",SubmissionStatus.COMPLETE,0.95386,0.94858
+58301718,sub_v13_slot2_bold_plus_d1_w0.03_LIVE.csv,2026-11-13 08:10:17.647000,"V13 Slot2: after Slot1 bold=0.95386 ATH. L(bold)+0.03*unitize(d1_v4). Same private residual that lifted Q17→0.95371. Local: ids/finite/1-ρ vs bold in (1e-5,5e-4).",SubmissionStatus.COMPLETE,0.95388,0.94858
+58301691,sub_v13_slot1_PURE_goodpjw_bold095386_LIVE.csv,2026-11-13 08:09:16.953000,V13 Slot1: PURE goodpjw bold mix (kernel out LB 0.95386). SHA match kernel submission.csv. Local gates: ids/finite/≠ATH(1-ρ=8.7e-4). Expected +15e-5 vs ATH 0.95371.,SubmissionStatus.COMPLETE,0.95386,0.94841
+58285309,sub_v12p4_L2plus_d10.028_sov0.012_G260.018_robust_NOSUBMIT.csv,2026-11-12 21:26:58.993000,V12.4 last daily: L(anchor)+0.028*d1_v4 +0.012*orth(sov-wide)+0.018*orth(G26-MS). OOF 5/5 vs L2 ATH0.95371 mean+2.62e-5. Retuned SAFE; no P_super/stageB.,SubmissionStatus.COMPLETE,0.95370,0.94891
+58284886,sub_v12p3_slot3_L2_Ps0.03_sb0.01_5of5_LIVE.csv,2026-11-12 21:02:22.757000,V12.3 Ladder3: after L2=0.95371. L2(=anchor+0.03*d1) +0.03*orth(P_super_v5) +0.01*orth(stageB_4fam). OOF LOFO 5/5 vs L2 mean+1.75e-5.,SubmissionStatus.COMPLETE,0.95366,0.94900
+58284807,sub_v12p3_slot2_anchor095370_plus_d1v4_5of5_LIVE.csv,2026-11-12 20:58:09.133000,V12.3 Ladder2: after L1=0.95370 ATH. L(Q17_anchor)+0.03*unitize(d1_v4). OOF LOFO 5/5 mean+1.82e-5. Private Stage-B residual historically +7 ticks.,SubmissionStatus.COMPLETE,0.95371,0.94888
+58284730,sub_v12p3_slot1_PURE_Q17_anchor095370_LIVE.csv,2026-11-12 20:53:57.593000,V12.3 Ladder1: PURE Q17 test_anchor_prob (amanatar rank1 0.95370 apex). Verified > ATH 0.95355 via external public LB + dual LOFO clear. NO pod ops.,SubmissionStatus.COMPLETE,0.95370,0.94871
+58274099,sub_v10p2_cand2b_S7ours_plus_twoseed_G26_MS_0p60_LIVE.csv,2026-11-12 13:18:27.617000,v10.2 Cand2b ATH follow-up: z_S7_ours + 0.060*(G26-MS) full goodpjw two-seed weight (1-rho~0.309e-4) after cand2 LB=0.95355,SubmissionStatus.COMPLETE,0.95355,0.94884
+58274077,sub_v10p2_cand2_S7ours_plus_twoseed_G26_MS_0p11e4_NOSUBMIT.csv,2026-11-12 13:17:43.183000,"v10.2 Cand 2: z_S7_ours (0.95354) + 0.0361*(G26 - MS) two-seed GPT-2 rung (1-rho=0.112e-4, 5/5 folds OOF+)",SubmissionStatus.COMPLETE,0.95355,0.94884
+58271856,sub_v10_slot3_midpoint_s354pub_and_S7ours5fL7_LIVE.csv,2026-11-12 11:52:59.700000,v10 Probe 2 bracket: Slot3 midpoint s354_pub ↔ S7_5fL7 (after LB_v10_1=0.95352 <= 0.95354),SubmissionStatus.COMPLETE,0.95352,0.94892
+58271845,sub_v10_slot1_s354pub_plus_clean5f_stageB_0p12e4_LIVE.csv,2026-11-12 11:52:34.723000,"v10 Probe 1: Slot1 s354_pub + clean5f Stage-B orth 0.12e-4 (Public 0.95354 5F-L7F+GPD+G26 × Private Stage-B/δ_v10, cos=-0.095)",SubmissionStatus.COMPLETE,0.95352,0.94877
+58269293,sub_v9p2_rung2C_decoupled_bisect_0p10e4.csv,2026-11-12 10:12:59.437000,v9.2 Slot 2 Case3: LB1=0.95351 flat/down → Decoupled RayB_clean 0.10e-4 (pred 0.953541),SubmissionStatus.COMPLETE,0.95353,0.94882
+58269157,sub_v9p2_rung1_probe_0p20e4.csv,2026-11-12 10:07:26.423000,"v9.2 Slot 1: RayA+ probe @ 0.20e-4 from S7 (F0 +2.18e-5 vs S7, t=1.12)",SubmissionStatus.COMPLETE,0.95351,0.94886
+58238074,sub_master_slot7_verified_s7A.csv,2026-11-11 12:51:04.233000,"Master Slot 7: OOF+OOS-verified S7_A (S5->S6 continuation, t=1.00e-05, +3.35e-5 5F / +5.49e-5 F0 OOF)",SubmissionStatus.COMPLETE,0.95354,0.94883
+58236212,sub_master_s6_branchA_breakout_0p52e4.csv,2026-11-11 11:38:17.270000,Master S6 BranchA: LB5=0.9535 ATH; 0.70m1+0.30m2 @0.52e-4,SubmissionStatus.COMPLETE,0.95352,0.94879
+58236195,sub_master_s5_decontam_s2_winner_0p22e4.csv,2026-11-11 11:37:43.253000,Master S5: decontam S2 winner m1=0.65stageB-0.35*3lad-0.20gpt2m @0.22e-4 (got=2.20e-05),SubmissionStatus.COMPLETE,0.95350,0.94876
+58235676,sub_breakout_s4_areeb_micro_gpt2m_0p08e4.csv,2026-11-11 11:20:54.303000,Breakout S4: pure areeb + micro gpt2m @0.08e-4 lock 0.95347+,SubmissionStatus.COMPLETE,0.95346,0.94869
+58235628,sub_breakout_s3_empgrad_0p30e4.csv,2026-11-11 11:19:07.343000,"Breakout S3 empgrad from LB=0.95347 @0.30e-4 coef=[-0.0, 0.0, -0.0, 0.0]",SubmissionStatus.COMPLETE,0.95347,0.94870
+58235585,sub_breakout_s2_branchC_damped_gpt2m_stageB_0p20e4.csv,2026-11-11 11:17:33.377000,Breakout S2 BranchC: LB1=0.95346<=0.95346; damp 3ladder + gpt2m+stageB @0.20e-4,SubmissionStatus.COMPLETE,0.95347,0.94871
+58235547,sub_breakout_s1_areeb_gpt2m_3ladder_0p18e4.csv,2026-11-11 11:15:40.017000,"Breakout S1: areeb+0.55gpt2m+0.45*3ladder @0.18e-4 (w=3.102,got=1.80e-05)",SubmissionStatus.COMPLETE,0.95346,0.94869
+58228935,sub_gm_v5p2_probeB_branch3_0.22e4.csv,2026-11-11 07:05:12.443000,GM V5.2 ProbeB Branch3 reverse: (S5-S4)-0.2 u_A @0.22e-4 after A=0.95334,SubmissionStatus.COMPLETE,0.95332,0.94861
+58228702,sub_gm_v5p2_probeA_unpurged_s5_plus_v5combo_0p25e4.csv,2026-11-11 06:55:10.660000,"GM V5.2 ProbeA: untouched S5 + v5p2_combo/novel/zjoint @ 0.25e-4 (unpurged, ⊥drop)",SubmissionStatus.COMPLETE,0.95334,0.94864
+58227983,sub_gm_v5_overnight_slot5.csv,2026-11-11 06:24:41.670000,GM V5 overnight Slot5: S5_positive_purge + d1_v5_super axis @ 2.00e-4 (NO bad_S3/ldr),SubmissionStatus.COMPLETE,0.95328,0.94878
+58213005,sub_ladder_slot5_macro_finale_1p25e4.csv,2026-11-10 19:48:35.710000,Slot5 Ladder: Ridge g_LB* macro finale (1-rho=1.25e-4),SubmissionStatus.COMPLETE,0.95335,0.94863
+58212994,sub_ladder_slot4_adaptive_0p65e4.csv,2026-11-10 19:47:52.387000,Slot4 Ladder: adaptive caseB (1-rho=0.65e-4),SubmissionStatus.COMPLETE,0.95334,0.94863
+58212965,sub_ladder_slot3_zref_clean_0p35e4.csv,2026-11-10 19:46:40.177000,Slot3 Ladder: z_ref_clean multi-family (1-rho=0.35e-4),SubmissionStatus.COMPLETE,0.95329,0.94860
+58212914,sub_ladder_slot2_v8_clean_0p18e4.csv,2026-11-10 19:44:20.867000,Slot2 Ladder: v8_clean Stage-2 booster upgrade (1-rho=0.18e-4),SubmissionStatus.COMPLETE,0.95333,0.94854
+58210960,sub_strike9p6_opt_step.csv,2026-11-10 18:21:40.693000,Slot1 Ladder: Strike 9.6 opt step (1-rho=0.080e-4),SubmissionStatus.COMPLETE,0.95333,0.94854
+58206668,sub_strike9p5_axis_0p70_0p10.csv,2026-11-10 15:52:08.367000,Strike 9.5: z_st9 + 0.70*(z_st9-z_st8) - 0.10*u_bad5 (1-rho=0.112e-4),SubmissionStatus.COMPLETE,0.95332,0.94856
+58198249,sub_strike10_slot1_softdiff_pchip_0p35.csv,2026-11-10 11:06:45.357000,"Strike10 Slot1: pure soft_diff_orth_LM PCHIP @ 0.35e-4 (5/5 folds, +4.71e-5, disp=1.000)",SubmissionStatus.COMPLETE,0.95328,0.94863
+58182428,sub_pass340_LEAD_st9_aman20_tuboa10.csv,2026-11-10 02:08:39.253000,347aim S3: St9+aman0.20+tuboa0.10 ranklogit leader nudge,SubmissionStatus.COMPLETE,0.95325,0.94867
+58182385,sub_pass340_ANTI_fam21_x040.csv,2026-11-10 02:06:50.287000,347aim S2: St9-0.40*FAM21 ANTI after P2 crash to 0.95306,SubmissionStatus.COMPLETE,0.95329,0.94837
+58182329,sub_pass340_P2_fam21_x085.csv,2026-11-10 02:03:53.387000,347aim S1: St9+0.85*FAM21(+21.37e-5 OOF 5/5),SubmissionStatus.COMPLETE,0.95306,0.94878
+58151250,sub_gm_top1_strike9_final_max.csv,2026-11-09 04:29:32.960000,GM Top1 Strike9 Final Max: St8(0.95329) + 0.78*(St8-St7) - 0.14*u_bad5 (1-rhoSt8=0.143e-4),SubmissionStatus.COMPLETE,0.95330,0.94859
+58150852,sub_gm_top1_strike8_claim_rank1.csv,2026-11-09 04:15:09.050000,GM Top1 Strike8: St7(0.95327) + 0.90*(St7-St6) (1-rhoSt7=0.107e-4),SubmissionStatus.COMPLETE,0.95329,0.94860
+58150803,sub_gm_top3_strike7_push_for_top1.csv,2026-11-09 04:13:41.317000,GM Top1 Strike7: St6(0.95325) + 0.85*(St6-St4A) + 0.15*(St4A-St3A),SubmissionStatus.COMPLETE,0.95327,0.94862
+58150752,sub_gm_top3_strike6_reverse_strike5_from_095323.csv,2026-11-09 04:11:45.930000,GM Top3 Strike6: St4A(0.95323) + 0.30*(St4A-St3A) - 0.35*v_bad_new5 (1-rhoSt4A=0.135e-4),SubmissionStatus.COMPLETE,0.95325,0.94863
+58150703,sub_strike5a_st4a_cont045_plus_5neworth_shallow.csv,2026-11-09 04:09:57.910000,GM Top3 Strike5A: St4A(0.95323) + 0.45*(St4A-St3A) + 0.70*5NewOrth(gbn512+RestackPub+V6clean+P6xgb+P6cat) + Shallow (12M OOF=0.9526825),SubmissionStatus.COMPLETE,0.95315,0.94865

@@ -1,2 +1,0 @@
-# PRE_EXISTING snapshot 2026-11-29T16:08Z — DO NOT TOUCH
-0y9fo6esfx825a  ntl-q8v6-op36k  NVIDIA A40  $0.59/hr  SECURE EU-SE-1

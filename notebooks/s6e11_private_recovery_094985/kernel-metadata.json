@@ -1,0 +1,15 @@
+{
+  "id": "moranzavdi/s6e11-honest-stacking-recovery-private-lb-0-94985",
+  "title": "S6E11 | Honest Stacking Recovery | Private 0.94985",
+  "code_file": "s6e11-winning-recovery-private-lb-0-94985.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": ["moranzavdi/s6e11-recovery-bundle-0-94985"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

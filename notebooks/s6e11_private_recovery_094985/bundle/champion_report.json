@@ -1,0 +1,340 @@
+{
+  "cluster_summary": {
+    "n_models": 377,
+    "corr_thresh": 0.995,
+    "n_groups": 205,
+    "n_multi_groups": 50,
+    "top10_sizes": [
+      21,
+      21,
+      17,
+      10,
+      10,
+      9,
+      8,
+      8,
+      7,
+      6
+    ]
+  },
+  "models": {
+    "altan_fixed_S1_L_noTab": {
+      "name": "altan_fixed_S1_L_noTab",
+      "oof_auc": 0.952663,
+      "fold_aucs": [
+        0.951865,
+        0.952632,
+        0.957409,
+        0.953022,
+        0.94838
+      ],
+      "vs_base": {
+        "delta_e5": -0.08,
+        "fold_wins": 3,
+        "fold_deltas_e5": [
+          2.01,
+          -2.74,
+          1.35,
+          1.7,
+          -2.41
+        ],
+        "boot_p05_e5": -2.23,
+        "boot_pos_frac": 0.475
+      }
+    },
+    "altan_fixed_85_laps15": {
+      "name": "altan_fixed_85_laps15",
+      "oof_auc": 0.952681,
+      "fold_aucs": [
+        0.951843,
+        0.952696,
+        0.957461,
+        0.953028,
+        0.948387
+      ],
+      "vs_base": {
+        "delta_e5": 1.82,
+        "fold_wins": 4,
+        "fold_deltas_e5": [
+          -2.22,
+          6.38,
+          5.25,
+          0.58,
+          0.73
+        ],
+        "boot_p05_e5": -1.4,
+        "boot_pos_frac": 0.79
+      }
+    },
+    "champ_C0.005": {
+      "name": "champ_C0.005",
+      "oof_auc": 0.952713,
+      "fold_aucs": [
+        0.951888,
+        0.952836,
+        0.95739,
+        0.953104,
+        0.948483
+      ],
+      "vs_base": {
+        "delta_e5": 4.94,
+        "fold_wins": 4,
+        "fold_deltas_e5": [
+          4.33,
+          17.6,
+          -0.55,
+          9.97,
+          7.92
+        ],
+        "boot_p05_e5": -2.83,
+        "boot_pos_frac": 0.86
+      }
+    },
+    "champ_C0.01": {
+      "name": "champ_C0.01",
+      "oof_auc": 0.952721,
+      "fold_aucs": [
+        0.951919,
+        0.952773,
+        0.957424,
+        0.953085,
+        0.948494
+      ],
+      "vs_base": {
+        "delta_e5": 5.74,
+        "fold_wins": 5,
+        "fold_deltas_e5": [
+          7.41,
+          11.37,
+          2.81,
+          8.06,
+          8.93
+        ],
+        "boot_p05_e5": -1.83,
+        "boot_pos_frac": 0.915
+      }
+    },
+    "champ_C0.02": {
+      "name": "champ_C0.02",
+      "oof_auc": 0.952701,
+      "fold_aucs": [
+        0.951917,
+        0.952695,
+        0.957442,
+        0.953034,
+        0.948471
+      ],
+      "vs_base": {
+        "delta_e5": 3.72,
+        "fold_wins": 5,
+        "fold_deltas_e5": [
+          7.17,
+          3.55,
+          4.61,
+          2.91,
+          6.71
+        ],
+        "boot_p05_e5": -3.06,
+        "boot_pos_frac": 0.76
+      }
+    },
+    "champ_cbag_noZ": {
+      "name": "champ_cbag_noZ",
+      "oof_auc": 0.952726,
+      "fold_aucs": [
+        0.951922,
+        0.952782,
+        0.957429,
+        0.953088,
+        0.948498
+      ],
+      "vs_base": {
+        "delta_e5": 6.24,
+        "fold_wins": 5,
+        "fold_deltas_e5": [
+          7.7,
+          12.27,
+          3.32,
+          8.34,
+          9.33
+        ],
+        "boot_p05_e5": -1.1,
+        "boot_pos_frac": 0.925
+      }
+    },
+    "champ_copy_control": {
+      "name": "champ_copy_control",
+      "oof_auc": 0.952719,
+      "fold_aucs": [
+        0.951918,
+        0.952777,
+        0.957425,
+        0.953086,
+        0.948484
+      ],
+      "vs_base": {
+        "delta_e5": -0.17,
+        "fold_wins": 3,
+        "fold_deltas_e5": [
+          -0.14,
+          0.38,
+          0.16,
+          0.08,
+          -0.99
+        ],
+        "boot_p05_e5": -0.47,
+        "boot_pos_frac": 0.165
+      }
+    },
+    "champ_seed7": {
+      "name": "champ_seed7",
+      "oof_auc": 0.952786,
+      "fold_aucs": [
+        0.953775,
+        0.955118,
+        0.95332,
+        0.951,
+        0.950777
+      ]
+    },
+    "champ_Z1_128": {
+      "name": "champ_Z1_128",
+      "oof_auc": 0.952749,
+      "fold_aucs": [
+        0.951951,
+        0.952802,
+        0.957447,
+        0.953104,
+        0.948531
+      ],
+      "vs_base": {
+        "delta_e5": 2.3,
+        "fold_wins": 5,
+        "fold_deltas_e5": [
+          2.88,
+          1.97,
+          1.81,
+          1.6,
+          3.34
+        ],
+        "boot_p05_e5": 1.97,
+        "boot_pos_frac": 1.0
+      }
+    },
+    "champ_Z1_131": {
+      "name": "champ_Z1_131",
+      "oof_auc": 0.952753,
+      "fold_aucs": [
+        0.951958,
+        0.952807,
+        0.957451,
+        0.953106,
+        0.948535
+      ],
+      "vs_base": {
+        "delta_e5": 2.76,
+        "fold_wins": 5,
+        "fold_deltas_e5": [
+          3.59,
+          2.5,
+          2.24,
+          1.81,
+          3.79
+        ],
+        "boot_p05_e5": 2.41,
+        "boot_pos_frac": 1.0
+      }
+    },
+    "champ_Z1_128_hedge_ama15": {
+      "name": "champ_Z1_128_hedge_ama15",
+      "oof_auc": 0.952818,
+      "fold_aucs": [
+        0.951986,
+        0.952858,
+        0.957516,
+        0.953165,
+        0.948627
+      ],
+      "vs_base": {
+        "delta_e5": 6.89,
+        "fold_wins": 5,
+        "fold_deltas_e5": [
+          3.55,
+          5.6,
+          6.91,
+          6.12,
+          9.62
+        ],
+        "boot_p05_e5": 3.7,
+        "boot_pos_frac": 1.0
+      }
+    },
+    "champ_Z1_128_hedge_ama30": {
+      "name": "champ_Z1_128_hedge_ama30",
+      "oof_auc": 0.952853,
+      "fold_aucs": [
+        0.951995,
+        0.95288,
+        0.957559,
+        0.953189,
+        0.948685
+      ],
+      "vs_base": {
+        "delta_e5": 10.39,
+        "fold_wins": 5,
+        "fold_deltas_e5": [
+          4.41,
+          7.83,
+          11.22,
+          8.5,
+          15.4
+        ],
+        "boot_p05_e5": 3.93,
+        "boot_pos_frac": 0.995
+      }
+    }
+  },
+  "elapsed_s": 364.9,
+  "exported_files": [
+    "._01_pub_muhakabartay_own_only.csv",
+    "._02_pub_nilanjansaha123_trie_gpt2.csv",
+    "._03_pub_davutkursun_wall_92mem.csv",
+    "._04_pub_davutkursun_what_worked.csv",
+    "._05_pub_amanatar_sovereign_095340.csv",
+    "._06_own32_logit_rank_Z1_128.csv",
+    "._07_pub348_logit_rank.csv",
+    "._08_all380_uniform_rank.csv",
+    "._09_all380_native_logit_std.csv",
+    "._10_all380_logit_rank.csv",
+    "._11_all380_tranbadat_cbag.csv",
+    "._12_laps16_uniformR.csv",
+    "._13_altan_fixed_S1_L.csv",
+    "._14_altan_85S1_15LAPS_L.csv",
+    "._15_opp25_global75.csv",
+    "._16_champ_noTab_orth37_cbag_noZ.csv",
+    "._17_champ_Z1_lt_128.csv",
+    "._18_champ_Z1_lt_131.csv",
+    "._19_champ_Z1_128_hedge_ama30.csv",
+    "._20_quarantine_tainted_leak.csv",
+    "01_pub_muhakabartay_own_only.csv",
+    "02_pub_nilanjansaha123_trie_gpt2.csv",
+    "03_pub_davutkursun_wall_92mem.csv",
+    "04_pub_davutkursun_what_worked.csv",
+    "05_pub_amanatar_sovereign_095340.csv",
+    "06_own32_logit_rank_Z1_128.csv",
+    "07_pub348_logit_rank.csv",
+    "08_all380_uniform_rank.csv",
+    "09_all380_native_logit_std.csv",
+    "10_all380_logit_rank.csv",
+    "11_all380_tranbadat_cbag.csv",
+    "12_laps16_uniformR.csv",
+    "13_altan_fixed_S1_L.csv",
+    "14_altan_85S1_15LAPS_L.csv",
+    "15_opp25_global75.csv",
+    "16_champ_noTab_orth37_cbag_noZ.csv",
+    "17_champ_Z1_lt_128.csv",
+    "18_champ_Z1_lt_131.csv",
+    "19_champ_Z1_128_hedge_ama30.csv",
+    "20_quarantine_tainted_leak.csv"
+  ]
+}

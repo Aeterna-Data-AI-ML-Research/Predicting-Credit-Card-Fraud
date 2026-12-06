@@ -1,3 +1,0 @@
-# PRE_EXISTING_PODS snapshot 2026-11-29T14:33Z
-# list-pods returned [] — do not stop/ssh/remove any pod except the V48 id this run creates
-[]

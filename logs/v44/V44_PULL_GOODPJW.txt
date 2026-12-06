@@ -1,2 +1,0 @@
-Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
-Source code and metadata downloaded to external/nov26_board/goodpjw_src

@@ -1,0 +1,162 @@
+[
+  {
+    "file": "01_pub_muhakabartay_own_only.csv",
+    "ref": "59439083",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95155,
+    "privateScore": 0.94819,
+    "description": "dec6 late 01: pub muhakabartay own-only 5f CV 0.95135"
+  },
+  {
+    "file": "02_pub_nilanjansaha123_trie_gpt2.csv",
+    "ref": "59439096",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95158,
+    "privateScore": 0.94823,
+    "description": "dec6 late 02: pub nilanjansaha123 96-key+GPT2 hybrid 0.95110"
+  },
+  {
+    "file": "03_pub_davutkursun_wall_92mem.csv",
+    "ref": "59439105",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95325,
+    "privateScore": 0.94952,
+    "description": "dec6 late 03: pub davutkursun wall 92-mem stack 0.95261"
+  },
+  {
+    "file": "04_pub_davutkursun_what_worked.csv",
+    "ref": "59439112",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95338,
+    "privateScore": 0.94926,
+    "description": "dec6 late 04: pub davutkursun what-worked wide+stack+Z12 0.95269"
+  },
+  {
+    "file": "05_pub_amanatar_sovereign_095340.csv",
+    "ref": "59439115",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.9534,
+    "privateScore": 0.94852,
+    "description": "dec6 late 05: pub amanatar sub_sovereign_095340_top7_reference"
+  },
+  {
+    "file": "06_own32_logit_rank_Z1_128.csv",
+    "ref": "59439126",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95217,
+    "privateScore": 0.94942,
+    "description": "dec6 late 06: own 32 pure L1 LogitRank + Z1<12.8 (OOF 0.95190+Z1)"
+  },
+  {
+    "file": "07_pub348_logit_rank.csv",
+    "ref": "59439133",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95301,
+    "privateScore": 0.94981,
+    "description": "dec6 late 07: pub 348 clean L1 LogitRank C=0.01 (OOF 0.952641)"
+  },
+  {
+    "file": "08_all380_uniform_rank.csv",
+    "ref": "59439140",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95207,
+    "privateScore": 0.94892,
+    "description": "dec6 late 08: all 380 clean L1 UniformRank C=0.05 (OOF 0.951647)"
+  },
+  {
+    "file": "09_all380_native_logit_std.csv",
+    "ref": "59439146",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95296,
+    "privateScore": 0.94984,
+    "description": "dec6 late 09: all 380 clean L1 NativeLogitStd C=0.02 (OOF 0.952627)"
+  },
+  {
+    "file": "10_all380_logit_rank.csv",
+    "ref": "59439153",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95294,
+    "privateScore": 0.9498,
+    "description": "dec6 late 10: all 380 clean L1 LogitRank C=0.01 (OOF 0.952663)"
+  },
+  {
+    "file": "11_all380_tranbadat_cbag.csv",
+    "ref": "59439155",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95292,
+    "privateScore": 0.9498,
+    "description": "dec6 late 11: all 380 clean L1 Tranbadat C-bag L (OOF 0.952674)"
+  },
+  {
+    "file": "12_laps16_uniformR.csv",
+    "ref": "59439159",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95195,
+    "privateScore": 0.9494,
+    "description": "dec6 late 12: Altan 16-seed LAPS on UniformRank (OOF 0.952165)"
+  },
+  {
+    "file": "13_altan_fixed_S1_L.csv",
+    "ref": "59439164",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95292,
+    "privateScore": 0.94981,
+    "description": "dec6 late 13: Altan S1 tight centroid clusters+sumcols L (OOF 0.952663)"
+  },
+  {
+    "file": "14_altan_85S1_15LAPS_L.csv",
+    "ref": "59439171",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95283,
+    "privateScore": 0.94983,
+    "description": "dec6 late 14: Altan 85% S1 + 15% LAPS-L blend (OOF 0.952681)"
+  },
+  {
+    "file": "15_opp25_global75.csv",
+    "ref": "59439178",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95299,
+    "privateScore": 0.94984,
+    "description": "dec6 late 15: Oppenheimer 25% hard-row + 75% global (OOF 0.952627)"
+  },
+  {
+    "file": "16_champ_noTab_orth37_cbag_noZ.csv",
+    "ref": "59439181",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95306,
+    "privateScore": 0.94981,
+    "description": "dec6 late 16: Champ 377 noTabPFN + 37 partial + Cbag noZ (OOF 0.952726)"
+  },
+  {
+    "file": "17_champ_Z1_lt_128.csv",
+    "ref": "59439190",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95309,
+    "privateScore": 0.94984,
+    "description": "dec6 late 17: Champ + conservative Z1<12.8 (OOF 0.952749)"
+  },
+  {
+    "file": "18_champ_Z1_lt_131.csv",
+    "ref": "59439199",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95309,
+    "privateScore": 0.94985,
+    "description": "dec6 late 18: Champ + Georgy Z1<13.1 (OOF 0.952753)"
+  },
+  {
+    "file": "19_champ_Z1_128_hedge_ama30.csv",
+    "ref": "59439204",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95334,
+    "privateScore": 0.94975,
+    "description": "dec6 late 19: D1P-hedge 70% Champ Z1<12.8 + 30% Amanatar (OOF 0.952853)"
+  },
+  {
+    "file": "20_quarantine_tainted_leak.csv",
+    "ref": "59439208",
+    "status": "SubmissionStatus.COMPLETE",
+    "publicScore": 0.95135,
+    "privateScore": 0.9484,
+    "description": "dec6 late 20: Clean+83 Quarantine Stage2/WideLM leak (OOF 0.953299)"
+  }
+]
