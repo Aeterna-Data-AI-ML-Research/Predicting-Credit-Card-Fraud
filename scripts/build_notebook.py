@@ -41,6 +41,8 @@ def build_cells():
 
 **Competition:** [Kaggle Playground Series S6E11 — Predicting Credit Card Fraud](https://www.kaggle.com/competitions/playground-series-s6e11) · **Metric:** ROC-AUC · **Task:** rank 299,984 test transactions by fraud risk (`id,is_fraud` submission).
 
+**Code & docs:** [GitHub repository](https://github.com/Aeterna-Data-AI-ML-Research/Predicting-Credit-Card-Fraud) (engine `src/s6e11/engine.py`, [pipeline](https://github.com/Aeterna-Data-AI-ML-Research/Predicting-Credit-Card-Fraud/blob/main/docs/PIPELINE.md), [methodology](https://github.com/Aeterna-Data-AI-ML-Research/Predicting-Credit-Card-Fraud/blob/main/docs/METHODOLOGY.md), [results](https://github.com/Aeterna-Data-AI-ML-Research/Predicting-Credit-Card-Fraud/blob/main/docs/RESULTS.md)) · **Data bundle:** [Kaggle dataset](https://www.kaggle.com/datasets/moranzavdi/s6e11-recovery-bundle-0-94985)
+
 ## TL;DR
 
 During the competition our public-board-chasing submissions fell hard on the private leaderboard (public `0.95800` → private `0.94609`). After the deadline we rebuilt the stack using the validation discipline described in the top-placed write-ups, scored 20 *late* submissions, and reached **Private `0.94985` / Public `0.95309`** with `18_champ_Z1_lt_131.csv`. On the final private leaderboard (3,769 teams) that score is **5th-place equivalent**: four teams scored higher, and the next one below was `0.94982`.
@@ -854,6 +856,8 @@ print(f"\nHanley-McNeil SE of one AUC near 0.95 on ~{n_priv:,.0f} private rows (
     # ------------------------------------------------------------------ References / change log
     cells.append(md(r"""
 ## References & change log
+
+**Repository:** [https://github.com/Aeterna-Data-AI-ML-Research/Predicting-Credit-Card-Fraud](https://github.com/Aeterna-Data-AI-ML-Research/Predicting-Credit-Card-Fraud) — full pipeline scripts (`scripts/`), unit and integrity tests (`tests/`), and documentation (`docs/`). Pre-cleanup research history is preserved under the git tag `archive/pre-cleanup-2026-12-06`.
 
 **Sources:** the competition write-ups linked in the overview; public notebooks whose OOF/Test predictions populate the "public" part of the pool (credited by prefix in `pool_meta.json`, e.g. `megayak`, `yukuo14`, `davut`, `goodpjw`, `xiffly`, `masaya`, `maly_v9`); Kaggle CLI snapshots in `bundle/kaggle_snapshot/`.
 
