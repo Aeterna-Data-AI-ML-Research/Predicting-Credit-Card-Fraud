@@ -155,11 +155,11 @@ def find_bundle() -> Path:
     cands += [here / "bundle", here.parent / "bundle"]
     kin = Path("/kaggle/input")
     if kin.exists():
-        cands += sorted(kin.glob("*")) + sorted(kin.glob("*/*"))
+        cands += [p.parent for p in sorted(kin.glob("**/MANIFEST.json"))]
     for c in cands:
         if (c / "MANIFEST.json").exists():
             return c
-    raise FileNotFoundError("bundle/ with MANIFEST.json not found; set S6E11_BUNDLE or attach the bundle dataset")
+    raise FileNotFoundError("bundle/ with MANIFEST.json not found; set S6E11_BUNDLE or attach the bundle dataset. /kaggle/input has: " + str([str(p) for p in kin.glob("**/*")][:20]))
 
 
 def sha256_of(path: Path) -> str:

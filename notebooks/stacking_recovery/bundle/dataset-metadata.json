@@ -2,6 +2,6 @@
   "title": "S6E11 recovery bundle (private 0.94985)",
   "id": "moranzavdi/s6e11-recovery-bundle-0-94985",
   "licenses": [{"name": "other"}],
-  "subtitle": "Inputs for the S6E11 honest-stacking recovery notebook",
+  "subtitle": "Inputs for the S6E11 stacking recovery notebook",
   "description": "Checksummed bundle (labels, folds, stack reports, scale audit, champion OOF, final submission, Kaggle leaderboard snapshots) used by the S6E11 recovery notebook. See README.md."
 }

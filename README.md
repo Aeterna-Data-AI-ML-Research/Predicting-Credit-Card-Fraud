@@ -34,6 +34,8 @@ docs/                    METHODOLOGY.md, PIPELINE.md, RESULTS.md, archive/ (olde
 docker/gpt2_storyteller/ CPU Docker image replicating the public GPT-2 + GReaT approach locally
 ```
 
+**On Kaggle:** [notebook](https://www.kaggle.com/code/moranzavdi/s6e11-stacking-recovery-private-0-94985) and [data bundle](https://www.kaggle.com/datasets/moranzavdi/s6e11-recovery-bundle-0-94985), both public.
+
 Competition data, prediction banks, caches and submission CSVs are **not** committed (they live in git-ignored
 local directories, see [docs/PIPELINE.md](docs/PIPELINE.md)).
 
