@@ -64,5 +64,3 @@ removed from the working tree. They are intact in git history:
 ```bash
 git checkout archive/pre-cleanup-2026-12-06   # full tree before the cleanup
 ```
-
-Short research notes from that period are kept in `docs/archive/`.

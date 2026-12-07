@@ -30,7 +30,7 @@ notebooks/stacking_recovery/
     bundle/              12 MB checksummed data bundle the notebook runs on (also a Kaggle dataset)
     kernel-metadata.json Kaggle kernel descriptor
 tests/                   unit tests for the engine; integrity tests for the bundle, submission and notebook
-docs/                    METHODOLOGY.md, PIPELINE.md, RESULTS.md, archive/ (older research notes)
+docs/                    METHODOLOGY.md, PIPELINE.md, RESULTS.md
 docker/gpt2_storyteller/ CPU Docker image replicating the public GPT-2 + GReaT approach locally
 ```
 
